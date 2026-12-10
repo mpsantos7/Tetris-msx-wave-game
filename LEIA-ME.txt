@@ -1,0 +1,41 @@
+Tetris Wave
+MSX2, screen 5, ROM de 32 KB (mapper plano, Pico+ / PicoVerse: PLA-32).
+
+Compilar, na pasta do projeto:
+  build.bat
+
+A ROM sai em emul\rom\tetris.rom
+
+Musica Wave (porta 92h, o mesmo protocolo das conversoes do Mauricio Braga)
+Coloque estes arquivos NA MESMA PASTA da ROM, no SD do Pico+ ou do PicoVerse 2350:
+  01.wav   Kalinka
+  02.wav   Katyusha
+  03.wav   tema no espirito da versao Mirrorsoft de 1987
+  01.cfg   opcional, uma linha com o ponto de loop em amostras (0 = inicio)
+
+Formato exigido pelo firmware: WAV 48 kHz, mono, 16 bits.
+Firmware Pico+ 2.05 ou mais novo. O PicoVerse 2350 tambem toca Wave.
+O openMSX nao emula essa porta: o jogo roda, os efeitos saem no PSG, a musica fica em silencio.
+
+Na pasta do projeto so havia a gravacao de Kalinka. Katyusha e o tema de 1987
+entram quando os WAV correspondentes estiverem ao lado da ROM.
+O tema comercial nao foi extraido da ROM da Mirrorsoft.
+
+Controles
+  Esquerda / direita   move (com repeticao)
+  Baixo                queda rapida
+  Cima, espaco, gatilho  gira no sentido horario
+  F1                   pausa (tambem pausa o WAV)
+  M ou 1 2 3           troca a musica
+  ESC na abertura      teste de som
+  ESC no jogo          volta a abertura
+  STOP na abertura     volta ao BASIC
+
+Joystick na porta 1: direcoes e gatilho para girar.
+
+Jogabilidade desta versao
+  Poco de 10 por 20, sete pecas, trava ao tocar, sem queda instantanea e sem peca guardada.
+  Gravidade no ritmo classico (48 quadros na nivel 1 a 60 Hz, mais rapido a cada 10 linhas).
+  Em maquina de 50 Hz os tempos em segundos sao os mesmos.
+  Pontos: 40, 100, 300 e 1200, vezes o nivel, por 1 a 4 linhas.
+  Se a peca nao gira no lugar, o jogo tenta uma casa para a esquerda e para a direita.
