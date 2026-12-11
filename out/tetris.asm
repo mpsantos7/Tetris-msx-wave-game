@@ -389,33 +389,33 @@ _g_Edge2:
 	.ds 1
 _g_Edge3:
 	.ds 1
-_Input_Read_pLeft_10000_1073:
+_Input_Read_pLeft_10000_1079:
 	.ds 1
-_Input_Read_pRight_10000_1073:
+_Input_Read_pRight_10000_1079:
 	.ds 1
-_Input_Read_pDown_10000_1073:
+_Input_Read_pDown_10000_1079:
 	.ds 1
-_Input_Read_pUp_10000_1073:
+_Input_Read_pUp_10000_1079:
 	.ds 1
-_Input_Read_pJoy_10000_1073:
+_Input_Read_pJoy_10000_1079:
 	.ds 1
-_Input_Read_pSpace_10000_1073:
+_Input_Read_pSpace_10000_1079:
 	.ds 1
-_Input_Read_pF1_10000_1073:
+_Input_Read_pF1_10000_1079:
 	.ds 1
-_Input_Read_pEsc_10000_1073:
+_Input_Read_pEsc_10000_1079:
 	.ds 1
-_Input_Read_pM_10000_1073:
+_Input_Read_pM_10000_1079:
 	.ds 1
-_Input_Read_pRet_10000_1073:
+_Input_Read_pRet_10000_1079:
 	.ds 1
-_Input_Read_pStop_10000_1073:
+_Input_Read_pStop_10000_1079:
 	.ds 1
-_Input_Read_p1_10000_1073:
+_Input_Read_p1_10000_1079:
 	.ds 1
-_Input_Read_p2_10000_1073:
+_Input_Read_p2_10000_1079:
 	.ds 1
-_Input_Read_p3_10000_1073:
+_Input_Read_p3_10000_1079:
 	.ds 1
 ;--------------------------------------------------------
 ; ram data
@@ -2590,28 +2590,41 @@ _BrickPx:
 	call	_Fill
 	pop	de
 	pop	hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:146: Fill(x, y, 6, 2, COL_LIGHT);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:146: Fill(x, y, 6, 1, COL_LIGHT);
 	push	hl
 	push	de
 	ld	a, #0x0b
 	push	af
 	inc	sp
-	ld	bc, #0x0002
+	ld	bc, #0x0001
 	push	bc
 	ld	bc, #0x0006
 	push	bc
 	call	_Fill
 	pop	de
 	pop	hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:147: Fill(x, y, 2, 6, COL_LIGHT);
-	ld	a, #0x0b
-	push	af
-	inc	sp
-	ld	bc, #0x0006
-	push	bc
-	ld	bc, #0x0002
-	push	bc
-	call	_Fill
+;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:298: g_VDP_Command.DX = dx; 
+	ld	((_g_VDP_Command + 4)), hl
+;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:299: g_VDP_Command.DY = dy; 
+	ld	((_g_VDP_Command + 6)), de
+;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:300: g_VDP_Command.NX = nx; 
+	ld	hl, #0x0001
+	ld	((_g_VDP_Command + 8)), hl
+;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:301: g_VDP_Command.NY = ny; 
+	ld	l, #0x06
+	ld	((_g_VDP_Command + 10)), hl
+;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:302: g_VDP_Command.CLR = col; 
+	ld	hl, #_g_VDP_Command + 12
+	ld	(hl), #0x0b
+;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:303: g_VDP_Command.ARG = arg; 
+	ld	hl, #_g_VDP_Command + 13
+	ld	(hl), #0x00
+;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:304: g_VDP_Command.CMD = VDP_CMD_LMMV + op;
+	ld	hl, #_g_VDP_Command + 14
+	ld	(hl), #0x80
+;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:305: VDP_CommandSetupR36();
+	call	_VDP_CommandSetupR36
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:147: VDP_CommandLMMV(x, y, 1, 6, COL_LIGHT, VDP_OP_IMP);
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:148: }
 	pop	ix
 	pop	hl
@@ -4558,10 +4571,10 @@ _Title_Decor:
 	add	hl, bc
 	add	hl, hl
 	ld	a, l
-	add	a, #<(_Title_Decor_pile_10000_1051)
+	add	a, #<(_Title_Decor_pile_10000_1057)
 	ld	-2 (ix), a
 	ld	a, h
-	adc	a, #>(_Title_Decor_pile_10000_1051)
+	adc	a, #>(_Title_Decor_pile_10000_1057)
 	ld	-1 (ix), a
 	ld	b, #0x00
 00105$:
@@ -4601,7 +4614,7 @@ _Title_Decor:
 	ld	sp, ix
 	pop	ix
 	ret
-_Title_Decor_pile_10000_1051:
+_Title_Decor_pile_10000_1057:
 	.db #0x00	; 0
 	.db #0x00	; 0
 	.db #0x00	; 0
@@ -4708,7 +4721,7 @@ _GoTest:
 	inc	sp
 	ld	hl, #0x0008
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:602: Text(8, 116, "03 TEMA 1987", COL_DIM);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:602: Text(8, 116, "03 KOROBEINIKI", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
@@ -4784,7 +4797,7 @@ ___str_14:
 	.ascii "01 KALINKA   02 KATYUSHA"
 	.db 0x00
 ___str_15:
-	.ascii "03 TEMA 1987"
+	.ascii "03 KOROBEINIKI"
 	.db 0x00
 ___str_16:
 	.ascii "WAV 48 KHZ  MONO  16 BIT"
@@ -5357,7 +5370,7 @@ _Input_Read:
 	ld	a, -10 (ix)
 	or	a, a
 	jr	z, 00130$
-	ld	a, (_Input_Read_pLeft_10000_1073+0)
+	ld	a, (_Input_Read_pLeft_10000_1079+0)
 	or	a, a
 	jr	z, 00131$
 00130$:
@@ -5371,7 +5384,7 @@ _Input_Read:
 	ld	a, e
 	or	a, a
 	jr	z, 00133$
-	ld	a, (_Input_Read_pRight_10000_1073+0)
+	ld	a, (_Input_Read_pRight_10000_1079+0)
 	or	a, a
 	jr	z, 00134$
 00133$:
@@ -5385,7 +5398,7 @@ _Input_Read:
 	ld	a, c
 	or	a, a
 	jr	z, 00136$
-	ld	a, (_Input_Read_pDown_10000_1073+0)
+	ld	a, (_Input_Read_pDown_10000_1079+0)
 	or	a, a
 	jr	z, 00137$
 00136$:
@@ -5399,21 +5412,21 @@ _Input_Read:
 	ld	a, -9 (ix)
 	or	a, a
 	jr	z, 00147$
-	ld	a, (_Input_Read_pUp_10000_1073+0)
+	ld	a, (_Input_Read_pUp_10000_1079+0)
 	or	a, a
 	jr	z, 00140$
 00147$:
 	ld	a, -7 (ix)
 	or	a, a
 	jr	z, 00144$
-	ld	a, (_Input_Read_pSpace_10000_1073+0)
+	ld	a, (_Input_Read_pSpace_10000_1079+0)
 	or	a, a
 	jr	z, 00140$
 00144$:
 	ld	a, -8 (ix)
 	or	a, a
 	jr	z, 00139$
-	ld	a, (_Input_Read_pJoy_10000_1073+0)
+	ld	a, (_Input_Read_pJoy_10000_1079+0)
 	or	a, a
 	jr	z, 00140$
 00139$:
@@ -5427,7 +5440,7 @@ _Input_Read:
 	ld	a, -7 (ix)
 	or	a, a
 	jr	z, 00154$
-	ld	a, (_Input_Read_pSpace_10000_1073+0)
+	ld	a, (_Input_Read_pSpace_10000_1079+0)
 	or	a, a
 	jr	z, 00155$
 00154$:
@@ -5441,7 +5454,7 @@ _Input_Read:
 	ld	a, -8 (ix)
 	or	a, a
 	jr	z, 00157$
-	ld	a, (_Input_Read_pJoy_10000_1073+0)
+	ld	a, (_Input_Read_pJoy_10000_1079+0)
 	or	a, a
 	jr	z, 00158$
 00157$:
@@ -5455,7 +5468,7 @@ _Input_Read:
 	ld	a, -6 (ix)
 	or	a, a
 	jr	z, 00160$
-	ld	a, (_Input_Read_pF1_10000_1073+0)
+	ld	a, (_Input_Read_pF1_10000_1079+0)
 	or	a, a
 	jr	z, 00161$
 00160$:
@@ -5469,7 +5482,7 @@ _Input_Read:
 	ld	a, -5 (ix)
 	or	a, a
 	jr	z, 00163$
-	ld	a, (_Input_Read_pEsc_10000_1073+0)
+	ld	a, (_Input_Read_pEsc_10000_1079+0)
 	or	a, a
 	jr	z, 00164$
 00163$:
@@ -5483,7 +5496,7 @@ _Input_Read:
 	ld	a, -4 (ix)
 	or	a, a
 	jr	z, 00166$
-	ld	a, (_Input_Read_pM_10000_1073+0)
+	ld	a, (_Input_Read_pM_10000_1079+0)
 	or	a, a
 	jr	z, 00167$
 00166$:
@@ -5497,7 +5510,7 @@ _Input_Read:
 	ld	a, -3 (ix)
 	or	a, a
 	jr	z, 00169$
-	ld	a, (_Input_Read_pRet_10000_1073+0)
+	ld	a, (_Input_Read_pRet_10000_1079+0)
 	or	a, a
 	jr	z, 00170$
 00169$:
@@ -5511,7 +5524,7 @@ _Input_Read:
 	ld	a, -2 (ix)
 	or	a, a
 	jr	z, 00172$
-	ld	a, (_Input_Read_pStop_10000_1073+0)
+	ld	a, (_Input_Read_pStop_10000_1079+0)
 	or	a, a
 	jr	z, 00173$
 00172$:
@@ -5525,7 +5538,7 @@ _Input_Read:
 	ld	a, -1 (ix)
 	or	a, a
 	jr	z, 00175$
-	ld	a, (_Input_Read_p1_10000_1073+0)
+	ld	a, (_Input_Read_p1_10000_1079+0)
 	or	a, a
 	jr	z, 00176$
 00175$:
@@ -5539,7 +5552,7 @@ _Input_Read:
 	ld	a, d
 	or	a, a
 	jr	z, 00178$
-	ld	a, (_Input_Read_p2_10000_1073+0)
+	ld	a, (_Input_Read_p2_10000_1079+0)
 	or	a, a
 	jr	z, 00179$
 00178$:
@@ -5553,7 +5566,7 @@ _Input_Read:
 	ld	a, b
 	or	a, a
 	jr	z, 00181$
-	ld	a, (_Input_Read_p3_10000_1073+0)
+	ld	a, (_Input_Read_p3_10000_1079+0)
 	or	a, a
 	jr	z, 00182$
 00181$:
@@ -5565,45 +5578,45 @@ _Input_Read:
 	ld	(#_g_Edge3), a
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:709: pLeft = left;
 	ld	a, -10 (ix)
-	ld	(#_Input_Read_pLeft_10000_1073), a
+	ld	(#_Input_Read_pLeft_10000_1079), a
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:710: pRight = right;
-	ld	hl, #_Input_Read_pRight_10000_1073
+	ld	hl, #_Input_Read_pRight_10000_1079
 	ld	(hl), e
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:711: pDown = down;
-	ld	hl, #_Input_Read_pDown_10000_1073
+	ld	hl, #_Input_Read_pDown_10000_1079
 	ld	(hl), c
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:712: pUp = up;
 	ld	a, -9 (ix)
-	ld	(#_Input_Read_pUp_10000_1073), a
+	ld	(#_Input_Read_pUp_10000_1079), a
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:713: pJoy = joy;
 	ld	a, -8 (ix)
-	ld	(#_Input_Read_pJoy_10000_1073), a
+	ld	(#_Input_Read_pJoy_10000_1079), a
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:714: pSpace = space;
 	ld	a, -7 (ix)
-	ld	(#_Input_Read_pSpace_10000_1073), a
+	ld	(#_Input_Read_pSpace_10000_1079), a
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:715: pF1 = f1;
 	ld	a, -6 (ix)
-	ld	(#_Input_Read_pF1_10000_1073), a
+	ld	(#_Input_Read_pF1_10000_1079), a
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:716: pEsc = esc;
 	ld	a, -5 (ix)
-	ld	(#_Input_Read_pEsc_10000_1073), a
+	ld	(#_Input_Read_pEsc_10000_1079), a
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:717: pM = m;
 	ld	a, -4 (ix)
-	ld	(#_Input_Read_pM_10000_1073), a
+	ld	(#_Input_Read_pM_10000_1079), a
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:718: pRet = ret;
 	ld	a, -3 (ix)
-	ld	(#_Input_Read_pRet_10000_1073), a
+	ld	(#_Input_Read_pRet_10000_1079), a
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:719: pStop = stop;
 	ld	a, -2 (ix)
-	ld	(#_Input_Read_pStop_10000_1073), a
+	ld	(#_Input_Read_pStop_10000_1079), a
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:720: p1 = k1;
 	ld	a, -1 (ix)
-	ld	(#_Input_Read_p1_10000_1073), a
+	ld	(#_Input_Read_p1_10000_1079), a
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:721: p2 = k2;
-	ld	hl, #_Input_Read_p2_10000_1073
+	ld	hl, #_Input_Read_p2_10000_1079
 	ld	(hl), d
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:722: p3 = k3;
-	ld	hl, #_Input_Read_p3_10000_1073
+	ld	hl, #_Input_Read_p3_10000_1079
 	ld	(hl), b
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris/tetris.c:723: }
 	ld	sp, ix
@@ -6226,7 +6239,7 @@ ___str_34:
 	.ascii "KATYUSHA"
 	.db 0x00
 ___str_35:
-	.ascii "TEMA 1987"
+	.ascii "KOROBEINIKI"
 	.db 0x00
 	.area _INITIALIZER
 __xinit__g_SongName:

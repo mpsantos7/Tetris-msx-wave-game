@@ -10,16 +10,14 @@ Musica Wave (porta 92h, o mesmo protocolo das conversoes do Mauricio Braga)
 Coloque estes arquivos NA MESMA PASTA da ROM, no SD do Pico+ ou do PicoVerse 2350:
   01.wav   Kalinka
   02.wav   Katyusha
-  03.wav   tema no espirito da versao Mirrorsoft de 1987
-  01.cfg   opcional, uma linha com o ponto de loop em amostras (0 = inicio)
+  03.wav   Korobeiniki
+  01.cfg, 02.cfg, 03.cfg   opcionais, uma linha com o ponto de loop em amostras (0 = inicio)
 
 Formato exigido pelo firmware: WAV 48 kHz, mono, 16 bits.
 Firmware Pico+ 2.05 ou mais novo. O PicoVerse 2350 tambem toca Wave.
 O openMSX nao emula essa porta: o jogo roda, os efeitos saem no PSG, a musica fica em silencio.
 
-Na pasta do projeto so havia a gravacao de Kalinka. Katyusha e o tema de 1987
-entram quando os WAV correspondentes estiverem ao lado da ROM.
-O tema comercial nao foi extraido da ROM da Mirrorsoft.
+Os tres WAV ja convertidos e com volume nivelado estao em emul\rom.
 
 Controles
   Esquerda / direita   move (com repeticao)

@@ -85,7 +85,7 @@ static const u8 g_Grav60[21] =
 
 static const u16 g_Pts[5] = { 0, 40, 100, 300, 1200 };
 
-static const c8* g_SongName[3] = { "KALINKA", "KATYUSHA", "TEMA 1987" };
+static const c8* g_SongName[3] = { "KALINKA", "KATYUSHA", "KOROBEINIKI" };
 
 static u8 g_Field[200];
 static u8 g_State;
@@ -143,8 +143,8 @@ static void BrickPx(u16 x, u16 y, u8 id)
 {
 	Fill(x, y, 8, 8, COL_SHADE);
 	Fill(x, y, 6, 6, g_Color[id]);
-	Fill(x, y, 6, 2, COL_LIGHT);
-	Fill(x, y, 2, 6, COL_LIGHT);
+	Fill(x, y, 6, 1, COL_LIGHT);
+	VDP_CommandLMMV(x, y, 1, 6, COL_LIGHT, VDP_OP_IMP);
 }
 
 static void Brick(u8 cx, u8 cy, u8 id)
@@ -599,7 +599,7 @@ static void GoTest(void)
 	Songs_Draw(8, 44);
 	Text(8, 92, "ARQUIVOS AO LADO DA ROM", COL_DIM);
 	Text(8, 104, "01 KALINKA   02 KATYUSHA", COL_DIM);
-	Text(8, 116, "03 TEMA 1987", COL_DIM);
+	Text(8, 116, "03 KOROBEINIKI", COL_DIM);
 	Text(8, 136, "WAV 48 KHZ  MONO  16 BIT", COL_TEXT);
 	Text(8, 156, "O OPENMSX NAO TOCA O WAV", COL_DIM);
 	Text(8, 168, "PICO+ OU PICOVERSE 2350", COL_DIM);

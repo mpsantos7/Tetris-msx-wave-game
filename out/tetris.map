@@ -36,13 +36,13 @@ Area                                    Addr        Size        Decimal Bytes (A
      00000034  _g_CHAR_16                         system
      0000016A  l__DATA                         
      000001ED  l__HOME                         
-     00002CF6  l__CODE                         
+     00002D0F  l__CODE                         
      00004000  s__CODE                         
-     00006CF6  s__HOME                         
-     00006EE3  s__INITIALIZER                  
-     00006EE3  s__RODATA                       
-     00006EEE  s__GSFINAL                      
-     00006EEE  s__GSINIT                       
+     00006D0F  s__HOME                         
+     00006EFC  s__INITIALIZER                  
+     00006EFC  s__RODATA                       
+     00006F07  s__GSFINAL                      
+     00006F07  s__GSINIT                       
      0000C000  s__DATA                         
      0000C16A  s__INITIALIZED                  
      0000C175  s__BSEG                         
@@ -282,7 +282,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    00002CF6 =       11510. bytes (REL,CON)
+_CODE                               00004000    00002D0F =       11535. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -293,167 +293,167 @@ _CODE                               00004000    00002CF6 =       11510. bytes (R
      00004089  crt0_p1_to_p2                      crt0
      000040A7  crt0_init_globals                  crt0
      0000410F  _g_Font_MGL_Sample6                tetris
-     00005DCB  _main                              tetris
-     00005E8D  _Math_Div10                        math
-     00005E99  _Math_Div10_16b                    math
-     00005EAD  _Math_Mod10                        math
-     00005EC1  _Math_Mod10_16b                    math
-     00005EDA  _Math_Flip                         math
-     00005EEC  _Math_Flip_16b                     math
-     00005EF7  _Math_Negative16                   math
-     00005EFE  _Math_Swap                         math
-     00005F01  _Math_SignedDiv64                  math
-     00005F01  _Math_SignedDiv_ASM                math
-     00005F03  _Math_SignedDiv32                  math
-     00005F05  _Math_SignedDiv16                  math
-     00005F07  _Math_SignedDiv8                   math
-     00005F09  _Math_SignedDiv4                   math
-     00005F0B  _Math_SignedDiv2                   math
-     00005F10  _Math_SetRandomSeed8               math
-     00005F18  _Math_GetRandom8                   math
-     00005F28  _Math_SetRandomSeed16              math
-     00005F37  _Math_GetRandom16                  math
-     00005F4C  __divuchar                         divunsigned
-     00005F4E  __divu8                            divunsigned
-     00005F51  __divu16                           divunsigned
-     00005F51  __divuint                          divunsigned
-     00005F80  _Print_MergeColor                  print
-     00005F97  _g_HexChar                         print
-     00005FA7  _Print_Initialize                  print
-     00005FD3  _Print_SetMode                     print
-     00005FFE  _Print_SetFont                     print
-     000060D7  _Print_InitColorBuffer             print
-     000060FC  _Print_SetColor                    print
-     00006114  _Print_SetBitmapFont               print
-     0000611E  _DrawChar_4B                       print
-     000061C3  _DrawChar_Trans                    print
-     0000628F  _Print_Clear                       print
-     000062CB  _Print_Backspace                   print
-     0000634A  _Print_DrawChar                    print
-     0000635B  _Print_DrawCharX                   print
-     0000636D  _Print_DrawText                    print
-     000063C1  _Print_DrawBin8                    print
-     000063DE  _Print_DrawHex8                    print
-     00006400  _Print_DrawHex16                   print
-     0000640A  _Print_DrawHex32                   print
+     00005DE2  _main                              tetris
+     00005EA6  _Math_Div10                        math
+     00005EB2  _Math_Div10_16b                    math
+     00005EC6  _Math_Mod10                        math
+     00005EDA  _Math_Mod10_16b                    math
+     00005EF3  _Math_Flip                         math
+     00005F05  _Math_Flip_16b                     math
+     00005F10  _Math_Negative16                   math
+     00005F17  _Math_Swap                         math
+     00005F1A  _Math_SignedDiv64                  math
+     00005F1A  _Math_SignedDiv_ASM                math
+     00005F1C  _Math_SignedDiv32                  math
+     00005F1E  _Math_SignedDiv16                  math
+     00005F20  _Math_SignedDiv8                   math
+     00005F22  _Math_SignedDiv4                   math
+     00005F24  _Math_SignedDiv2                   math
+     00005F29  _Math_SetRandomSeed8               math
+     00005F31  _Math_GetRandom8                   math
+     00005F41  _Math_SetRandomSeed16              math
+     00005F50  _Math_GetRandom16                  math
+     00005F65  __divuchar                         divunsigned
+     00005F67  __divu8                            divunsigned
+     00005F6A  __divu16                           divunsigned
+     00005F6A  __divuint                          divunsigned
+     00005F99  _Print_MergeColor                  print
+     00005FB0  _g_HexChar                         print
+     00005FC0  _Print_Initialize                  print
+     00005FEC  _Print_SetMode                     print
+     00006017  _Print_SetFont                     print
+     000060F0  _Print_InitColorBuffer             print
+     00006115  _Print_SetColor                    print
+     0000612D  _Print_SetBitmapFont               print
+     00006137  _DrawChar_4B                       print
+     000061DC  _DrawChar_Trans                    print
+     000062A8  _Print_Clear                       print
+     000062E4  _Print_Backspace                   print
+     00006363  _Print_DrawChar                    print
+     00006374  _Print_DrawCharX                   print
+     00006386  _Print_DrawText                    print
+     000063DA  _Print_DrawBin8                    print
+     000063F7  _Print_DrawHex8                    print
+     00006419  _Print_DrawHex16                   print
+     00006423  _Print_DrawHex32                   print
 ASxxxx Linker V05.50.4-SDLD,  page 7.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    00002CF6 =       11510. bytes (REL,CON)
+_CODE                               00004000    00002D0F =       11535. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     00006415  _Print_DrawInt                     print
-     000064BF  _VDP_SetModeFlag                   vdp
-     000064E8  _VDP_ClearVRAM                     vdp
-     00006523  _VDP_SetModeGraphic4               vdp
-     00006530  _VDP_ReadStatus                    vdp
-     00006544  _VDP_SetAdjustOffset               vdp
-     0000654D  _VDP_SetPalette                    vdp
-     0000655D  _VDP_SetPaletteEntry               vdp
-     0000656C  _VDP_WriteVRAM_128K                vdp
-     000065AF  _VDP_FillVRAM_128K                 vdp
-     000065EA  _VDP_ReadVRAM_128K                 vdp
-     00006632  _VDP_Poke_128K                     vdp
-     0000665D  _VDP_Peek_128K                     vdp
-     0000667F  _VDP_CommandWait                   vdp
-     00006698  _VDP_CommandSetupR32               vdp
-     000066CB  _VDP_CommandSetupR36               vdp
-     000066F6  _VDP_CommandWriteLoop              vdp
-     0000671E  _VDP_Initialize                    vdp
-     0000673A  _VDP_SetMode                       vdp
-     000067B3  _VDP_GetVersion                    vdp
-     00006802  _VDP_RegWrite                      vdp
-     0000680E  _VDP_RegWriteBak                   vdp
-     00006821  _VDP_RegWriteBakMask               vdp
-     00006844  _VDP_ReadDefaultStatus             vdp
-     00006847  _VDP_SetPage                       vdp
-     00006854  _VDP_SetLayoutTable                vdp
-     000068B4  _VDP_SetColorTable                 vdp
-     00006927  _VDP_SetPatternTable               vdp
-     0000696F  _BIOS_Exit                         bios
-     00006977  _BIOS_SetHookCallback              bios
-     00006994  _BIOS_InterSlotRead                bios
-     0000699A  _BIOS_InterSlotWrite               bios
-     000069B0  _BIOS_InterSlotCall                bios
-     000069C2  _BIOS_SwitchSlot                   bios
-     000069CD  _BIOS_WriteVDP                     bios
-     000069D3  _BIOS_WriteVRAM                    bios
-     000069D8  _BIOS_FillVRAM                     bios
-     000069E9  _BIOS_CopyFromVRAM                 bios
-     000069FB  _BIOS_CopyToVRAM                   bios
-     00006A0D  _BIOS_InitScreen3Ex                bios
-     00006A58  _BIOS_GetSpritePatternAddress      bios
-     00006A5D  _BIOS_GetSpriteAttributeAddress    bios
-     00006A62  _BIOS_WritePSG                     bios
-     00006A67  _BIOS_PlayPSG                      bios
-     00006A84  _BIOS_HasCharacter                 bios
-     00006A8E  _BIOS_ClearScreen                  bios
-     00006A93  _BIOS_TextSetCursor                bios
-     00006A98  _Joystick_Read                     input
-     00006AA9  _Keyboard_Read                     input
-     00006AB4  _PSG_Initialize                    psg
-     00006AB5  _PSG_SetRegister                   psg
+     0000642E  _Print_DrawInt                     print
+     000064D8  _VDP_SetModeFlag                   vdp
+     00006501  _VDP_ClearVRAM                     vdp
+     0000653C  _VDP_SetModeGraphic4               vdp
+     00006549  _VDP_ReadStatus                    vdp
+     0000655D  _VDP_SetAdjustOffset               vdp
+     00006566  _VDP_SetPalette                    vdp
+     00006576  _VDP_SetPaletteEntry               vdp
+     00006585  _VDP_WriteVRAM_128K                vdp
+     000065C8  _VDP_FillVRAM_128K                 vdp
+     00006603  _VDP_ReadVRAM_128K                 vdp
+     0000664B  _VDP_Poke_128K                     vdp
+     00006676  _VDP_Peek_128K                     vdp
+     00006698  _VDP_CommandWait                   vdp
+     000066B1  _VDP_CommandSetupR32               vdp
+     000066E4  _VDP_CommandSetupR36               vdp
+     0000670F  _VDP_CommandWriteLoop              vdp
+     00006737  _VDP_Initialize                    vdp
+     00006753  _VDP_SetMode                       vdp
+     000067CC  _VDP_GetVersion                    vdp
+     0000681B  _VDP_RegWrite                      vdp
+     00006827  _VDP_RegWriteBak                   vdp
+     0000683A  _VDP_RegWriteBakMask               vdp
+     0000685D  _VDP_ReadDefaultStatus             vdp
+     00006860  _VDP_SetPage                       vdp
+     0000686D  _VDP_SetLayoutTable                vdp
+     000068CD  _VDP_SetColorTable                 vdp
+     00006940  _VDP_SetPatternTable               vdp
+     00006988  _BIOS_Exit                         bios
+     00006990  _BIOS_SetHookCallback              bios
+     000069AD  _BIOS_InterSlotRead                bios
+     000069B3  _BIOS_InterSlotWrite               bios
+     000069C9  _BIOS_InterSlotCall                bios
+     000069DB  _BIOS_SwitchSlot                   bios
+     000069E6  _BIOS_WriteVDP                     bios
+     000069EC  _BIOS_WriteVRAM                    bios
+     000069F1  _BIOS_FillVRAM                     bios
+     00006A02  _BIOS_CopyFromVRAM                 bios
+     00006A14  _BIOS_CopyToVRAM                   bios
+     00006A26  _BIOS_InitScreen3Ex                bios
+     00006A71  _BIOS_GetSpritePatternAddress      bios
+     00006A76  _BIOS_GetSpriteAttributeAddress    bios
+     00006A7B  _BIOS_WritePSG                     bios
+     00006A80  _BIOS_PlayPSG                      bios
+     00006A9D  _BIOS_HasCharacter                 bios
+     00006AA7  _BIOS_ClearScreen                  bios
+     00006AAC  _BIOS_TextSetCursor                bios
+     00006AB1  _Joystick_Read                     input
+     00006AC2  _Keyboard_Read                     input
+     00006ACD  _PSG_Initialize                    psg
+     00006ACE  _PSG_SetRegister                   psg
 ASxxxx Linker V05.50.4-SDLD,  page 8.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    00002CF6 =       11510. bytes (REL,CON)
+_CODE                               00004000    00002D0F =       11535. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     00006ABB  _PSG_GetRegister                   psg
-     00006AC0  _PSG_SetTone                       psg
-     00006ACF  _PSG_SetNoise                      psg
-     00006AD8  _PSG_SetMixer                      psg
-     00006AEA  _PSG_SetVolume                     psg
-     00006AF2  _PSG_SetEnvelope                   psg
-     00006B01  _PSG_SetShape                      psg
-     00006B0A  _PSG_EnableTone                    psg
-     00006B27  _PSG_EnableNoise                   psg
-     00006B44  _PSG_EnableEnvelope                psg
-     00006B55  _PSG_GetTone                       psg
-     00006B62  _PSG_GetEnvelope                   psg
-     00006B6F  _PSG_Mute                          psg
-     00006B8C  __moduchar                         modunsigned
-     00006B93  __moduint                          modunsigned
-     00006B98  ___sdcc_call_hl                    
-     00006B99  _Sys_GetPageSlot                   system
-     00006BED  _Sys_SetPageSlot                   system
-     00006BEE  _Sys_SetPage0Slot                  system
-     00006C33  _Sys_CheckSlot                     system
-     00006C97  __modschar                         modsigned
-     00006C9F  __modsint                          modsigned
-     00006CA5  __divschar                         divsigned
-     00006CA7  __div8                             divsigned
-     00006CAB  __div_signexte                     divsigned
-     00006CAF  __div16                            divsigned
-     00006CAF  __divsint                          divsigned
-     00006CD5  __get_remainder                    divsigned
-     00006CDF  __mulint                           mul
-     00006CE1  __mul16                            mul
+     00006AD4  _PSG_GetRegister                   psg
+     00006AD9  _PSG_SetTone                       psg
+     00006AE8  _PSG_SetNoise                      psg
+     00006AF1  _PSG_SetMixer                      psg
+     00006B03  _PSG_SetVolume                     psg
+     00006B0B  _PSG_SetEnvelope                   psg
+     00006B1A  _PSG_SetShape                      psg
+     00006B23  _PSG_EnableTone                    psg
+     00006B40  _PSG_EnableNoise                   psg
+     00006B5D  _PSG_EnableEnvelope                psg
+     00006B6E  _PSG_GetTone                       psg
+     00006B7B  _PSG_GetEnvelope                   psg
+     00006B88  _PSG_Mute                          psg
+     00006BA5  __moduchar                         modunsigned
+     00006BAC  __moduint                          modunsigned
+     00006BB1  ___sdcc_call_hl                    
+     00006BB2  _Sys_GetPageSlot                   system
+     00006C06  _Sys_SetPageSlot                   system
+     00006C07  _Sys_SetPage0Slot                  system
+     00006C4C  _Sys_CheckSlot                     system
+     00006CB0  __modschar                         modsigned
+     00006CB8  __modsint                          modsigned
+     00006CBE  __divschar                         divsigned
+     00006CC0  __div8                             divsigned
+     00006CC4  __div_signexte                     divsigned
+     00006CC8  __div16                            divsigned
+     00006CC8  __divsint                          divsigned
+     00006CEE  __get_remainder                    divsigned
+     00006CF8  __mulint                           mul
+     00006CFA  __mul16                            mul
 
 ASxxxx Linker V05.50.4-SDLD,  page 9.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_HOME                               00006CF6    000001ED =         493. bytes (REL,CON)
+_HOME                               00006D0F    000001ED =         493. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     00006CF6  __modulong                         _modulong
-     00006D7D  __divulong                         _divulong
-     00006E00  __mullong                          _mullong
+     00006D0F  __modulong                         _modulong
+     00006D96  __divulong                         _divulong
+     00006E19  __mullong                          _mullong
 ASxxxx Linker V05.50.4-SDLD,  page 10.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_INITIALIZER                        00006EE3    0000000B =          11. bytes (REL,CON)
+_INITIALIZER                        00006EFC    0000000B =          11. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -462,11 +462,11 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_GSFINAL                            00006EEE    00000000 =           0. bytes (REL,CON)
+_GSFINAL                            00006F07    00000000 =           0. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     00006EEE  _g_LastAddr                        crt0
+     00006F07  _g_LastAddr                        crt0
 
 ASxxxx Linker V05.50.4-SDLD,  page 12.
 Hexadecimal  [32-Bits]
