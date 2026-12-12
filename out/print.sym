@@ -8,17 +8,17 @@ Symbol Table
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
   0 _DrawChar_4B                                                    0000019E GR
-  0 _DrawChar_Trans                                                 00000243 GR
-  0 _Print_Backspace                                                0000034B GR
-  0 _Print_Clear                                                    0000030F GR
-  0 _Print_DrawBin8                                                 00000441 GR
-  0 _Print_DrawChar                                                 000003CA GR
-  0 _Print_DrawCharX                                                000003DB GR
-  0 _Print_DrawHex16                                                00000480 GR
-  0 _Print_DrawHex32                                                0000048A GR
-  0 _Print_DrawHex8                                                 0000045E GR
-  0 _Print_DrawInt                                                  00000495 GR
-  0 _Print_DrawText                                                 000003ED GR
+  0 _DrawChar_Trans                                                 00000251 GR
+  0 _Print_Backspace                                                00000359 GR
+  0 _Print_Clear                                                    0000031D GR
+  0 _Print_DrawBin8                                                 0000044E GR
+  0 _Print_DrawChar                                                 000003D7 GR
+  0 _Print_DrawCharX                                                000003E8 GR
+  0 _Print_DrawHex16                                                0000048D GR
+  0 _Print_DrawHex32                                                00000497 GR
+  0 _Print_DrawHex8                                                 0000046B GR
+  0 _Print_DrawInt                                                  000004A2 GR
+  0 _Print_DrawText                                                 000003FA GR
   0 _Print_InitColorBuffer                                          00000157 GR
   0 _Print_Initialize                                               00000027 GR
   0 _Print_MergeColor                                               00000000 GR
@@ -30,8 +30,8 @@ Symbol Table
     _VDP_CommandWait                                                ******** GX
     _VDP_CommandWriteLoop                                           ******** GX
     ___sdcc_call_hl                                                 ******** GX
-    __divulong                                                      ******** GX
-    __modulong                                                      ******** GX
+    __divslong                                                      ******** GX
+    __modslong                                                      ******** GX
     _g_ACPAGE                                                   =   0000FAF6 G
     _g_ASPCT1                                                   =   0000F40B G
     _g_ASPCT2                                                   =   0000F40D G
@@ -256,7 +256,7 @@ Hexadecimal [32-Bits]
 
 Area Table
 
-   0 _CODE                                      size      53F   flags    0
+   0 _CODE                                      size      56C   flags    0
    1 _DATA                                      size       27   flags    0
    2 _INITIALIZED                               size        0   flags    0
    3 _DABS                                      size        0   flags    8

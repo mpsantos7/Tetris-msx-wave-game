@@ -299,18 +299,18 @@
                                     299 ; code
                                     300 ;--------------------------------------------------------
                                     301 	.area _CODE
-                                    302 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:139: u8 Print_MergeColor(u8 color)
+                                    302 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:129: u8 Print_MergeColor(u8 color)
                                     303 ;	---------------------------------
                                     304 ; Function Print_MergeColor
                                     305 ; ---------------------------------
     00000000                        306 _Print_MergeColor::
     00000000 4F               [ 4]  307 	ld	c, a
-                                    308 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
+                                    308 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
     00000001 3Ar00r00         [13]  309 	ld	a, (#_g_VDP_Data + 0)
-                                    310 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:141: switch (VDP_GetMode())
+                                    310 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:131: switch (VDP_GetMode())
     00000004 FE 06            [ 7]  311 	cp	a, #0x06
     00000006 20 0D            [12]  312 	jr	nz, 00102$
-                                    313 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:144: case VDP_MODE_GRAPHIC4: return (color & 0x0F) << 4 | (color & 0x0F);
+                                    313 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:134: case VDP_MODE_GRAPHIC4: return (color & 0x0F) << 4 | (color & 0x0F);
     00000008 79               [ 4]  314 	ld	a, c
     00000009 E6 0F            [ 7]  315 	and	a, #0x0f
     0000000B 87               [ 4]  316 	add	a, a
@@ -322,11 +322,11 @@
     00000011 E6 0F            [ 7]  322 	and	a, #0x0f
     00000013 B0               [ 4]  323 	or	a, b
     00000014 C9               [10]  324 	ret
-                                    325 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:155: }
+                                    325 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:145: }
     00000015                        326 00102$:
-                                    327 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:156: return color;
+                                    327 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:146: return color;
     00000015 79               [ 4]  328 	ld	a, c
-                                    329 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:157: }
+                                    329 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:147: }
     00000016 C9               [10]  330 	ret
                          0000F380   331 _g_RDPRIM	=	0xf380
                          0000F385   332 _g_WRPRIM	=	0xf385
@@ -496,88 +496,88 @@
     00000024 44                     496 	.db #0x44	; 68	'D'
     00000025 45                     497 	.db #0x45	; 69	'E'
     00000026 46                     498 	.db #0x46	; 70	'F'
-                                    499 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:168: bool Print_Initialize()
+                                    499 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:158: bool Print_Initialize()
                                     500 ;	---------------------------------
                                     501 ; Function Print_Initialize
                                     502 ; ---------------------------------
     00000027                        503 _Print_Initialize::
-                                    504 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:170: Print_SetColor(0xF, 0x0);
+                                    504 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:160: Print_SetColor(0xF, 0x0);
     00000027 2E 00            [ 7]  505 	ld	l, #0x00
     00000029 3E 0F            [ 7]  506 	ld	a, #0x0f
     0000002B CDr7Cr01         [17]  507 	call	_Print_SetColor
-                                    508 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:301: PRINT_DATA.CursorX = x;
+                                    508 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:268: PRINT_DATA.CursorX = x;
     0000002E 21 00 00         [10]  509 	ld	hl, #0x0000
     00000031 22r05r00         [16]  510 	ld	((_g_PrintData + 5)), hl
-                                    511 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:302: PRINT_DATA.CursorY = y;
+                                    511 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:269: PRINT_DATA.CursorY = y;
     00000034 21r07r00         [10]  512 	ld	hl, #_g_PrintData + 7
     00000037 36 00            [10]  513 	ld	(hl), #0x00
-                                    514 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
+                                    514 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
     00000039 3Ar00r00         [13]  515 	ld	a, (#_g_VDP_Data + 0)
-                                    516 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:179: switch (VDP_GetMode()) // Screen mode specific initialization
+                                    516 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:169: switch (VDP_GetMode()) // Screen mode specific initialization
     0000003C FE 06            [ 7]  517 	cp	a, #0x06
     0000003E 20 0E            [12]  518 	jr	nz, 00102$
-                                    519 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:336: inline void Print_SetTabSize(u8 size) { PRINT_DATA.TabSize = size; }
+                                    519 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:303: inline void Print_SetTabSize(u8 size) { PRINT_DATA.TabSize = size; }
     00000040 21r04r00         [10]  520 	ld	hl, #_g_PrintData + 4
     00000043 36 18            [10]  521 	ld	(hl), #0x18
-                                    522 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:223: PRINT_DATA.ScreenWidth = 256;
+                                    522 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:213: PRINT_DATA.ScreenWidth = 256;
     00000045 21 00 01         [10]  523 	ld	hl, #0x0100
     00000048 22r10r00         [16]  524 	ld	((_g_PrintData + 16)), hl
-                                    525 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:224: break;
+                                    525 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:214: break;
     0000004B C3r50r00         [10]  526 	jp	00103$
-                                    527 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:246: default:
+                                    527 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:236: default:
     0000004E                        528 00102$:
-                                    529 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:248: return FALSE;
+                                    529 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:238: return FALSE;
     0000004E AF               [ 4]  530 	xor	a, a
     0000004F C9               [10]  531 	ret
-                                    532 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:249: }
+                                    532 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:239: }
     00000050                        533 00103$:
-                                    534 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:253: return TRUE;
+                                    534 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:243: return TRUE;
     00000050 3E 01            [ 7]  535 	ld	a, #0x01
-                                    536 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:254: }
+                                    536 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:244: }
     00000052 C9               [10]  537 	ret
-                                    538 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:258: void Print_SetMode(u8 mode)
+                                    538 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:248: void Print_SetMode(u8 mode)
                                     539 ;	---------------------------------
                                     540 ; Function Print_SetMode
                                     541 ; ---------------------------------
     00000053                        542 _Print_SetMode::
     00000053 4F               [ 4]  543 	ld	c, a
-                                    544 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:260: PRINT_DATA.SourceMode = mode;
+                                    544 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:250: PRINT_DATA.SourceMode = mode;
     00000054 21r0Fr00         [10]  545 	ld	hl, #_g_PrintData + 15
     00000057 ED 67            [18]  546 	rrd
     00000059 79               [ 4]  547 	ld	a, c
     0000005A ED 6F            [18]  548 	rld
-                                    549 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:262: switch (PRINT_DATA.SourceMode)
+                                    549 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:252: switch (PRINT_DATA.SourceMode)
     0000005C 7E               [ 7]  550 	ld	a, (hl)
     0000005D E6 0F            [ 7]  551 	and	a, #0x0f
     0000005F 28 05            [12]  552 	jr	z, 00101$
     00000061 FE 01            [ 7]  553 	cp	a, #0x01
     00000063 28 12            [12]  554 	jr	z, 00105$
     00000065 C9               [10]  555 	ret
-                                    556 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:265: case PRINT_MODE_BITMAP:
+                                    556 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:255: case PRINT_MODE_BITMAP:
     00000066                        557 00101$:
-                                    558 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
+                                    558 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
     00000066 3Ar00r00         [13]  559 	ld	a, (#_g_VDP_Data + 0)
-                                    560 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:267: switch (VDP_GetMode()) // Screen mode specific initialization
+                                    560 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:257: switch (VDP_GetMode()) // Screen mode specific initialization
     00000069 FE 06            [ 7]  561 	cp	a, #0x06
     0000006B 28 03            [12]  562 	jr	z, 00103$
     0000006D FE 08            [ 7]  563 	cp	a, #0x08
     0000006F C0               [11]  564 	ret	nz
-                                    565 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:276: case VDP_MODE_GRAPHIC6:
+                                    565 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:266: case VDP_MODE_GRAPHIC6:
     00000070                        566 00103$:
-                                    567 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:277: PRINT_DATA.DrawChar = DrawChar_4B;
+                                    567 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:267: PRINT_DATA.DrawChar = DrawChar_4B;
     00000070 21r9Er01         [10]  568 	ld	hl, #_DrawChar_4B
     00000073 22r0Dr00         [16]  569 	ld	((_g_PrintData + 13)), hl
-                                    570 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:286: break;
+                                    570 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:276: break;
     00000076 C9               [10]  571 	ret
-                                    572 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:289: case PRINT_MODE_BITMAP_TRANS:
+                                    572 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:279: case PRINT_MODE_BITMAP_TRANS:
     00000077                        573 00105$:
-                                    574 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:291: PRINT_DATA.DrawChar = DrawChar_Trans;
-    00000077 21r43r02         [10]  575 	ld	hl, #_DrawChar_Trans
+                                    574 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:281: PRINT_DATA.DrawChar = DrawChar_Trans;
+    00000077 21r51r02         [10]  575 	ld	hl, #_DrawChar_Trans
     0000007A 22r0Dr00         [16]  576 	ld	((_g_PrintData + 13)), hl
-                                    577 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:332: };
-                                    578 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:333: }
+                                    577 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:322: };
+                                    578 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:323: }
     0000007D C9               [10]  579 	ret
-                                    580 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:338: void Print_SetFont(const u8* font)
+                                    580 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:328: void Print_SetFont(const u8* font)
                                     581 ;	---------------------------------
                                     582 ; Function Print_SetFont
                                     583 ; ---------------------------------
@@ -588,40 +588,40 @@
     00000086 F5               [11]  588 	push	af
     00000087 F5               [11]  589 	push	af
     00000088 EB               [ 4]  590 	ex	de, hl
-                                    591 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:340: if (font == NULL) // Use Bios font (if any)
+                                    591 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:330: if (font == NULL) // Use Bios font (if any)
     00000089 7A               [ 4]  592 	ld	a, d
     0000008A B3               [ 4]  593 	or	a, e
     0000008B 20 40            [12]  594 	jr	nz, 00102$
-                                    595 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:341: Print_SetFontEx(8, 8, 6, 8, 1, 255, (const u8*)g_CGTABL + 8);
+                                    595 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:331: Print_SetFontEx(8, 8, 6, 8, 1, 255, (const u8*)g_CGTABL + 8);
     0000008D ED 4B 04 00      [20]  596 	ld	bc, (_g_CGTABL)
     00000091 21 08 00         [10]  597 	ld	hl, #0x0008
     00000094 09               [11]  598 	add	hl, bc
     00000095 EB               [ 4]  599 	ex	de, hl
-                                    600 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:275: PRINT_DATA.PatternX     = patternX;
+                                    600 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:242: PRINT_DATA.PatternX     = patternX;
     00000096 21r00r00         [10]  601 	ld	hl, #_g_PrintData
     00000099 36 08            [10]  602 	ld	(hl), #0x08
-                                    603 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:276: PRINT_DATA.PatternY     = patternY;
+                                    603 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:243: PRINT_DATA.PatternY     = patternY;
     0000009B 01r01r00         [10]  604 	ld	bc, #_g_PrintData + 1
     0000009E 3E 08            [ 7]  605 	ld	a, #0x08
     000000A0 02               [ 7]  606 	ld	(bc), a
-                                    607 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:277: PRINT_DATA.UnitX        = sizeX;
+                                    607 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:244: PRINT_DATA.UnitX        = sizeX;
     000000A1 21r02r00         [10]  608 	ld	hl, #_g_PrintData + 2
     000000A4 36 06            [10]  609 	ld	(hl), #0x06
-                                    610 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:278: PRINT_DATA.UnitY        = sizeY;
+                                    610 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:245: PRINT_DATA.UnitY        = sizeY;
     000000A6 21r03r00         [10]  611 	ld	hl, #_g_PrintData + 3
     000000A9 36 08            [10]  612 	ld	(hl), #0x08
-                                    613 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:279: PRINT_DATA.CharFirst    = firstChr;
+                                    613 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:246: PRINT_DATA.CharFirst    = firstChr;
     000000AB 21r0Ar00         [10]  614 	ld	hl, #_g_PrintData + 10
     000000AE 36 01            [10]  615 	ld	(hl), #0x01
-                                    616 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:280: PRINT_DATA.CharLast     = lastChr;
+                                    616 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:247: PRINT_DATA.CharLast     = lastChr;
     000000B0 21r0Br00         [10]  617 	ld	hl, #_g_PrintData + 11
     000000B3 36 FF            [10]  618 	ld	(hl), #0xff
-                                    619 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:281: PRINT_DATA.CharCount    = lastChr - firstChr + 1;
+                                    619 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:248: PRINT_DATA.CharCount    = lastChr - firstChr + 1;
     000000B5 21r0Cr00         [10]  620 	ld	hl, #_g_PrintData + 12
     000000B8 36 FF            [10]  621 	ld	(hl), #0xff
-                                    622 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:282: PRINT_DATA.FontPatterns = patterns;
+                                    622 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:249: PRINT_DATA.FontPatterns = patterns;
     000000BA ED 53r12r00      [20]  623 	ld	((_g_PrintData + 18)), de
-                                    624 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:283: PRINT_DATA.FontAddr     = PRINT_DATA.FontPatterns - (firstChr * PRINT_DATA.PatternY); // pre-compute address of the virtual index 0 character (used to quick drawing in PutChar_GX functions)
+                                    624 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:250: PRINT_DATA.FontAddr     = PRINT_DATA.FontPatterns - (firstChr * PRINT_DATA.PatternY); // pre-compute address of the virtual index 0 character (used to quick drawing in PutChar_GX functions)
     000000BE 0A               [ 7]  625 	ld	a, (bc)
     000000BF 4F               [ 4]  626 	ld	c, a
     000000C0 7B               [ 4]  627 	ld	a, e
@@ -631,10 +631,10 @@
     000000C4 DE 00            [ 7]  631 	sbc	a, #0x00
     000000C6 67               [ 4]  632 	ld	h, a
     000000C7 22r14r00         [16]  633 	ld	((_g_PrintData + 20)), hl
-                                    634 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:341: Print_SetFontEx(8, 8, 6, 8, 1, 255, (const u8*)g_CGTABL + 8);
+                                    634 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:331: Print_SetFontEx(8, 8, 6, 8, 1, 255, (const u8*)g_CGTABL + 8);
     000000CA C3r52r01         [10]  635 	jp	00106$
     000000CD                        636 00102$:
-                                    637 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:343: Print_SetFontEx(font[0] >> 4, font[0] & 0x0F, font[1] >> 4, font[1] & 0x0F, font[2], font[3], font+4);
+                                    637 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:333: Print_SetFontEx(font[0] >> 4, font[0] & 0x0F, font[1] >> 4, font[1] & 0x0F, font[2], font[3], font+4);
     000000CD 21 04 00         [10]  638 	ld	hl, #0x0004
     000000D0 19               [11]  639 	add	hl, de
     000000D1 4D               [ 4]  640 	ld	c, l
@@ -677,37 +677,37 @@
     00000101 07               [ 4]  677 	rlca
     00000102 E6 0F            [ 7]  678 	and	a, #0x0f
     00000104 57               [ 4]  679 	ld	d, a
-                                    680 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:275: PRINT_DATA.PatternX     = patternX;
+                                    680 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:242: PRINT_DATA.PatternX     = patternX;
     00000105 21r00r00         [10]  681 	ld	hl, #_g_PrintData
     00000108 72               [ 7]  682 	ld	(hl), d
-                                    683 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:276: PRINT_DATA.PatternY     = patternY;
+                                    683 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:243: PRINT_DATA.PatternY     = patternY;
     00000109 21r01r00         [10]  684 	ld	hl, #_g_PrintData + 1
     0000010C 73               [ 7]  685 	ld	(hl), e
-                                    686 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:277: PRINT_DATA.UnitX        = sizeX;
+                                    686 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:244: PRINT_DATA.UnitX        = sizeX;
     0000010D 11r02r00         [10]  687 	ld	de, #_g_PrintData + 2
     00000110 DD 7E FF         [19]  688 	ld	a, -1 (ix)
     00000113 12               [ 7]  689 	ld	(de), a
-                                    690 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:278: PRINT_DATA.UnitY        = sizeY;
+                                    690 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:245: PRINT_DATA.UnitY        = sizeY;
     00000114 11r03r00         [10]  691 	ld	de, #_g_PrintData + 3
     00000117 DD 7E FE         [19]  692 	ld	a, -2 (ix)
     0000011A 12               [ 7]  693 	ld	(de), a
-                                    694 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:279: PRINT_DATA.CharFirst    = firstChr;
+                                    694 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:246: PRINT_DATA.CharFirst    = firstChr;
     0000011B 11r0Ar00         [10]  695 	ld	de, #_g_PrintData + 10
     0000011E DD 7E FD         [19]  696 	ld	a, -3 (ix)
     00000121 12               [ 7]  697 	ld	(de), a
-                                    698 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:280: PRINT_DATA.CharLast     = lastChr;
+                                    698 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:247: PRINT_DATA.CharLast     = lastChr;
     00000122 11r0Br00         [10]  699 	ld	de, #_g_PrintData + 11
     00000125 DD 7E FC         [19]  700 	ld	a, -4 (ix)
     00000128 12               [ 7]  701 	ld	(de), a
-                                    702 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:281: PRINT_DATA.CharCount    = lastChr - firstChr + 1;
+                                    702 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:248: PRINT_DATA.CharCount    = lastChr - firstChr + 1;
     00000129 11r0Cr00         [10]  703 	ld	de, #_g_PrintData + 12
     0000012C DD 7E FC         [19]  704 	ld	a, -4 (ix)
     0000012F DD 96 FD         [19]  705 	sub	a, -3 (ix)
     00000132 3C               [ 4]  706 	inc	a
     00000133 12               [ 7]  707 	ld	(de), a
-                                    708 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:282: PRINT_DATA.FontPatterns = patterns;
+                                    708 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:249: PRINT_DATA.FontPatterns = patterns;
     00000134 ED 43r12r00      [20]  709 	ld	((_g_PrintData + 18)), bc
-                                    710 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:283: PRINT_DATA.FontAddr     = PRINT_DATA.FontPatterns - (firstChr * PRINT_DATA.PatternY); // pre-compute address of the virtual index 0 character (used to quick drawing in PutChar_GX functions)
+                                    710 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:250: PRINT_DATA.FontAddr     = PRINT_DATA.FontPatterns - (firstChr * PRINT_DATA.PatternY); // pre-compute address of the virtual index 0 character (used to quick drawing in PutChar_GX functions)
     00000138 5E               [ 7]  711 	ld	e, (hl)
     00000139 C5               [11]  712 	push	bc
     0000013A DD 66 FD         [19]  713 	ld	h, -3 (ix)
@@ -728,25 +728,25 @@
     0000014D 9C               [ 4]  728 	sbc	a, h
     0000014E 67               [ 4]  729 	ld	h, a
     0000014F 22r14r00         [16]  730 	ld	((_g_PrintData + 20)), hl
-                                    731 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:343: Print_SetFontEx(font[0] >> 4, font[0] & 0x0F, font[1] >> 4, font[1] & 0x0F, font[2], font[3], font+4);
+                                    731 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:333: Print_SetFontEx(font[0] >> 4, font[0] & 0x0F, font[1] >> 4, font[1] & 0x0F, font[2], font[3], font+4);
     00000152                        732 00106$:
-                                    733 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:344: }
+                                    733 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:334: }
     00000152 DD F9            [10]  734 	ld	sp, ix
     00000154 DD E1            [14]  735 	pop	ix
     00000156 C9               [10]  736 	ret
-                                    737 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:349: void Print_InitColorBuffer(u8 t, u8 b)
+                                    737 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:339: void Print_InitColorBuffer(u8 t, u8 b)
                                     738 ;	---------------------------------
                                     739 ; Function Print_InitColorBuffer
                                     740 ; ---------------------------------
     00000157                        741 _Print_InitColorBuffer::
     00000157 4F               [ 4]  742 	ld	c, a
     00000158 45               [ 4]  743 	ld	b, l
-                                    744 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
+                                    744 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
     00000159 3Ar00r00         [13]  745 	ld	a, (#_g_VDP_Data + 0)
-                                    746 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:352: switch (VDP_GetMode())
+                                    746 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:342: switch (VDP_GetMode())
     0000015C FE 06            [ 7]  747 	cp	a, #0x06
     0000015E C0               [11]  748 	ret	nz
-                                    749 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:361: PRINT_DATA.Buffer[0] = (b << 4) | b;	// [ 0, 0 ]
+                                    749 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:351: PRINT_DATA.Buffer[0] = (b << 4) | b;	// [ 0, 0 ]
     0000015F 78               [ 4]  750 	ld	a, b
     00000160 87               [ 4]  751 	add	a, a
     00000161 87               [ 4]  752 	add	a, a
@@ -756,12 +756,12 @@
     00000165 B0               [ 4]  756 	or	a, b
     00000166 21r16r00         [10]  757 	ld	hl, #(_g_PrintData + 22)
     00000169 77               [ 7]  758 	ld	(hl), a
-                                    759 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:362: PRINT_DATA.Buffer[1] = (b << 4) | t;	// [ 0, 1 ]
+                                    759 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:352: PRINT_DATA.Buffer[1] = (b << 4) | t;	// [ 0, 1 ]
     0000016A 23               [ 6]  760 	inc	hl
     0000016B 7B               [ 4]  761 	ld	a, e
     0000016C B1               [ 4]  762 	or	a, c
     0000016D 77               [ 7]  763 	ld	(hl), a
-                                    764 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:363: PRINT_DATA.Buffer[2] = (t << 4) | b;	// [ 1, 0 ]
+                                    764 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:353: PRINT_DATA.Buffer[2] = (t << 4) | b;	// [ 1, 0 ]
     0000016E 23               [ 6]  765 	inc	hl
     0000016F 79               [ 4]  766 	ld	a, c
     00000170 87               [ 4]  767 	add	a, a
@@ -771,55 +771,55 @@
     00000174 5F               [ 4]  771 	ld	e, a
     00000175 B0               [ 4]  772 	or	a, b
     00000176 77               [ 7]  773 	ld	(hl), a
-                                    774 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:364: PRINT_DATA.Buffer[3] = (t << 4) | t;	// [ 1, 1 ]
+                                    774 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:354: PRINT_DATA.Buffer[3] = (t << 4) | t;	// [ 1, 1 ]
     00000177 23               [ 6]  775 	inc	hl
     00000178 7B               [ 4]  776 	ld	a, e
     00000179 B1               [ 4]  777 	or	a, c
     0000017A 77               [ 7]  778 	ld	(hl), a
-                                    779 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:399: }	
-                                    780 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:400: }
+                                    779 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:389: }	
+                                    780 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:390: }
     0000017B C9               [10]  781 	ret
-                                    782 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:407: void Print_SetColor(u8 text, u8 bg)
+                                    782 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:397: void Print_SetColor(u8 text, u8 bg)
                                     783 ;	---------------------------------
                                     784 ; Function Print_SetColor
                                     785 ; ---------------------------------
     0000017C                        786 _Print_SetColor::
     0000017C 4F               [ 4]  787 	ld	c, a
     0000017D 5D               [ 4]  788 	ld	e, l
-                                    789 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
-                                    790 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:499: return mode >= VDP_MODE_GRAPHIC4;
+                                    789 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
+                                    790 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:499: return mode >= VDP_MODE_GRAPHIC4;
     0000017E 3Ar00r00         [13]  791 	ld	a, (#_g_VDP_Data+0)
     00000181 D6 06            [ 7]  792 	sub	a, #0x06
     00000183 3E 00            [ 7]  793 	ld	a, #0x00
     00000185 17               [ 4]  794 	rla
-                                    795 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:409: if (VDP_IsBitmapMode(VDP_GetMode())) // Bitmap mode
+                                    795 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:399: if (VDP_IsBitmapMode(VDP_GetMode())) // Bitmap mode
     00000186 EE 01            [ 7]  796 	xor	a,#0x01
     00000188 C8               [11]  797 	ret	z
-                                    798 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:417: PRINT_DATA.TextColor = t;
+                                    798 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:407: PRINT_DATA.TextColor = t;
     00000189 21r08r00         [10]  799 	ld	hl, #(_g_PrintData + 8)
     0000018C 71               [ 7]  800 	ld	(hl), c
-                                    801 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:429: PRINT_DATA.BGColor = b;
+                                    801 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:419: PRINT_DATA.BGColor = b;
     0000018D 23               [ 6]  802 	inc	hl
     0000018E 73               [ 7]  803 	ld	(hl), e
-                                    804 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:431: Print_InitColorBuffer(t, b);
+                                    804 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:421: Print_InitColorBuffer(t, b);
     0000018F 6B               [ 4]  805 	ld	l, e
     00000190 79               [ 4]  806 	ld	a, c
-                                    807 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:475: }
+                                    807 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:465: }
     00000191 C3r57r01         [10]  808 	jp	_Print_InitColorBuffer
-                                    809 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:589: void Print_SetBitmapFont(const u8* font)
+                                    809 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:579: void Print_SetBitmapFont(const u8* font)
                                     810 ;	---------------------------------
                                     811 ; Function Print_SetBitmapFont
                                     812 ; ---------------------------------
     00000194                        813 _Print_SetBitmapFont::
-                                    814 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:591: Print_SetFont(font);
+                                    814 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:581: Print_SetFont(font);
     00000194 CDr7Er00         [17]  815 	call	_Print_SetFont
-                                    816 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:592: Print_SetMode(PRINT_MODE_BITMAP);
+                                    816 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:582: Print_SetMode(PRINT_MODE_BITMAP);
     00000197 AF               [ 4]  817 	xor	a, a
     00000198 CDr53r00         [17]  818 	call	_Print_SetMode
-                                    819 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:593: Print_Initialize();
-                                    820 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:594: }
+                                    819 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:583: Print_Initialize();
+                                    820 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:584: }
     0000019B C3r27r00         [10]  821 	jp	_Print_Initialize
-                                    822 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:629: void DrawChar_4B(u8 chr)
+                                    822 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:619: void DrawChar_4B(u8 chr)
                                     823 ;	---------------------------------
                                     824 ; Function DrawChar_4B
                                     825 ; ---------------------------------
@@ -829,7 +829,7 @@
     000001A4 DD 39            [15]  829 	add	ix, sp
     000001A6 F5               [11]  830 	push	af
     000001A7 5F               [ 4]  831 	ld	e, a
-                                    832 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:631: const u8* patterns = PRINT_DATA.FontAddr + chr * PRINT_H(PRINT_DATA.PatternY); // Get character patterns' base address
+                                    832 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:621: const u8* patterns = PRINT_DATA.FontAddr + chr * PRINT_H(PRINT_DATA.PatternY); // Get character patterns' base address
     000001A8 ED 4Br14r00      [20]  833 	ld	bc, (#_g_PrintData + 20)
     000001AC 16 00            [ 7]  834 	ld	d, #0x00
     000001AE EB               [ 4]  835 	ex	de, hl
@@ -838,20 +838,20 @@
     000001B1 29               [11]  838 	add	hl, hl
     000001B2 09               [11]  839 	add	hl, bc
     000001B3 EB               [ 4]  840 	ex	de, hl
-                                    841 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:635: u8* l = (u8*)g_HeapStartAddress;
+                                    841 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:625: u8* l = (u8*)g_HeapStartAddress;
     000001B4 ED 4Br00r00      [20]  842 	ld	bc, (_g_HeapStartAddress)
-                                    843 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:636: for (u8 j = 0; j < PRINT_H(PRINT_DATA.PatternY); ++j) // Unpack each 6/8-bits line to buffer and send it to VRAM
+                                    843 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:626: for (u8 j = 0; j < PRINT_H(PRINT_DATA.PatternY); ++j) // Unpack each 6/8-bits line to buffer and send it to VRAM
     000001B8 DD 36 FF 00      [19]  844 	ld	-1 (ix), #0x00
     000001BC                        845 00105$:
     000001BC DD 7E FF         [19]  846 	ld	a, -1 (ix)
     000001BF D6 08            [ 7]  847 	sub	a, #0x08
-    000001C1 30 45            [12]  848 	jr	nc, 00101$
-                                    849 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:641: u8 f = patterns[j];
+    000001C1 30 55            [12]  848 	jr	nc, 00101$
+                                    849 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:631: u8 f = patterns[j];
     000001C3 DD 6E FF         [19]  850 	ld	l, -1 (ix)
     000001C6 26 00            [ 7]  851 	ld	h, #0x00
     000001C8 19               [11]  852 	add	hl, de
     000001C9 7E               [ 7]  853 	ld	a, (hl)
-                                    854 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:642: *l++ = PRINT_DATA.Buffer[f >> 6];
+                                    854 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:632: *l++ = PRINT_DATA.Buffer[f >> 6];
     000001CA DD 77 FE         [19]  855 	ld	-2 (ix), a
     000001CD 07               [ 4]  856 	rlca
     000001CE 07               [ 4]  857 	rlca
@@ -864,7 +864,7 @@
     000001D9 7E               [ 7]  864 	ld	a, (hl)
     000001DA 02               [ 7]  865 	ld	(bc), a
     000001DB 03               [ 6]  866 	inc	bc
-                                    867 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:643: *l++ = PRINT_DATA.Buffer[(f >> 4) & 0x03];
+                                    867 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:633: *l++ = PRINT_DATA.Buffer[(f >> 4) & 0x03];
     000001DC DD 7E FE         [19]  868 	ld	a, -2 (ix)
     000001DF 07               [ 4]  869 	rlca
     000001E0 07               [ 4]  870 	rlca
@@ -879,7 +879,7 @@
     000001ED 7E               [ 7]  879 	ld	a, (hl)
     000001EE 02               [ 7]  880 	ld	(bc), a
     000001EF 03               [ 6]  881 	inc	bc
-                                    882 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:644: *l++ = PRINT_DATA.Buffer[(f >> 2) & 0x03];
+                                    882 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:634: *l++ = PRINT_DATA.Buffer[(f >> 2) & 0x03];
     000001F0 DD 7E FE         [19]  883 	ld	a, -2 (ix)
     000001F3 0F               [ 4]  884 	rrca
     000001F4 0F               [ 4]  885 	rrca
@@ -892,643 +892,649 @@
     000001FF 7E               [ 7]  892 	ld	a, (hl)
     00000200 02               [ 7]  893 	ld	(bc), a
     00000201 03               [ 6]  894 	inc	bc
-                                    895 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:636: for (u8 j = 0; j < PRINT_H(PRINT_DATA.PatternY); ++j) // Unpack each 6/8-bits line to buffer and send it to VRAM
-    00000202 DD 34 FF         [23]  896 	inc	-1 (ix)
-    00000205 C3rBCr01         [10]  897 	jp	00105$
-    00000208                        898 00101$:
-                                    899 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:649: VDP_CommandHMMC((u8*)g_HeapStartAddress, PRINT_DATA.CursorX, PRINT_DATA.CursorY, DATA_LEN, PRINT_H(PRINT_DATA.PatternY));
-    00000208 21r07r00         [10]  900 	ld	hl, #_g_PrintData + 7
-    0000020B 4E               [ 7]  901 	ld	c, (hl)
-    0000020C 06 00            [ 7]  902 	ld	b, #0x00
-    0000020E 2Ar05r00         [16]  903 	ld	hl, (#_g_PrintData + 5)
-    00000211 ED 5Br00r00      [20]  904 	ld	de, (_g_HeapStartAddress)
-                                    905 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:23: g_VDP_Command.DX = dx;
-    00000215 22r04r00         [16]  906 	ld	((_g_VDP_Command + 4)), hl
-                                    907 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:24: g_VDP_Command.DY = dy;
-    00000218 ED 43r06r00      [20]  908 	ld	((_g_VDP_Command + 6)), bc
-                                    909 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:25: g_VDP_Command.NX = nx;
-    0000021C 21 06 00         [10]  910 	ld	hl, #0x0006
-    0000021F 22r08r00         [16]  911 	ld	((_g_VDP_Command + 8)), hl
-                                    912 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:26: g_VDP_Command.NY = ny;
-    00000222 2E 08            [ 7]  913 	ld	l, #0x08
-    00000224 22r0Ar00         [16]  914 	ld	((_g_VDP_Command + 10)), hl
-                                    915 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:27: g_VDP_Command.CLR = *addr;
-    00000227 1A               [ 7]  916 	ld	a, (de)
-    00000228 32r0Cr00         [13]  917 	ld	(#(_g_VDP_Command + 12)), a
-                                    918 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:28: g_VDP_Command.ARG = arg; 
-    0000022B 21r0Dr00         [10]  919 	ld	hl, #_g_VDP_Command + 13
-    0000022E 36 00            [10]  920 	ld	(hl), #0x00
-                                    921 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:29: g_VDP_Command.CMD = VDP_CMD_HMMC;
-    00000230 21r0Er00         [10]  922 	ld	hl, #_g_VDP_Command + 14
-    00000233 36 F0            [10]  923 	ld	(hl), #0xf0
-                                    924 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:30: VDP_CommandSetupR36();
-    00000235 D5               [11]  925 	push	de
-    00000236 CDr00r00         [17]  926 	call	_VDP_CommandSetupR36
-    00000239 D1               [10]  927 	pop	de
-                                    928 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:31: VDP_CommandWriteLoop(addr);
-    0000023A EB               [ 4]  929 	ex	de, hl
-    0000023B CDr00r00         [17]  930 	call	_VDP_CommandWriteLoop
-                                    931 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:649: VDP_CommandHMMC((u8*)g_HeapStartAddress, PRINT_DATA.CursorX, PRINT_DATA.CursorY, DATA_LEN, PRINT_H(PRINT_DATA.PatternY));
-                                    932 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:650: }
-    0000023E DD F9            [10]  933 	ld	sp, ix
-    00000240 DD E1            [14]  934 	pop	ix
-    00000242 C9               [10]  935 	ret
-                                    936 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:681: void DrawChar_Trans(u8 chr)
-                                    937 ;	---------------------------------
-                                    938 ; Function DrawChar_Trans
-                                    939 ; ---------------------------------
-    00000243                        940 _DrawChar_Trans::
-    00000243 DD E5            [15]  941 	push	ix
-    00000245 DD 21 00 00      [14]  942 	ld	ix,	#0
-    00000249 DD 39            [15]  943 	add	ix, sp
-    0000024B F5               [11]  944 	push	af
-    0000024C 5F               [ 4]  945 	ld	e, a
-                                    946 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:683: const u8* patterns = PRINT_DATA.FontAddr + chr * PRINT_H(PRINT_DATA.PatternY); // Get character patterns' base address
-    0000024D ED 4Br14r00      [20]  947 	ld	bc, (#_g_PrintData + 20)
-    00000251 16 00            [ 7]  948 	ld	d, #0x00
-    00000253 EB               [ 4]  949 	ex	de, hl
-    00000254 29               [11]  950 	add	hl, hl
-    00000255 29               [11]  951 	add	hl, hl
-    00000256 29               [11]  952 	add	hl, hl
-    00000257 09               [11]  953 	add	hl, bc
-    00000258 E3               [19]  954 	ex	(sp), hl
-                                    955 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:742: g_VDP_Command.DY = PRINT_DATA.CursorY;
-    00000259 21r07r00         [10]  956 	ld	hl, #_g_PrintData + 7
-    0000025C 6E               [ 7]  957 	ld	l, (hl)
-    0000025D 26 00            [ 7]  958 	ld	h, #0x00
-    0000025F 22r06r00         [16]  959 	ld	((_g_VDP_Command + 6)), hl
-                                    960 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:743: g_VDP_Command.ARG = 0;
-    00000262 21r0Dr00         [10]  961 	ld	hl, #_g_VDP_Command + 13
-    00000265 36 00            [10]  962 	ld	(hl), #0x00
-                                    963 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:744: g_VDP_Command.CMD = VDP_CMD_PSET + 0;
-    00000267 21r0Er00         [10]  964 	ld	hl, #_g_VDP_Command + 14
-    0000026A 36 50            [10]  965 	ld	(hl), #0x50
-                                    966 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:746: g_VDP_Command.CLR = PRINT_DATA.TextColor;
-    0000026C 3Ar08r00         [13]  967 	ld	a, (#_g_PrintData + 8)
-    0000026F 32r0Cr00         [13]  968 	ld	(#(_g_VDP_Command + 12)), a
-                                    969 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:748: for (u8 j = 0; j < PRINT_H(PRINT_DATA.PatternY); ++j)
-    00000272 0E 00            [ 7]  970 	ld	c, #0x00
-    00000274                        971 00119$:
-    00000274 79               [ 4]  972 	ld	a, c
-    00000275 D6 08            [ 7]  973 	sub	a, #0x08
-    00000277 D2r0Ar03         [10]  974 	jp	nc, 00121$
-                                    975 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:753: g_VDP_Command.DX = PRINT_DATA.CursorX;
-    0000027A 2Ar05r00         [16]  976 	ld	hl, (#_g_PrintData + 5)
-    0000027D 22r04r00         [16]  977 	ld	((_g_VDP_Command + 4)), hl
-                                    978 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:755: u8 f = patterns[j];
-    00000280 E1               [10]  979 	pop	hl
-    00000281 E5               [11]  980 	push	hl
-    00000282 06 00            [ 7]  981 	ld	b, #0x00
-    00000284 09               [11]  982 	add	hl, bc
-    00000285 46               [ 7]  983 	ld	b, (hl)
-                                    984 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:756: if (f & BIT_7) VDP_CommandSetupR36(); g_VDP_Command.DX++;
-    00000286 CB 78            [ 8]  985 	bit	7, b
-    00000288 28 05            [12]  986 	jr	z, 00102$
-    0000028A C5               [11]  987 	push	bc
-    0000028B CDr00r00         [17]  988 	call	_VDP_CommandSetupR36
-    0000028E C1               [10]  989 	pop	bc
-    0000028F                        990 00102$:
-    0000028F 2Ar04r00         [16]  991 	ld	hl, (#(_g_VDP_Command + 4) + 0)
-    00000292 23               [ 6]  992 	inc	hl
-    00000293 22r04r00         [16]  993 	ld	((_g_VDP_Command + 4)), hl
-                                    994 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:757: if (f & BIT_6) VDP_CommandSetupR36(); g_VDP_Command.DX++;
-    00000296 CB 70            [ 8]  995 	bit	6, b
-    00000298 28 05            [12]  996 	jr	z, 00104$
-    0000029A C5               [11]  997 	push	bc
-    0000029B CDr00r00         [17]  998 	call	_VDP_CommandSetupR36
-    0000029E C1               [10]  999 	pop	bc
-    0000029F                       1000 00104$:
-    0000029F 2Ar04r00         [16] 1001 	ld	hl, (#(_g_VDP_Command + 4) + 0)
-    000002A2 23               [ 6] 1002 	inc	hl
-    000002A3 22r04r00         [16] 1003 	ld	((_g_VDP_Command + 4)), hl
-                                   1004 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:758: if (f & BIT_5) VDP_CommandSetupR36(); g_VDP_Command.DX++;
-    000002A6 CB 68            [ 8] 1005 	bit	5, b
-    000002A8 28 05            [12] 1006 	jr	z, 00106$
-    000002AA C5               [11] 1007 	push	bc
-    000002AB CDr00r00         [17] 1008 	call	_VDP_CommandSetupR36
-    000002AE C1               [10] 1009 	pop	bc
-    000002AF                       1010 00106$:
-    000002AF 2Ar04r00         [16] 1011 	ld	hl, (#(_g_VDP_Command + 4) + 0)
-    000002B2 23               [ 6] 1012 	inc	hl
-    000002B3 22r04r00         [16] 1013 	ld	((_g_VDP_Command + 4)), hl
-                                   1014 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:759: if (f & BIT_4) VDP_CommandSetupR36(); g_VDP_Command.DX++;
-    000002B6 CB 60            [ 8] 1015 	bit	4, b
-    000002B8 28 05            [12] 1016 	jr	z, 00108$
-    000002BA C5               [11] 1017 	push	bc
-    000002BB CDr00r00         [17] 1018 	call	_VDP_CommandSetupR36
-    000002BE C1               [10] 1019 	pop	bc
-    000002BF                       1020 00108$:
-    000002BF 2Ar04r00         [16] 1021 	ld	hl, (#(_g_VDP_Command + 4) + 0)
-    000002C2 23               [ 6] 1022 	inc	hl
-    000002C3 22r04r00         [16] 1023 	ld	((_g_VDP_Command + 4)), hl
-                                   1024 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:760: if (f & BIT_3) VDP_CommandSetupR36(); g_VDP_Command.DX++;
-    000002C6 CB 58            [ 8] 1025 	bit	3, b
-    000002C8 28 05            [12] 1026 	jr	z, 00110$
-    000002CA C5               [11] 1027 	push	bc
-    000002CB CDr00r00         [17] 1028 	call	_VDP_CommandSetupR36
-    000002CE C1               [10] 1029 	pop	bc
-    000002CF                       1030 00110$:
-    000002CF 2Ar04r00         [16] 1031 	ld	hl, (#(_g_VDP_Command + 4) + 0)
-    000002D2 23               [ 6] 1032 	inc	hl
-    000002D3 22r04r00         [16] 1033 	ld	((_g_VDP_Command + 4)), hl
-                                   1034 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:761: if (f & BIT_2) VDP_CommandSetupR36(); g_VDP_Command.DX++;
-    000002D6 CB 50            [ 8] 1035 	bit	2, b
-    000002D8 28 05            [12] 1036 	jr	z, 00112$
-    000002DA C5               [11] 1037 	push	bc
-    000002DB CDr00r00         [17] 1038 	call	_VDP_CommandSetupR36
-    000002DE C1               [10] 1039 	pop	bc
-    000002DF                       1040 00112$:
-    000002DF 2Ar04r00         [16] 1041 	ld	hl, (#(_g_VDP_Command + 4) + 0)
-    000002E2 23               [ 6] 1042 	inc	hl
-    000002E3 22r04r00         [16] 1043 	ld	((_g_VDP_Command + 4)), hl
-                                   1044 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:762: if (f & BIT_1) VDP_CommandSetupR36(); g_VDP_Command.DX++;
-    000002E6 CB 48            [ 8] 1045 	bit	1, b
-    000002E8 28 05            [12] 1046 	jr	z, 00114$
-    000002EA C5               [11] 1047 	push	bc
-    000002EB CDr00r00         [17] 1048 	call	_VDP_CommandSetupR36
-    000002EE C1               [10] 1049 	pop	bc
-    000002EF                       1050 00114$:
-    000002EF 2Ar04r00         [16] 1051 	ld	hl, (#(_g_VDP_Command + 4) + 0)
-    000002F2 23               [ 6] 1052 	inc	hl
-    000002F3 22r04r00         [16] 1053 	ld	((_g_VDP_Command + 4)), hl
-                                   1054 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:763: if (f & BIT_0) VDP_CommandSetupR36();
-    000002F6 CB 40            [ 8] 1055 	bit	0, b
-    000002F8 28 05            [12] 1056 	jr	z, 00116$
-    000002FA C5               [11] 1057 	push	bc
-    000002FB CDr00r00         [17] 1058 	call	_VDP_CommandSetupR36
-    000002FE C1               [10] 1059 	pop	bc
-    000002FF                       1060 00116$:
-                                   1061 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:764: g_VDP_Command.DY++;
-    000002FF 2Ar06r00         [16] 1062 	ld	hl, (#(_g_VDP_Command + 6) + 0)
-    00000302 23               [ 6] 1063 	inc	hl
-    00000303 22r06r00         [16] 1064 	ld	((_g_VDP_Command + 6)), hl
-                                   1065 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:748: for (u8 j = 0; j < PRINT_H(PRINT_DATA.PatternY); ++j)
-    00000306 0C               [ 4] 1066 	inc	c
-    00000307 C3r74r02         [10] 1067 	jp	00119$
-    0000030A                       1068 00121$:
-                                   1069 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:766: }
-    0000030A DD F9            [10] 1070 	ld	sp, ix
-    0000030C DD E1            [14] 1071 	pop	ix
-    0000030E C9               [10] 1072 	ret
-                                   1073 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1106: void Print_Clear()
-                                   1074 ;	---------------------------------
-                                   1075 ; Function Print_Clear
-                                   1076 ; ---------------------------------
-    0000030F                       1077 _Print_Clear::
-                                   1078 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
-                                   1079 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:499: return mode >= VDP_MODE_GRAPHIC4;
-    0000030F 3Ar00r00         [13] 1080 	ld	a, (#_g_VDP_Data+0)
-    00000312 D6 06            [ 7] 1081 	sub	a, #0x06
-    00000314 3E 00            [ 7] 1082 	ld	a, #0x00
-    00000316 17               [ 4] 1083 	rla
-                                   1084 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1108: if (VDP_IsBitmapMode(VDP_GetMode())) // Bitmap mode
-    00000317 EE 01            [ 7] 1085 	xor	a,#0x01
-    00000319 C8               [11] 1086 	ret	z
-                                   1087 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1111: u8 color = Print_MergeColor(PRINT_DATA.BGColor);
-    0000031A 3Ar09r00         [13] 1088 	ld	a, (#_g_PrintData + 9)
-    0000031D CDr00r00         [17] 1089 	call	_Print_MergeColor
-    00000320 4F               [ 4] 1090 	ld	c, a
-                                   1091 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1112: VDP_CommandHMMV(0, 0, PRINT_DATA.ScreenWidth, 212, color); // @todo Check the 192/212 lines parameter
-    00000321 ED 5Br10r00      [20] 1092 	ld	de, (#_g_PrintData + 16)
-                                   1093 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:167: g_VDP_Command.DX = dx; 
-    00000325 21 00 00         [10] 1094 	ld	hl, #0x0000
-    00000328 22r04r00         [16] 1095 	ld	((_g_VDP_Command + 4)), hl
-                                   1096 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:168: g_VDP_Command.DY = dy; 
-    0000032B 22r06r00         [16] 1097 	ld	((_g_VDP_Command + 6)), hl
-                                   1098 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:169: g_VDP_Command.NX = nx; 
-    0000032E ED 53r08r00      [20] 1099 	ld	((_g_VDP_Command + 8)), de
-                                   1100 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:170: g_VDP_Command.NY = ny; 
-    00000332 2E D4            [ 7] 1101 	ld	l, #0xd4
-    00000334 22r0Ar00         [16] 1102 	ld	((_g_VDP_Command + 10)), hl
-                                   1103 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:171: g_VDP_Command.CLR = col; 
-    00000337 21r0Cr00         [10] 1104 	ld	hl, #(_g_VDP_Command + 12)
-    0000033A 71               [ 7] 1105 	ld	(hl), c
-                                   1106 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:172: g_VDP_Command.ARG = arg; 
-    0000033B 21r0Dr00         [10] 1107 	ld	hl, #_g_VDP_Command + 13
-    0000033E 36 00            [10] 1108 	ld	(hl), #0x00
-                                   1109 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:173: g_VDP_Command.CMD = VDP_CMD_HMMV;
-    00000340 21r0Er00         [10] 1110 	ld	hl, #_g_VDP_Command + 14
-    00000343 36 C0            [10] 1111 	ld	(hl), #0xc0
-                                   1112 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:174: VDP_CommandSetupR36();
-    00000345 CDr00r00         [17] 1113 	call	_VDP_CommandSetupR36
-                                   1114 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1113: VDP_CommandWait();
-                                   1115 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1122: }
-    00000348 C3r00r00         [10] 1116 	jp	_VDP_CommandWait
-                                   1117 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1127: void Print_Backspace(u8 num)
-                                   1118 ;	---------------------------------
-                                   1119 ; Function Print_Backspace
-                                   1120 ; ---------------------------------
-    0000034B                       1121 _Print_Backspace::
-    0000034B DD E5            [15] 1122 	push	ix
-    0000034D DD 21 00 00      [14] 1123 	ld	ix,	#0
-    00000351 DD 39            [15] 1124 	add	ix, sp
-    00000353 3B               [ 6] 1125 	dec	sp
-    00000354 4F               [ 4] 1126 	ld	c, a
-                                   1127 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
-                                   1128 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:499: return mode >= VDP_MODE_GRAPHIC4;
-    00000355 3Ar00r00         [13] 1129 	ld	a, (#_g_VDP_Data+0)
-    00000358 D6 06            [ 7] 1130 	sub	a, #0x06
-    0000035A 3E 00            [ 7] 1131 	ld	a, #0x00
-    0000035C 17               [ 4] 1132 	rla
-    0000035D EE 01            [ 7] 1133 	xor	a, #0x01
-                                   1134 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1130: if (VDP_IsBitmapMode(VDP_GetMode())) // Bitmap mode
-    0000035F 5F               [ 4] 1135 	ld	e, a
-    00000360 B7               [ 4] 1136 	or	a, a
-    00000361 28 63            [12] 1137 	jr	z, 00110$
-                                   1138 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1133: u16 x = PRINT_W(PRINT_DATA.UnitX) * num;
-    00000363 06 00            [ 7] 1139 	ld	b, #0x00
-    00000365 69               [ 4] 1140 	ld	l, c
-    00000366 60               [ 4] 1141 	ld	h, b
-    00000367 29               [11] 1142 	add	hl, hl
-    00000368 09               [11] 1143 	add	hl, bc
-    00000369 29               [11] 1144 	add	hl, hl
-    0000036A EB               [ 4] 1145 	ex	de, hl
-                                   1146 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1134: if (x >  PRINT_DATA.CursorX)
-    0000036B 2Ar05r00         [16] 1147 	ld	hl, (#(_g_PrintData + 5) + 0)
-    0000036E 7D               [ 4] 1148 	ld	a, l
-    0000036F 93               [ 4] 1149 	sub	a, e
-    00000370 7C               [ 4] 1150 	ld	a, h
-    00000371 9A               [ 4] 1151 	sbc	a, d
-    00000372 30 06            [12] 1152 	jr	nc, 00102$
-                                   1153 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1135: x = 0;
-    00000374 11 00 00         [10] 1154 	ld	de, #0x0000
-    00000377 C3r7Er03         [10] 1155 	jp	00103$
-    0000037A                       1156 00102$:
-                                   1157 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1137: x = PRINT_DATA.CursorX - x;
-    0000037A BF               [ 4] 1158 	cp	a, a
-    0000037B ED 52            [15] 1159 	sbc	hl, de
-    0000037D EB               [ 4] 1160 	ex	de, hl
-    0000037E                       1161 00103$:
-                                   1162 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1139: u8 color = Print_MergeColor(PRINT_DATA.BGColor);
-    0000037E 3Ar09r00         [13] 1163 	ld	a, (#_g_PrintData + 9)
-    00000381 D5               [11] 1164 	push	de
-    00000382 CDr00r00         [17] 1165 	call	_Print_MergeColor
-    00000385 DD 77 FF         [19] 1166 	ld	-1 (ix), a
-    00000388 D1               [10] 1167 	pop	de
-                                   1168 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1140: VDP_CommandHMMV(x, PRINT_DATA.CursorY, PRINT_DATA.CursorX - x, PRINT_H(PRINT_DATA.UnitY), color); // @todo Check the 192/212 lines parameter
-    00000389 2Ar05r00         [16] 1169 	ld	hl, (#(_g_PrintData + 5) + 0)
-    0000038C 7D               [ 4] 1170 	ld	a, l
-    0000038D 93               [ 4] 1171 	sub	a, e
-    0000038E 4F               [ 4] 1172 	ld	c, a
-    0000038F 7C               [ 4] 1173 	ld	a, h
-    00000390 9A               [ 4] 1174 	sbc	a, d
-    00000391 47               [ 4] 1175 	ld	b, a
-    00000392 21r07r00         [10] 1176 	ld	hl, #_g_PrintData + 7
-    00000395 6E               [ 7] 1177 	ld	l, (hl)
-    00000396 26 00            [ 7] 1178 	ld	h, #0x00
-                                   1179 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:167: g_VDP_Command.DX = dx; 
-    00000398 ED 53r04r00      [20] 1180 	ld	((_g_VDP_Command + 4)), de
-                                   1181 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:168: g_VDP_Command.DY = dy; 
-    0000039C 22r06r00         [16] 1182 	ld	((_g_VDP_Command + 6)), hl
-                                   1183 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:169: g_VDP_Command.NX = nx; 
-    0000039F ED 43r08r00      [20] 1184 	ld	((_g_VDP_Command + 8)), bc
-                                   1185 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:170: g_VDP_Command.NY = ny; 
-    000003A3 21 08 00         [10] 1186 	ld	hl, #0x0008
-    000003A6 22r0Ar00         [16] 1187 	ld	((_g_VDP_Command + 10)), hl
-                                   1188 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:171: g_VDP_Command.CLR = col; 
-    000003A9 21r0Cr00         [10] 1189 	ld	hl, #(_g_VDP_Command + 12)
-    000003AC DD 7E FF         [19] 1190 	ld	a, -1 (ix)
-    000003AF 77               [ 7] 1191 	ld	(hl), a
-                                   1192 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:172: g_VDP_Command.ARG = arg; 
-    000003B0 21r0Dr00         [10] 1193 	ld	hl, #_g_VDP_Command + 13
-    000003B3 36 00            [10] 1194 	ld	(hl), #0x00
-                                   1195 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:173: g_VDP_Command.CMD = VDP_CMD_HMMV;
-    000003B5 21r0Er00         [10] 1196 	ld	hl, #_g_VDP_Command + 14
-    000003B8 36 C0            [10] 1197 	ld	(hl), #0xc0
-                                   1198 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp_inl.h:174: VDP_CommandSetupR36();
-    000003BA D5               [11] 1199 	push	de
-    000003BB CDr00r00         [17] 1200 	call	_VDP_CommandSetupR36
-    000003BE D1               [10] 1201 	pop	de
-                                   1202 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1141: PRINT_DATA.CursorX = x;
-    000003BF ED 53r05r00      [20] 1203 	ld	((_g_PrintData + 5)), de
-                                   1204 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1142: VDP_CommandWait();	
-    000003C3 CDr00r00         [17] 1205 	call	_VDP_CommandWait
-    000003C6                       1206 00110$:
-                                   1207 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1153: }
-    000003C6 33               [ 6] 1208 	inc	sp
-    000003C7 DD E1            [14] 1209 	pop	ix
-    000003C9 C9               [10] 1210 	ret
-                                   1211 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1158: void Print_DrawChar(u8 chr)
-                                   1212 ;	---------------------------------
-                                   1213 ; Function Print_DrawChar
-                                   1214 ; ---------------------------------
-    000003CA                       1215 _Print_DrawChar::
-                                   1216 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1167: PRINT_DATA.DrawChar(chr);
-    000003CA 2Ar0Dr00         [16] 1217 	ld	hl, (#_g_PrintData + 13)
-    000003CD CDr00r00         [17] 1218 	call	___sdcc_call_hl
-                                   1219 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1170: PRINT_DATA.CursorX += PRINT_W(PRINT_DATA.UnitX);
-    000003D0 2Ar05r00         [16] 1220 	ld	hl, (#(_g_PrintData + 5) + 0)
-    000003D3 01 06 00         [10] 1221 	ld	bc, #0x0006
-    000003D6 09               [11] 1222 	add	hl, bc
-    000003D7 22r05r00         [16] 1223 	ld	((_g_PrintData + 5)), hl
-                                   1224 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1171: }
-    000003DA C9               [10] 1225 	ret
-                                   1226 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1177: void Print_DrawCharX(c8 chr, u8 num)
-                                   1227 ;	---------------------------------
-                                   1228 ; Function Print_DrawCharX
-                                   1229 ; ---------------------------------
-    000003DB                       1230 _Print_DrawCharX::
-    000003DB 4F               [ 4] 1231 	ld	c, a
-                                   1232 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1179: for (u8 i = 0; i < num; ++i)
-    000003DC 06 00            [ 7] 1233 	ld	b, #0x00
-    000003DE                       1234 00103$:
-    000003DE 78               [ 4] 1235 	ld	a, b
-    000003DF 95               [ 4] 1236 	sub	a, l
-    000003E0 D0               [11] 1237 	ret	nc
-                                   1238 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1180: Print_DrawChar(chr);
-    000003E1 E5               [11] 1239 	push	hl
-    000003E2 C5               [11] 1240 	push	bc
-    000003E3 79               [ 4] 1241 	ld	a, c
-    000003E4 CDrCAr03         [17] 1242 	call	_Print_DrawChar
-    000003E7 C1               [10] 1243 	pop	bc
-    000003E8 E1               [10] 1244 	pop	hl
-                                   1245 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1179: for (u8 i = 0; i < num; ++i)
-    000003E9 04               [ 4] 1246 	inc	b
-                                   1247 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1181: }
-    000003EA C3rDEr03         [10] 1248 	jp	00103$
-                                   1249 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1186: void Print_DrawText(const c8* str)
-                                   1250 ;	---------------------------------
-                                   1251 ; Function Print_DrawText
-                                   1252 ; ---------------------------------
-    000003ED                       1253 _Print_DrawText::
-    000003ED EB               [ 4] 1254 	ex	de, hl
-                                   1255 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1188: while (*str != 0)
-    000003EE                       1256 00107$:
-    000003EE 1A               [ 7] 1257 	ld	a, (de)
-    000003EF B7               [ 4] 1258 	or	a, a
-    000003F0 C8               [11] 1259 	ret	z
-                                   1260 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1190: if (*str == '\t')
-    000003F1 FE 09            [ 7] 1261 	cp	a, #0x09
-    000003F3 20 2F            [12] 1262 	jr	nz, 00105$
-                                   1263 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:525: PRINT_DATA.CursorX += PRINT_W(PRINT_DATA.UnitX) + PRINT_DATA.TabSize - 1;
-    000003F5 ED 4Br05r00      [20] 1264 	ld	bc, (#(_g_PrintData + 5) + 0)
-    000003F9 3Ar04r00         [13] 1265 	ld	a, (#(_g_PrintData + 4) + 0)
-    000003FC 26 00            [ 7] 1266 	ld	h, #0x00
-    000003FE C6 05            [ 7] 1267 	add	a, #0x05
-    00000400 6F               [ 4] 1268 	ld	l, a
-    00000401 30 01            [12] 1269 	jr	nc, 00149$
-    00000403 24               [ 4] 1270 	inc	h
-    00000404                       1271 00149$:
-    00000404 09               [11] 1272 	add	hl, bc
-    00000405 4D               [ 4] 1273 	ld	c, l
-    00000406 44               [ 4] 1274 	ld	b, h
-    00000407 ED 43r05r00      [20] 1275 	ld	((_g_PrintData + 5)), bc
-                                   1276 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:526: PRINT_DATA.CursorX &= ~(PRINT_DATA.TabSize - 1);
-    0000040B 21r04r00         [10] 1277 	ld	hl, #(_g_PrintData + 4)
-    0000040E 6E               [ 7] 1278 	ld	l, (hl)
-    0000040F 26 00            [ 7] 1279 	ld	h, #0x00
-    00000411 2B               [ 6] 1280 	dec	hl
-    00000412 7D               [ 4] 1281 	ld	a, l
-    00000413 2F               [ 4] 1282 	cpl
-    00000414 6F               [ 4] 1283 	ld	l, a
-    00000415 7C               [ 4] 1284 	ld	a, h
-    00000416 2F               [ 4] 1285 	cpl
-    00000417 67               [ 4] 1286 	ld	h, a
-    00000418 79               [ 4] 1287 	ld	a, c
-    00000419 A5               [ 4] 1288 	and	a, l
-    0000041A 6F               [ 4] 1289 	ld	l, a
-    0000041B 78               [ 4] 1290 	ld	a, b
-    0000041C A4               [ 4] 1291 	and	a, h
-    0000041D 67               [ 4] 1292 	ld	h, a
-    0000041E 22r05r00         [16] 1293 	ld	((_g_PrintData + 5)), hl
-                                   1294 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1191: Print_Tab();
-    00000421 C3r3Dr04         [10] 1295 	jp	00106$
-    00000424                       1296 00105$:
-                                   1297 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1192: else if (*str == '\n')
-    00000424 FE 0A            [ 7] 1298 	cp	a, #0x0a
-    00000426 20 10            [12] 1299 	jr	nz, 00102$
-                                   1300 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:533: PRINT_DATA.CursorX = 0;
-    00000428 21 00 00         [10] 1301 	ld	hl, #0x0000
+                                    895 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:636: *l++ = PRINT_DATA.Buffer[f & 0x03];
+    00000202 DD 7E FE         [19]  896 	ld	a, -2 (ix)
+    00000205 E6 03            [ 7]  897 	and	a, #0x03
+    00000207 C6r16            [ 7]  898 	add	a, #<((_g_PrintData + 22))
+    00000209 6F               [ 4]  899 	ld	l, a
+    0000020A 3E 00            [ 7]  900 	ld	a, #0x00
+    0000020C CEs00            [ 7]  901 	adc	a, #>((_g_PrintData + 22))
+    0000020E 67               [ 4]  902 	ld	h, a
+    0000020F 7E               [ 7]  903 	ld	a, (hl)
+    00000210 02               [ 7]  904 	ld	(bc), a
+    00000211 03               [ 6]  905 	inc	bc
+                                    906 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:626: for (u8 j = 0; j < PRINT_H(PRINT_DATA.PatternY); ++j) // Unpack each 6/8-bits line to buffer and send it to VRAM
+    00000212 DD 34 FF         [23]  907 	inc	-1 (ix)
+    00000215 C3rBCr01         [10]  908 	jp	00105$
+    00000218                        909 00101$:
+                                    910 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:639: VDP_CommandHMMC((u8*)g_HeapStartAddress, PRINT_DATA.CursorX, PRINT_DATA.CursorY, DATA_LEN, PRINT_H(PRINT_DATA.PatternY));
+    00000218 21r07r00         [10]  911 	ld	hl, #_g_PrintData + 7
+    0000021B 4E               [ 7]  912 	ld	c, (hl)
+    0000021C 06 00            [ 7]  913 	ld	b, #0x00
+    0000021E 2Ar05r00         [16]  914 	ld	hl, (#_g_PrintData + 5)
+    00000221 ED 5Br00r00      [20]  915 	ld	de, (_g_HeapStartAddress)
+                                    916 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:23: g_VDP_Command.DX = dx;
+    00000225 22r04r00         [16]  917 	ld	((_g_VDP_Command + 4)), hl
+                                    918 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:24: g_VDP_Command.DY = dy;
+    00000228 ED 43r06r00      [20]  919 	ld	((_g_VDP_Command + 6)), bc
+                                    920 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:25: g_VDP_Command.NX = nx;
+    0000022C 21 08 00         [10]  921 	ld	hl, #0x0008
+    0000022F 22r08r00         [16]  922 	ld	((_g_VDP_Command + 8)), hl
+                                    923 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:26: g_VDP_Command.NY = ny;
+    00000232 22r0Ar00         [16]  924 	ld	((_g_VDP_Command + 10)), hl
+                                    925 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:27: g_VDP_Command.CLR = *addr;
+    00000235 1A               [ 7]  926 	ld	a, (de)
+    00000236 32r0Cr00         [13]  927 	ld	(#(_g_VDP_Command + 12)), a
+                                    928 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:28: g_VDP_Command.ARG = arg; 
+    00000239 21r0Dr00         [10]  929 	ld	hl, #_g_VDP_Command + 13
+    0000023C 36 00            [10]  930 	ld	(hl), #0x00
+                                    931 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:29: g_VDP_Command.CMD = VDP_CMD_HMMC;
+    0000023E 21r0Er00         [10]  932 	ld	hl, #_g_VDP_Command + 14
+    00000241 36 F0            [10]  933 	ld	(hl), #0xf0
+                                    934 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:30: VDP_CommandSetupR36();
+    00000243 D5               [11]  935 	push	de
+    00000244 CDr00r00         [17]  936 	call	_VDP_CommandSetupR36
+    00000247 D1               [10]  937 	pop	de
+                                    938 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:31: VDP_CommandWriteLoop(addr);
+    00000248 EB               [ 4]  939 	ex	de, hl
+    00000249 CDr00r00         [17]  940 	call	_VDP_CommandWriteLoop
+                                    941 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:639: VDP_CommandHMMC((u8*)g_HeapStartAddress, PRINT_DATA.CursorX, PRINT_DATA.CursorY, DATA_LEN, PRINT_H(PRINT_DATA.PatternY));
+                                    942 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:640: }
+    0000024C DD F9            [10]  943 	ld	sp, ix
+    0000024E DD E1            [14]  944 	pop	ix
+    00000250 C9               [10]  945 	ret
+                                    946 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:671: void DrawChar_Trans(u8 chr)
+                                    947 ;	---------------------------------
+                                    948 ; Function DrawChar_Trans
+                                    949 ; ---------------------------------
+    00000251                        950 _DrawChar_Trans::
+    00000251 DD E5            [15]  951 	push	ix
+    00000253 DD 21 00 00      [14]  952 	ld	ix,	#0
+    00000257 DD 39            [15]  953 	add	ix, sp
+    00000259 F5               [11]  954 	push	af
+    0000025A 5F               [ 4]  955 	ld	e, a
+                                    956 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:673: const u8* patterns = PRINT_DATA.FontAddr + chr * PRINT_H(PRINT_DATA.PatternY); // Get character patterns' base address
+    0000025B ED 4Br14r00      [20]  957 	ld	bc, (#_g_PrintData + 20)
+    0000025F 16 00            [ 7]  958 	ld	d, #0x00
+    00000261 EB               [ 4]  959 	ex	de, hl
+    00000262 29               [11]  960 	add	hl, hl
+    00000263 29               [11]  961 	add	hl, hl
+    00000264 29               [11]  962 	add	hl, hl
+    00000265 09               [11]  963 	add	hl, bc
+    00000266 E3               [19]  964 	ex	(sp), hl
+                                    965 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:732: g_VDP_Command.DY = PRINT_DATA.CursorY;
+    00000267 21r07r00         [10]  966 	ld	hl, #_g_PrintData + 7
+    0000026A 6E               [ 7]  967 	ld	l, (hl)
+    0000026B 26 00            [ 7]  968 	ld	h, #0x00
+    0000026D 22r06r00         [16]  969 	ld	((_g_VDP_Command + 6)), hl
+                                    970 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:733: g_VDP_Command.ARG = 0;
+    00000270 21r0Dr00         [10]  971 	ld	hl, #_g_VDP_Command + 13
+    00000273 36 00            [10]  972 	ld	(hl), #0x00
+                                    973 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:734: g_VDP_Command.CMD = VDP_CMD_PSET + 0;
+    00000275 21r0Er00         [10]  974 	ld	hl, #_g_VDP_Command + 14
+    00000278 36 50            [10]  975 	ld	(hl), #0x50
+                                    976 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:736: g_VDP_Command.CLR = PRINT_DATA.TextColor;
+    0000027A 3Ar08r00         [13]  977 	ld	a, (#_g_PrintData + 8)
+    0000027D 32r0Cr00         [13]  978 	ld	(#(_g_VDP_Command + 12)), a
+                                    979 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:738: for (u8 j = 0; j < PRINT_H(PRINT_DATA.PatternY); ++j)
+    00000280 0E 00            [ 7]  980 	ld	c, #0x00
+    00000282                        981 00119$:
+    00000282 79               [ 4]  982 	ld	a, c
+    00000283 D6 08            [ 7]  983 	sub	a, #0x08
+    00000285 D2r18r03         [10]  984 	jp	nc, 00121$
+                                    985 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:743: g_VDP_Command.DX = PRINT_DATA.CursorX;
+    00000288 2Ar05r00         [16]  986 	ld	hl, (#_g_PrintData + 5)
+    0000028B 22r04r00         [16]  987 	ld	((_g_VDP_Command + 4)), hl
+                                    988 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:745: u8 f = patterns[j];
+    0000028E E1               [10]  989 	pop	hl
+    0000028F E5               [11]  990 	push	hl
+    00000290 06 00            [ 7]  991 	ld	b, #0x00
+    00000292 09               [11]  992 	add	hl, bc
+    00000293 46               [ 7]  993 	ld	b, (hl)
+                                    994 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:746: if (f & BIT_7) VDP_CommandSetupR36(); g_VDP_Command.DX++;
+    00000294 CB 78            [ 8]  995 	bit	7, b
+    00000296 28 05            [12]  996 	jr	z, 00102$
+    00000298 C5               [11]  997 	push	bc
+    00000299 CDr00r00         [17]  998 	call	_VDP_CommandSetupR36
+    0000029C C1               [10]  999 	pop	bc
+    0000029D                       1000 00102$:
+    0000029D 2Ar04r00         [16] 1001 	ld	hl, (#(_g_VDP_Command + 4) + 0)
+    000002A0 23               [ 6] 1002 	inc	hl
+    000002A1 22r04r00         [16] 1003 	ld	((_g_VDP_Command + 4)), hl
+                                   1004 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:747: if (f & BIT_6) VDP_CommandSetupR36(); g_VDP_Command.DX++;
+    000002A4 CB 70            [ 8] 1005 	bit	6, b
+    000002A6 28 05            [12] 1006 	jr	z, 00104$
+    000002A8 C5               [11] 1007 	push	bc
+    000002A9 CDr00r00         [17] 1008 	call	_VDP_CommandSetupR36
+    000002AC C1               [10] 1009 	pop	bc
+    000002AD                       1010 00104$:
+    000002AD 2Ar04r00         [16] 1011 	ld	hl, (#(_g_VDP_Command + 4) + 0)
+    000002B0 23               [ 6] 1012 	inc	hl
+    000002B1 22r04r00         [16] 1013 	ld	((_g_VDP_Command + 4)), hl
+                                   1014 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:748: if (f & BIT_5) VDP_CommandSetupR36(); g_VDP_Command.DX++;
+    000002B4 CB 68            [ 8] 1015 	bit	5, b
+    000002B6 28 05            [12] 1016 	jr	z, 00106$
+    000002B8 C5               [11] 1017 	push	bc
+    000002B9 CDr00r00         [17] 1018 	call	_VDP_CommandSetupR36
+    000002BC C1               [10] 1019 	pop	bc
+    000002BD                       1020 00106$:
+    000002BD 2Ar04r00         [16] 1021 	ld	hl, (#(_g_VDP_Command + 4) + 0)
+    000002C0 23               [ 6] 1022 	inc	hl
+    000002C1 22r04r00         [16] 1023 	ld	((_g_VDP_Command + 4)), hl
+                                   1024 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:749: if (f & BIT_4) VDP_CommandSetupR36(); g_VDP_Command.DX++;
+    000002C4 CB 60            [ 8] 1025 	bit	4, b
+    000002C6 28 05            [12] 1026 	jr	z, 00108$
+    000002C8 C5               [11] 1027 	push	bc
+    000002C9 CDr00r00         [17] 1028 	call	_VDP_CommandSetupR36
+    000002CC C1               [10] 1029 	pop	bc
+    000002CD                       1030 00108$:
+    000002CD 2Ar04r00         [16] 1031 	ld	hl, (#(_g_VDP_Command + 4) + 0)
+    000002D0 23               [ 6] 1032 	inc	hl
+    000002D1 22r04r00         [16] 1033 	ld	((_g_VDP_Command + 4)), hl
+                                   1034 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:750: if (f & BIT_3) VDP_CommandSetupR36(); g_VDP_Command.DX++;
+    000002D4 CB 58            [ 8] 1035 	bit	3, b
+    000002D6 28 05            [12] 1036 	jr	z, 00110$
+    000002D8 C5               [11] 1037 	push	bc
+    000002D9 CDr00r00         [17] 1038 	call	_VDP_CommandSetupR36
+    000002DC C1               [10] 1039 	pop	bc
+    000002DD                       1040 00110$:
+    000002DD 2Ar04r00         [16] 1041 	ld	hl, (#(_g_VDP_Command + 4) + 0)
+    000002E0 23               [ 6] 1042 	inc	hl
+    000002E1 22r04r00         [16] 1043 	ld	((_g_VDP_Command + 4)), hl
+                                   1044 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:751: if (f & BIT_2) VDP_CommandSetupR36(); g_VDP_Command.DX++;
+    000002E4 CB 50            [ 8] 1045 	bit	2, b
+    000002E6 28 05            [12] 1046 	jr	z, 00112$
+    000002E8 C5               [11] 1047 	push	bc
+    000002E9 CDr00r00         [17] 1048 	call	_VDP_CommandSetupR36
+    000002EC C1               [10] 1049 	pop	bc
+    000002ED                       1050 00112$:
+    000002ED 2Ar04r00         [16] 1051 	ld	hl, (#(_g_VDP_Command + 4) + 0)
+    000002F0 23               [ 6] 1052 	inc	hl
+    000002F1 22r04r00         [16] 1053 	ld	((_g_VDP_Command + 4)), hl
+                                   1054 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:752: if (f & BIT_1) VDP_CommandSetupR36(); g_VDP_Command.DX++;
+    000002F4 CB 48            [ 8] 1055 	bit	1, b
+    000002F6 28 05            [12] 1056 	jr	z, 00114$
+    000002F8 C5               [11] 1057 	push	bc
+    000002F9 CDr00r00         [17] 1058 	call	_VDP_CommandSetupR36
+    000002FC C1               [10] 1059 	pop	bc
+    000002FD                       1060 00114$:
+    000002FD 2Ar04r00         [16] 1061 	ld	hl, (#(_g_VDP_Command + 4) + 0)
+    00000300 23               [ 6] 1062 	inc	hl
+    00000301 22r04r00         [16] 1063 	ld	((_g_VDP_Command + 4)), hl
+                                   1064 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:753: if (f & BIT_0) VDP_CommandSetupR36();
+    00000304 CB 40            [ 8] 1065 	bit	0, b
+    00000306 28 05            [12] 1066 	jr	z, 00116$
+    00000308 C5               [11] 1067 	push	bc
+    00000309 CDr00r00         [17] 1068 	call	_VDP_CommandSetupR36
+    0000030C C1               [10] 1069 	pop	bc
+    0000030D                       1070 00116$:
+                                   1071 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:754: g_VDP_Command.DY++;
+    0000030D 2Ar06r00         [16] 1072 	ld	hl, (#(_g_VDP_Command + 6) + 0)
+    00000310 23               [ 6] 1073 	inc	hl
+    00000311 22r06r00         [16] 1074 	ld	((_g_VDP_Command + 6)), hl
+                                   1075 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:738: for (u8 j = 0; j < PRINT_H(PRINT_DATA.PatternY); ++j)
+    00000314 0C               [ 4] 1076 	inc	c
+    00000315 C3r82r02         [10] 1077 	jp	00119$
+    00000318                       1078 00121$:
+                                   1079 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:756: }
+    00000318 DD F9            [10] 1080 	ld	sp, ix
+    0000031A DD E1            [14] 1081 	pop	ix
+    0000031C C9               [10] 1082 	ret
+                                   1083 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1096: void Print_Clear()
+                                   1084 ;	---------------------------------
+                                   1085 ; Function Print_Clear
+                                   1086 ; ---------------------------------
+    0000031D                       1087 _Print_Clear::
+                                   1088 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
+                                   1089 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:499: return mode >= VDP_MODE_GRAPHIC4;
+    0000031D 3Ar00r00         [13] 1090 	ld	a, (#_g_VDP_Data+0)
+    00000320 D6 06            [ 7] 1091 	sub	a, #0x06
+    00000322 3E 00            [ 7] 1092 	ld	a, #0x00
+    00000324 17               [ 4] 1093 	rla
+                                   1094 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1098: if (VDP_IsBitmapMode(VDP_GetMode())) // Bitmap mode
+    00000325 EE 01            [ 7] 1095 	xor	a,#0x01
+    00000327 C8               [11] 1096 	ret	z
+                                   1097 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1101: u8 color = Print_MergeColor(PRINT_DATA.BGColor);
+    00000328 3Ar09r00         [13] 1098 	ld	a, (#_g_PrintData + 9)
+    0000032B CDr00r00         [17] 1099 	call	_Print_MergeColor
+    0000032E 4F               [ 4] 1100 	ld	c, a
+                                   1101 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1102: VDP_CommandHMMV(0, 0, PRINT_DATA.ScreenWidth, 212, color); // @todo Check the 192/212 lines parameter
+    0000032F ED 5Br10r00      [20] 1102 	ld	de, (#_g_PrintData + 16)
+                                   1103 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:167: g_VDP_Command.DX = dx; 
+    00000333 21 00 00         [10] 1104 	ld	hl, #0x0000
+    00000336 22r04r00         [16] 1105 	ld	((_g_VDP_Command + 4)), hl
+                                   1106 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:168: g_VDP_Command.DY = dy; 
+    00000339 22r06r00         [16] 1107 	ld	((_g_VDP_Command + 6)), hl
+                                   1108 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:169: g_VDP_Command.NX = nx; 
+    0000033C ED 53r08r00      [20] 1109 	ld	((_g_VDP_Command + 8)), de
+                                   1110 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:170: g_VDP_Command.NY = ny; 
+    00000340 2E D4            [ 7] 1111 	ld	l, #0xd4
+    00000342 22r0Ar00         [16] 1112 	ld	((_g_VDP_Command + 10)), hl
+                                   1113 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:171: g_VDP_Command.CLR = col; 
+    00000345 21r0Cr00         [10] 1114 	ld	hl, #(_g_VDP_Command + 12)
+    00000348 71               [ 7] 1115 	ld	(hl), c
+                                   1116 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:172: g_VDP_Command.ARG = arg; 
+    00000349 21r0Dr00         [10] 1117 	ld	hl, #_g_VDP_Command + 13
+    0000034C 36 00            [10] 1118 	ld	(hl), #0x00
+                                   1119 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:173: g_VDP_Command.CMD = VDP_CMD_HMMV;
+    0000034E 21r0Er00         [10] 1120 	ld	hl, #_g_VDP_Command + 14
+    00000351 36 C0            [10] 1121 	ld	(hl), #0xc0
+                                   1122 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:174: VDP_CommandSetupR36();
+    00000353 CDr00r00         [17] 1123 	call	_VDP_CommandSetupR36
+                                   1124 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1103: VDP_CommandWait();
+                                   1125 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1112: }
+    00000356 C3r00r00         [10] 1126 	jp	_VDP_CommandWait
+                                   1127 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1117: void Print_Backspace(u8 num)
+                                   1128 ;	---------------------------------
+                                   1129 ; Function Print_Backspace
+                                   1130 ; ---------------------------------
+    00000359                       1131 _Print_Backspace::
+    00000359 DD E5            [15] 1132 	push	ix
+    0000035B DD 21 00 00      [14] 1133 	ld	ix,	#0
+    0000035F DD 39            [15] 1134 	add	ix, sp
+    00000361 3B               [ 6] 1135 	dec	sp
+    00000362 4F               [ 4] 1136 	ld	c, a
+                                   1137 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:483: inline u8 VDP_GetMode() { return g_VDP_Data.Mode; }
+                                   1138 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:499: return mode >= VDP_MODE_GRAPHIC4;
+    00000363 3Ar00r00         [13] 1139 	ld	a, (#_g_VDP_Data+0)
+    00000366 D6 06            [ 7] 1140 	sub	a, #0x06
+    00000368 3E 00            [ 7] 1141 	ld	a, #0x00
+    0000036A 17               [ 4] 1142 	rla
+    0000036B EE 01            [ 7] 1143 	xor	a, #0x01
+                                   1144 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1120: if (VDP_IsBitmapMode(VDP_GetMode())) // Bitmap mode
+    0000036D 5F               [ 4] 1145 	ld	e, a
+    0000036E B7               [ 4] 1146 	or	a, a
+    0000036F 28 62            [12] 1147 	jr	z, 00110$
+                                   1148 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1123: u16 x = PRINT_W(PRINT_DATA.UnitX) * num;
+    00000371 69               [ 4] 1149 	ld	l, c
+    00000372 26 00            [ 7] 1150 	ld	h, #0x00
+    00000374 29               [11] 1151 	add	hl, hl
+    00000375 29               [11] 1152 	add	hl, hl
+    00000376 29               [11] 1153 	add	hl, hl
+    00000377 EB               [ 4] 1154 	ex	de, hl
+                                   1155 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1124: if (x >  PRINT_DATA.CursorX)
+    00000378 2Ar05r00         [16] 1156 	ld	hl, (#(_g_PrintData + 5) + 0)
+    0000037B 7D               [ 4] 1157 	ld	a, l
+    0000037C 93               [ 4] 1158 	sub	a, e
+    0000037D 7C               [ 4] 1159 	ld	a, h
+    0000037E 9A               [ 4] 1160 	sbc	a, d
+    0000037F 30 06            [12] 1161 	jr	nc, 00102$
+                                   1162 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1125: x = 0;
+    00000381 11 00 00         [10] 1163 	ld	de, #0x0000
+    00000384 C3r8Br03         [10] 1164 	jp	00103$
+    00000387                       1165 00102$:
+                                   1166 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1127: x = PRINT_DATA.CursorX - x;
+    00000387 BF               [ 4] 1167 	cp	a, a
+    00000388 ED 52            [15] 1168 	sbc	hl, de
+    0000038A EB               [ 4] 1169 	ex	de, hl
+    0000038B                       1170 00103$:
+                                   1171 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1129: u8 color = Print_MergeColor(PRINT_DATA.BGColor);
+    0000038B 3Ar09r00         [13] 1172 	ld	a, (#_g_PrintData + 9)
+    0000038E D5               [11] 1173 	push	de
+    0000038F CDr00r00         [17] 1174 	call	_Print_MergeColor
+    00000392 DD 77 FF         [19] 1175 	ld	-1 (ix), a
+    00000395 D1               [10] 1176 	pop	de
+                                   1177 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1130: VDP_CommandHMMV(x, PRINT_DATA.CursorY, x - PRINT_DATA.CursorX, PRINT_H(PRINT_DATA.UnitY), color); // @todo Check the 192/212 lines parameter
+    00000396 2Ar05r00         [16] 1178 	ld	hl, (#(_g_PrintData + 5) + 0)
+    00000399 7B               [ 4] 1179 	ld	a, e
+    0000039A 95               [ 4] 1180 	sub	a, l
+    0000039B 4F               [ 4] 1181 	ld	c, a
+    0000039C 7A               [ 4] 1182 	ld	a, d
+    0000039D 9C               [ 4] 1183 	sbc	a, h
+    0000039E 47               [ 4] 1184 	ld	b, a
+    0000039F 21r07r00         [10] 1185 	ld	hl, #_g_PrintData + 7
+    000003A2 6E               [ 7] 1186 	ld	l, (hl)
+    000003A3 26 00            [ 7] 1187 	ld	h, #0x00
+                                   1188 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:167: g_VDP_Command.DX = dx; 
+    000003A5 ED 53r04r00      [20] 1189 	ld	((_g_VDP_Command + 4)), de
+                                   1190 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:168: g_VDP_Command.DY = dy; 
+    000003A9 22r06r00         [16] 1191 	ld	((_g_VDP_Command + 6)), hl
+                                   1192 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:169: g_VDP_Command.NX = nx; 
+    000003AC ED 43r08r00      [20] 1193 	ld	((_g_VDP_Command + 8)), bc
+                                   1194 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:170: g_VDP_Command.NY = ny; 
+    000003B0 21 08 00         [10] 1195 	ld	hl, #0x0008
+    000003B3 22r0Ar00         [16] 1196 	ld	((_g_VDP_Command + 10)), hl
+                                   1197 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:171: g_VDP_Command.CLR = col; 
+    000003B6 21r0Cr00         [10] 1198 	ld	hl, #(_g_VDP_Command + 12)
+    000003B9 DD 7E FF         [19] 1199 	ld	a, -1 (ix)
+    000003BC 77               [ 7] 1200 	ld	(hl), a
+                                   1201 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:172: g_VDP_Command.ARG = arg; 
+    000003BD 21r0Dr00         [10] 1202 	ld	hl, #_g_VDP_Command + 13
+    000003C0 36 00            [10] 1203 	ld	(hl), #0x00
+                                   1204 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:173: g_VDP_Command.CMD = VDP_CMD_HMMV;
+    000003C2 21r0Er00         [10] 1205 	ld	hl, #_g_VDP_Command + 14
+    000003C5 36 C0            [10] 1206 	ld	(hl), #0xc0
+                                   1207 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:174: VDP_CommandSetupR36();
+    000003C7 D5               [11] 1208 	push	de
+    000003C8 CDr00r00         [17] 1209 	call	_VDP_CommandSetupR36
+    000003CB D1               [10] 1210 	pop	de
+                                   1211 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1131: PRINT_DATA.CursorX = x;
+    000003CC ED 53r05r00      [20] 1212 	ld	((_g_PrintData + 5)), de
+                                   1213 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1132: VDP_CommandWait();	
+    000003D0 CDr00r00         [17] 1214 	call	_VDP_CommandWait
+    000003D3                       1215 00110$:
+                                   1216 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1143: }
+    000003D3 33               [ 6] 1217 	inc	sp
+    000003D4 DD E1            [14] 1218 	pop	ix
+    000003D6 C9               [10] 1219 	ret
+                                   1220 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1148: void Print_DrawChar(u8 chr)
+                                   1221 ;	---------------------------------
+                                   1222 ; Function Print_DrawChar
+                                   1223 ; ---------------------------------
+    000003D7                       1224 _Print_DrawChar::
+                                   1225 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1157: PRINT_DATA.DrawChar(chr);
+    000003D7 2Ar0Dr00         [16] 1226 	ld	hl, (#_g_PrintData + 13)
+    000003DA CDr00r00         [17] 1227 	call	___sdcc_call_hl
+                                   1228 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1160: PRINT_DATA.CursorX += PRINT_W(PRINT_DATA.UnitX);
+    000003DD 2Ar05r00         [16] 1229 	ld	hl, (#(_g_PrintData + 5) + 0)
+    000003E0 01 08 00         [10] 1230 	ld	bc, #0x0008
+    000003E3 09               [11] 1231 	add	hl, bc
+    000003E4 22r05r00         [16] 1232 	ld	((_g_PrintData + 5)), hl
+                                   1233 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1161: }
+    000003E7 C9               [10] 1234 	ret
+                                   1235 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1167: void Print_DrawCharX(c8 chr, u8 num)
+                                   1236 ;	---------------------------------
+                                   1237 ; Function Print_DrawCharX
+                                   1238 ; ---------------------------------
+    000003E8                       1239 _Print_DrawCharX::
+    000003E8 4F               [ 4] 1240 	ld	c, a
+                                   1241 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1169: for (u8 i = 0; i < num; ++i)
+    000003E9 06 00            [ 7] 1242 	ld	b, #0x00
+    000003EB                       1243 00103$:
+    000003EB 78               [ 4] 1244 	ld	a, b
+    000003EC 95               [ 4] 1245 	sub	a, l
+    000003ED D0               [11] 1246 	ret	nc
+                                   1247 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1170: Print_DrawChar(chr);
+    000003EE E5               [11] 1248 	push	hl
+    000003EF C5               [11] 1249 	push	bc
+    000003F0 79               [ 4] 1250 	ld	a, c
+    000003F1 CDrD7r03         [17] 1251 	call	_Print_DrawChar
+    000003F4 C1               [10] 1252 	pop	bc
+    000003F5 E1               [10] 1253 	pop	hl
+                                   1254 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1169: for (u8 i = 0; i < num; ++i)
+    000003F6 04               [ 4] 1255 	inc	b
+                                   1256 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1171: }
+    000003F7 C3rEBr03         [10] 1257 	jp	00103$
+                                   1258 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1176: void Print_DrawText(const c8* str)
+                                   1259 ;	---------------------------------
+                                   1260 ; Function Print_DrawText
+                                   1261 ; ---------------------------------
+    000003FA                       1262 _Print_DrawText::
+    000003FA EB               [ 4] 1263 	ex	de, hl
+                                   1264 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1178: while (*str != 0)
+    000003FB                       1265 00107$:
+    000003FB 1A               [ 7] 1266 	ld	a, (de)
+    000003FC B7               [ 4] 1267 	or	a, a
+    000003FD C8               [11] 1268 	ret	z
+                                   1269 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1180: if (*str == '\t')
+    000003FE FE 09            [ 7] 1270 	cp	a, #0x09
+    00000400 20 2F            [12] 1271 	jr	nz, 00105$
+                                   1272 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:492: PRINT_DATA.CursorX += PRINT_W(PRINT_DATA.UnitX) + PRINT_DATA.TabSize - 1;
+    00000402 ED 4Br05r00      [20] 1273 	ld	bc, (#(_g_PrintData + 5) + 0)
+    00000406 3Ar04r00         [13] 1274 	ld	a, (#(_g_PrintData + 4) + 0)
+    00000409 26 00            [ 7] 1275 	ld	h, #0x00
+    0000040B C6 07            [ 7] 1276 	add	a, #0x07
+    0000040D 6F               [ 4] 1277 	ld	l, a
+    0000040E 30 01            [12] 1278 	jr	nc, 00149$
+    00000410 24               [ 4] 1279 	inc	h
+    00000411                       1280 00149$:
+    00000411 09               [11] 1281 	add	hl, bc
+    00000412 4D               [ 4] 1282 	ld	c, l
+    00000413 44               [ 4] 1283 	ld	b, h
+    00000414 ED 43r05r00      [20] 1284 	ld	((_g_PrintData + 5)), bc
+                                   1285 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:493: PRINT_DATA.CursorX &= ~(PRINT_DATA.TabSize - 1);
+    00000418 21r04r00         [10] 1286 	ld	hl, #(_g_PrintData + 4)
+    0000041B 6E               [ 7] 1287 	ld	l, (hl)
+    0000041C 26 00            [ 7] 1288 	ld	h, #0x00
+    0000041E 2B               [ 6] 1289 	dec	hl
+    0000041F 7D               [ 4] 1290 	ld	a, l
+    00000420 2F               [ 4] 1291 	cpl
+    00000421 6F               [ 4] 1292 	ld	l, a
+    00000422 7C               [ 4] 1293 	ld	a, h
+    00000423 2F               [ 4] 1294 	cpl
+    00000424 67               [ 4] 1295 	ld	h, a
+    00000425 79               [ 4] 1296 	ld	a, c
+    00000426 A5               [ 4] 1297 	and	a, l
+    00000427 6F               [ 4] 1298 	ld	l, a
+    00000428 78               [ 4] 1299 	ld	a, b
+    00000429 A4               [ 4] 1300 	and	a, h
+    0000042A 67               [ 4] 1301 	ld	h, a
     0000042B 22r05r00         [16] 1302 	ld	((_g_PrintData + 5)), hl
-                                   1303 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.h:534: PRINT_DATA.CursorY += PRINT_H(PRINT_DATA.UnitY);
-    0000042E 21r07r00         [10] 1304 	ld	hl, #_g_PrintData + 7
-    00000431 7E               [ 7] 1305 	ld	a, (hl)
-    00000432 C6 08            [ 7] 1306 	add	a, #0x08
-    00000434 77               [ 7] 1307 	ld	(hl), a
-                                   1308 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1193: Print_Return();
-    00000435 C3r3Dr04         [10] 1309 	jp	00106$
-    00000438                       1310 00102$:
-                                   1311 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1199: Print_DrawChar(*str);
-    00000438 D5               [11] 1312 	push	de
-    00000439 CDrCAr03         [17] 1313 	call	_Print_DrawChar
-    0000043C D1               [10] 1314 	pop	de
-    0000043D                       1315 00106$:
-                                   1316 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1200: str++;
-    0000043D 13               [ 6] 1317 	inc	de
-                                   1318 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1202: }
-    0000043E C3rEEr03         [10] 1319 	jp	00107$
-                                   1320 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1207: void Print_DrawBin8(u8 value)
-                                   1321 ;	---------------------------------
-                                   1322 ; Function Print_DrawBin8
-                                   1323 ; ---------------------------------
-    00000441                       1324 _Print_DrawBin8::
-    00000441 5F               [ 4] 1325 	ld	e, a
-                                   1326 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1209: u8 flag = (u8)(1 << 7);
-                                   1327 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1210: for (u8 i = 0; i < 8; ++i)
-    00000442 01 80 00         [10] 1328 	ld	bc, #0x80
-    00000445                       1329 00103$:
-    00000445 78               [ 4] 1330 	ld	a, b
-    00000446 D6 08            [ 7] 1331 	sub	a, #0x08
-    00000448 D0               [11] 1332 	ret	nc
-                                   1333 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1212: Print_DrawChar((value & flag) ? '1' : '0');
-    00000449 7B               [ 4] 1334 	ld	a, e
-    0000044A A1               [ 4] 1335 	and	a, c
-    0000044B 3E 31            [ 7] 1336 	ld	a, #0x31
-    0000044D 20 02            [12] 1337 	jr	nz, 00108$
-    0000044F 3E 30            [ 7] 1338 	ld	a, #0x30
-    00000451                       1339 00108$:
-    00000451 C5               [11] 1340 	push	bc
-    00000452 D5               [11] 1341 	push	de
-    00000453 CDrCAr03         [17] 1342 	call	_Print_DrawChar
-    00000456 D1               [10] 1343 	pop	de
-    00000457 C1               [10] 1344 	pop	bc
-                                   1345 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1213: flag >>= 1;
-    00000458 CB 39            [ 8] 1346 	srl	c
-                                   1347 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1210: for (u8 i = 0; i < 8; ++i)
-    0000045A 04               [ 4] 1348 	inc	b
-                                   1349 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1218: }
-    0000045B C3r45r04         [10] 1350 	jp	00103$
-                                   1351 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1223: void Print_DrawHex8(u8 value)
-                                   1352 ;	---------------------------------
-                                   1353 ; Function Print_DrawHex8
-                                   1354 ; ---------------------------------
-    0000045E                       1355 _Print_DrawHex8::
-                                   1356 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1225: Print_DrawChar(g_HexChar[(value >> 4) & 0x000F]);
-    0000045E 4F               [ 4] 1357 	ld	c, a
-    0000045F 07               [ 4] 1358 	rlca
-    00000460 07               [ 4] 1359 	rlca
-    00000461 07               [ 4] 1360 	rlca
-    00000462 07               [ 4] 1361 	rlca
-    00000463 E6 0F            [ 7] 1362 	and	a, #0xf
-    00000465 6F               [ 4] 1363 	ld	l, a
-    00000466 26 00            [ 7] 1364 	ld	h, #0x00
-    00000468 11r17r00         [10] 1365 	ld	de, #_g_HexChar
-    0000046B 19               [11] 1366 	add	hl, de
-    0000046C 7E               [ 7] 1367 	ld	a, (hl)
-    0000046D C5               [11] 1368 	push	bc
-    0000046E CDrCAr03         [17] 1369 	call	_Print_DrawChar
-    00000471 C1               [10] 1370 	pop	bc
-                                   1371 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1226: Print_DrawChar(g_HexChar[value & 0x000F]);
-    00000472 79               [ 4] 1372 	ld	a, c
-    00000473 E6 0F            [ 7] 1373 	and	a, #0x0f
-    00000475 6F               [ 4] 1374 	ld	l, a
-    00000476 26 00            [ 7] 1375 	ld	h, #0x00
-    00000478 11r17r00         [10] 1376 	ld	de, #_g_HexChar
-    0000047B 19               [11] 1377 	add	hl, de
-    0000047C 7E               [ 7] 1378 	ld	a, (hl)
-                                   1379 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1230: }
-    0000047D C3rCAr03         [10] 1380 	jp	_Print_DrawChar
-                                   1381 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1235: void Print_DrawHex16(u16 value)
-                                   1382 ;	---------------------------------
-                                   1383 ; Function Print_DrawHex16
-                                   1384 ; ---------------------------------
-    00000480                       1385 _Print_DrawHex16::
-                                   1386 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1237: Print_DrawHex8(value >> 8);
-    00000480 7C               [ 4] 1387 	ld	a, h
-    00000481 E5               [11] 1388 	push	hl
-    00000482 CDr5Er04         [17] 1389 	call	_Print_DrawHex8
-    00000485 E1               [10] 1390 	pop	hl
-                                   1391 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1238: Print_DrawHex8((u8)value);
-    00000486 7D               [ 4] 1392 	ld	a, l
-                                   1393 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1239: }
-    00000487 C3r5Er04         [10] 1394 	jp	_Print_DrawHex8
-                                   1395 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1245: void Print_DrawHex32(u32 value)
-                                   1396 ;	---------------------------------
-                                   1397 ; Function Print_DrawHex32
-                                   1398 ; ---------------------------------
-    0000048A                       1399 _Print_DrawHex32::
-                                   1400 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1247: Print_DrawHex16(value >> 16);
-    0000048A E5               [11] 1401 	push	hl
-    0000048B D5               [11] 1402 	push	de
-    0000048C CDr80r04         [17] 1403 	call	_Print_DrawHex16
-    0000048F D1               [10] 1404 	pop	de
-    00000490 C1               [10] 1405 	pop	bc
-                                   1406 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1248: Print_DrawHex16((u16)value);
-    00000491 EB               [ 4] 1407 	ex	de, hl
-                                   1408 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1249: }
-    00000492 C3r80r04         [10] 1409 	jp	_Print_DrawHex16
-                                   1410 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1256: void Print_DrawInt(i32 value)
-                                   1411 ;	---------------------------------
-                                   1412 ; Function Print_DrawInt
-                                   1413 ; ---------------------------------
-    00000495                       1414 _Print_DrawInt::
-    00000495 DD E5            [15] 1415 	push	ix
-    00000497 DD 21 00 00      [14] 1416 	ld	ix,	#0
-    0000049B DD 39            [15] 1417 	add	ix, sp
-    0000049D FD 21 EF FF      [14] 1418 	ld	iy, #-17
-    000004A1 FD 39            [15] 1419 	add	iy, sp
-    000004A3 FD F9            [10] 1420 	ld	sp, iy
-    000004A5 EB               [ 4] 1421 	ex	de, hl
-                                   1422 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1272: if (value < 0)
-    000004A6 CB 7A            [ 8] 1423 	bit	7, d
-    000004A8 28 19            [12] 1424 	jr	z, 00102$
-                                   1425 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1274: Print_DrawChar('-');
-    000004AA E5               [11] 1426 	push	hl
-    000004AB D5               [11] 1427 	push	de
-    000004AC 3E 2D            [ 7] 1428 	ld	a, #0x2d
-    000004AE CDrCAr03         [17] 1429 	call	_Print_DrawChar
-    000004B1 D1               [10] 1430 	pop	de
-    000004B2 E1               [10] 1431 	pop	hl
-                                   1432 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1275: val = -value;
-    000004B3 AF               [ 4] 1433 	xor	a, a
-    000004B4 95               [ 4] 1434 	sub	a, l
-    000004B5 4F               [ 4] 1435 	ld	c, a
-    000004B6 3E 00            [ 7] 1436 	ld	a, #0x00
-    000004B8 9C               [ 4] 1437 	sbc	a, h
-    000004B9 47               [ 4] 1438 	ld	b, a
-    000004BA 21 00 00         [10] 1439 	ld	hl, #0x0000
-    000004BD ED 52            [15] 1440 	sbc	hl, de
-    000004BF EB               [ 4] 1441 	ex	de, hl
-    000004C0 C3rC5r04         [10] 1442 	jp	00103$
-    000004C3                       1443 00102$:
-                                   1444 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1278: val = value;
-    000004C3 4D               [ 4] 1445 	ld	c, l
-    000004C4 44               [ 4] 1446 	ld	b, h
-    000004C5                       1447 00103$:
-                                   1448 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1280: c8* ptr = str;
-    000004C5 21 00 00         [10] 1449 	ld	hl, #0
-    000004C8 39               [11] 1450 	add	hl, sp
-                                   1451 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1281: *ptr = 0;
-    000004C9 36 00            [10] 1452 	ld	(hl), #0x00
-                                   1453 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1282: while (val >= 10)
-    000004CB DD 75 FA         [19] 1454 	ld	-6 (ix), l
-    000004CE DD 74 FB         [19] 1455 	ld	-5 (ix), h
-    000004D1                       1456 00104$:
-                                   1457 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1284: *++ptr = '0' + (val % 10);
-    000004D1 DD 6E FA         [19] 1458 	ld	l, -6 (ix)
-    000004D4 DD 66 FB         [19] 1459 	ld	h, -5 (ix)
-    000004D7 23               [ 6] 1460 	inc	hl
-                                   1461 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1282: while (val >= 10)
-    000004D8 78               [ 4] 1462 	ld	a, b
-    000004D9 B3               [ 4] 1463 	or	a, e
-    000004DA B2               [ 4] 1464 	or	a, d
-    000004DB 20 05            [12] 1465 	jr	nz, 00111$
-    000004DD 79               [ 4] 1466 	ld	a, c
-    000004DE FE 0A            [ 7] 1467 	cp	a, #0x0a
-    000004E0 38 47            [12] 1468 	jr	c, 00106$
-    000004E2                       1469 00111$:
-                                   1470 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1284: *++ptr = '0' + (val % 10);
-    000004E2 DD 75 FA         [19] 1471 	ld	-6 (ix), l
-    000004E5 DD 74 FB         [19] 1472 	ld	-5 (ix), h
-    000004E8 E5               [11] 1473 	push	hl
-    000004E9 C5               [11] 1474 	push	bc
-    000004EA D5               [11] 1475 	push	de
-    000004EB FD 21 00 00      [14] 1476 	ld	iy, #0x0000
-    000004EF FD E5            [15] 1477 	push	iy
-    000004F1 FD 21 0A 00      [14] 1478 	ld	iy, #0x000a
-    000004F5 FD E5            [15] 1479 	push	iy
-    000004F7 EB               [ 4] 1480 	ex	de, hl
-    000004F8 59               [ 4] 1481 	ld	e, c
-    000004F9 50               [ 4] 1482 	ld	d, b
-    000004FA CDr00r00         [17] 1483 	call	__modulong
-    000004FD F1               [10] 1484 	pop	af
-    000004FE F1               [10] 1485 	pop	af
-    000004FF DD 73 FC         [19] 1486 	ld	-4 (ix), e
-    00000502 DD 72 FD         [19] 1487 	ld	-3 (ix), d
-    00000505 DD 75 FE         [19] 1488 	ld	-2 (ix), l
-    00000508 DD 74 FF         [19] 1489 	ld	-1 (ix), h
-    0000050B D1               [10] 1490 	pop	de
-    0000050C C1               [10] 1491 	pop	bc
-    0000050D E1               [10] 1492 	pop	hl
-    0000050E DD 7E FC         [19] 1493 	ld	a, -4 (ix)
-    00000511 C6 30            [ 7] 1494 	add	a, #0x30
-    00000513 77               [ 7] 1495 	ld	(hl), a
-                                   1496 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1285: val /= 10;
-    00000514 21 00 00         [10] 1497 	ld	hl, #0x0000
-    00000517 E5               [11] 1498 	push	hl
-    00000518 2E 0A            [ 7] 1499 	ld	l, #0x0a
-    0000051A EB               [ 4] 1500 	ex	de, hl
-    0000051B D5               [11] 1501 	push	de
-    0000051C 59               [ 4] 1502 	ld	e, c
-    0000051D 50               [ 4] 1503 	ld	d, b
-    0000051E CDr00r00         [17] 1504 	call	__divulong
-    00000521 F1               [10] 1505 	pop	af
-    00000522 F1               [10] 1506 	pop	af
-    00000523 4B               [ 4] 1507 	ld	c, e
-    00000524 42               [ 4] 1508 	ld	b, d
-    00000525 EB               [ 4] 1509 	ex	de, hl
-    00000526 C3rD1r04         [10] 1510 	jp	00104$
-    00000529                       1511 00106$:
-                                   1512 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1287: *++ptr = '0' + val;
-    00000529 79               [ 4] 1513 	ld	a, c
-    0000052A C6 30            [ 7] 1514 	add	a, #0x30
-    0000052C 77               [ 7] 1515 	ld	(hl), a
-                                   1516 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1288: while (*ptr != 0)
-    0000052D                       1517 00107$:
-    0000052D 7E               [ 7] 1518 	ld	a, (hl)
-    0000052E B7               [ 4] 1519 	or	a, a
-    0000052F 28 09            [12] 1520 	jr	z, 00110$
-                                   1521 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1289: Print_DrawChar(*ptr--);	
-    00000531 2B               [ 6] 1522 	dec	hl
-    00000532 E5               [11] 1523 	push	hl
-    00000533 CDrCAr03         [17] 1524 	call	_Print_DrawChar
-    00000536 E1               [10] 1525 	pop	hl
-    00000537 C3r2Dr05         [10] 1526 	jp	00107$
-    0000053A                       1527 00110$:
-                                   1528 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/print.c:1290: }
-    0000053A DD F9            [10] 1529 	ld	sp, ix
-    0000053C DD E1            [14] 1530 	pop	ix
-    0000053E C9               [10] 1531 	ret
-                                   1532 	.area _CODE
-                                   1533 	.area _INITIALIZER
-                                   1534 	.area _CABS (ABS)
+                                   1303 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1181: Print_Tab();
+    0000042E C3r4Ar04         [10] 1304 	jp	00106$
+    00000431                       1305 00105$:
+                                   1306 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1182: else if (*str == '\n')
+    00000431 FE 0A            [ 7] 1307 	cp	a, #0x0a
+    00000433 20 10            [12] 1308 	jr	nz, 00102$
+                                   1309 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:500: PRINT_DATA.CursorX = 0;
+    00000435 21 00 00         [10] 1310 	ld	hl, #0x0000
+    00000438 22r05r00         [16] 1311 	ld	((_g_PrintData + 5)), hl
+                                   1312 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:501: PRINT_DATA.CursorY += PRINT_H(PRINT_DATA.UnitY);
+    0000043B 21r07r00         [10] 1313 	ld	hl, #_g_PrintData + 7
+    0000043E 7E               [ 7] 1314 	ld	a, (hl)
+    0000043F C6 08            [ 7] 1315 	add	a, #0x08
+    00000441 77               [ 7] 1316 	ld	(hl), a
+                                   1317 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1183: Print_Return();
+    00000442 C3r4Ar04         [10] 1318 	jp	00106$
+    00000445                       1319 00102$:
+                                   1320 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1189: Print_DrawChar(*str);
+    00000445 D5               [11] 1321 	push	de
+    00000446 CDrD7r03         [17] 1322 	call	_Print_DrawChar
+    00000449 D1               [10] 1323 	pop	de
+    0000044A                       1324 00106$:
+                                   1325 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1190: str++;
+    0000044A 13               [ 6] 1326 	inc	de
+                                   1327 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1192: }
+    0000044B C3rFBr03         [10] 1328 	jp	00107$
+                                   1329 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1197: void Print_DrawBin8(u8 value)
+                                   1330 ;	---------------------------------
+                                   1331 ; Function Print_DrawBin8
+                                   1332 ; ---------------------------------
+    0000044E                       1333 _Print_DrawBin8::
+    0000044E 5F               [ 4] 1334 	ld	e, a
+                                   1335 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1199: u8 flag = (u8)(1 << 7);
+                                   1336 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1200: for (u8 i = 0; i < 8; ++i)
+    0000044F 01 80 00         [10] 1337 	ld	bc, #0x80
+    00000452                       1338 00103$:
+    00000452 78               [ 4] 1339 	ld	a, b
+    00000453 D6 08            [ 7] 1340 	sub	a, #0x08
+    00000455 D0               [11] 1341 	ret	nc
+                                   1342 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1202: Print_DrawChar((value & flag) ? '1' : '0');
+    00000456 7B               [ 4] 1343 	ld	a, e
+    00000457 A1               [ 4] 1344 	and	a, c
+    00000458 3E 31            [ 7] 1345 	ld	a, #0x31
+    0000045A 20 02            [12] 1346 	jr	nz, 00108$
+    0000045C 3E 30            [ 7] 1347 	ld	a, #0x30
+    0000045E                       1348 00108$:
+    0000045E C5               [11] 1349 	push	bc
+    0000045F D5               [11] 1350 	push	de
+    00000460 CDrD7r03         [17] 1351 	call	_Print_DrawChar
+    00000463 D1               [10] 1352 	pop	de
+    00000464 C1               [10] 1353 	pop	bc
+                                   1354 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1203: flag >>= 1;
+    00000465 CB 39            [ 8] 1355 	srl	c
+                                   1356 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1200: for (u8 i = 0; i < 8; ++i)
+    00000467 04               [ 4] 1357 	inc	b
+                                   1358 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1208: }
+    00000468 C3r52r04         [10] 1359 	jp	00103$
+                                   1360 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1213: void Print_DrawHex8(u8 value)
+                                   1361 ;	---------------------------------
+                                   1362 ; Function Print_DrawHex8
+                                   1363 ; ---------------------------------
+    0000046B                       1364 _Print_DrawHex8::
+                                   1365 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1215: Print_DrawChar(g_HexChar[(value >> 4) & 0x000F]);
+    0000046B 4F               [ 4] 1366 	ld	c, a
+    0000046C 07               [ 4] 1367 	rlca
+    0000046D 07               [ 4] 1368 	rlca
+    0000046E 07               [ 4] 1369 	rlca
+    0000046F 07               [ 4] 1370 	rlca
+    00000470 E6 0F            [ 7] 1371 	and	a, #0xf
+    00000472 6F               [ 4] 1372 	ld	l, a
+    00000473 26 00            [ 7] 1373 	ld	h, #0x00
+    00000475 11r17r00         [10] 1374 	ld	de, #_g_HexChar
+    00000478 19               [11] 1375 	add	hl, de
+    00000479 7E               [ 7] 1376 	ld	a, (hl)
+    0000047A C5               [11] 1377 	push	bc
+    0000047B CDrD7r03         [17] 1378 	call	_Print_DrawChar
+    0000047E C1               [10] 1379 	pop	bc
+                                   1380 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1216: Print_DrawChar(g_HexChar[value & 0x000F]);
+    0000047F 79               [ 4] 1381 	ld	a, c
+    00000480 E6 0F            [ 7] 1382 	and	a, #0x0f
+    00000482 6F               [ 4] 1383 	ld	l, a
+    00000483 26 00            [ 7] 1384 	ld	h, #0x00
+    00000485 11r17r00         [10] 1385 	ld	de, #_g_HexChar
+    00000488 19               [11] 1386 	add	hl, de
+    00000489 7E               [ 7] 1387 	ld	a, (hl)
+                                   1388 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1220: }
+    0000048A C3rD7r03         [10] 1389 	jp	_Print_DrawChar
+                                   1390 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1225: void Print_DrawHex16(u16 value)
+                                   1391 ;	---------------------------------
+                                   1392 ; Function Print_DrawHex16
+                                   1393 ; ---------------------------------
+    0000048D                       1394 _Print_DrawHex16::
+                                   1395 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1227: Print_DrawHex8(value >> 8);
+    0000048D 7C               [ 4] 1396 	ld	a, h
+    0000048E E5               [11] 1397 	push	hl
+    0000048F CDr6Br04         [17] 1398 	call	_Print_DrawHex8
+    00000492 E1               [10] 1399 	pop	hl
+                                   1400 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1228: Print_DrawHex8((u8)value);
+    00000493 7D               [ 4] 1401 	ld	a, l
+                                   1402 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1229: }
+    00000494 C3r6Br04         [10] 1403 	jp	_Print_DrawHex8
+                                   1404 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1235: void Print_DrawHex32(u32 value)
+                                   1405 ;	---------------------------------
+                                   1406 ; Function Print_DrawHex32
+                                   1407 ; ---------------------------------
+    00000497                       1408 _Print_DrawHex32::
+                                   1409 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1237: Print_DrawHex16(value >> 16);
+    00000497 E5               [11] 1410 	push	hl
+    00000498 D5               [11] 1411 	push	de
+    00000499 CDr8Dr04         [17] 1412 	call	_Print_DrawHex16
+    0000049C D1               [10] 1413 	pop	de
+    0000049D C1               [10] 1414 	pop	bc
+                                   1415 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1238: Print_DrawHex16((u16)value);
+    0000049E EB               [ 4] 1416 	ex	de, hl
+                                   1417 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1239: }
+    0000049F C3r8Dr04         [10] 1418 	jp	_Print_DrawHex16
+                                   1419 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1246: void Print_DrawInt(i32 value)
+                                   1420 ;	---------------------------------
+                                   1421 ; Function Print_DrawInt
+                                   1422 ; ---------------------------------
+    000004A2                       1423 _Print_DrawInt::
+    000004A2 DD E5            [15] 1424 	push	ix
+    000004A4 DD 21 00 00      [14] 1425 	ld	ix,	#0
+    000004A8 DD 39            [15] 1426 	add	ix, sp
+    000004AA FD 21 F4 FF      [14] 1427 	ld	iy, #-12
+    000004AE FD 39            [15] 1428 	add	iy, sp
+    000004B0 FD F9            [10] 1429 	ld	sp, iy
+    000004B2 DD 73 FC         [19] 1430 	ld	-4 (ix), e
+    000004B5 DD 72 FD         [19] 1431 	ld	-3 (ix), d
+    000004B8 DD 75 FE         [19] 1432 	ld	-2 (ix), l
+    000004BB DD 74 FF         [19] 1433 	ld	-1 (ix), h
+                                   1434 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1253: if (value < 0)
+    000004BE DD CB FF 7E      [20] 1435 	bit	7, -1 (ix)
+    000004C2 28 23            [12] 1436 	jr	z, 00102$
+                                   1437 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1255: Print_DrawChar('-');
+    000004C4 3E 2D            [ 7] 1438 	ld	a, #0x2d
+    000004C6 CDrD7r03         [17] 1439 	call	_Print_DrawChar
+                                   1440 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1256: value = -value;
+    000004C9 AF               [ 4] 1441 	xor	a, a
+    000004CA DD 96 FC         [19] 1442 	sub	a, -4 (ix)
+    000004CD DD 77 FC         [19] 1443 	ld	-4 (ix), a
+    000004D0 3E 00            [ 7] 1444 	ld	a, #0x00
+    000004D2 DD 9E FD         [19] 1445 	sbc	a, -3 (ix)
+    000004D5 DD 77 FD         [19] 1446 	ld	-3 (ix), a
+    000004D8 3E 00            [ 7] 1447 	ld	a, #0x00
+    000004DA DD 9E FE         [19] 1448 	sbc	a, -2 (ix)
+    000004DD DD 77 FE         [19] 1449 	ld	-2 (ix), a
+    000004E0 9F               [ 4] 1450 	sbc	a, a
+    000004E1 DD 96 FF         [19] 1451 	sub	a, -1 (ix)
+    000004E4 DD 77 FF         [19] 1452 	ld	-1 (ix), a
+    000004E7                       1453 00102$:
+                                   1454 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1260: c8* ptr = str;
+    000004E7 21 00 00         [10] 1455 	ld	hl, #0
+    000004EA 39               [11] 1456 	add	hl, sp
+                                   1457 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1261: *ptr = 0;
+    000004EB 36 00            [10] 1458 	ld	(hl), #0x00
+                                   1459 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1262: while (value >= 10)
+    000004ED                       1460 00103$:
+                                   1461 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1264: *++ptr = '0' + (value % 10);
+    000004ED 23               [ 6] 1462 	inc	hl
+    000004EE 4D               [ 4] 1463 	ld	c, l
+    000004EF 44               [ 4] 1464 	ld	b, h
+                                   1465 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1262: while (value >= 10)
+    000004F0 DD 7E FC         [19] 1466 	ld	a, -4 (ix)
+    000004F3 D6 0A            [ 7] 1467 	sub	a, #0x0a
+    000004F5 DD 7E FD         [19] 1468 	ld	a, -3 (ix)
+    000004F8 DE 00            [ 7] 1469 	sbc	a, #0x00
+    000004FA DD 7E FE         [19] 1470 	ld	a, -2 (ix)
+    000004FD DE 00            [ 7] 1471 	sbc	a, #0x00
+    000004FF DD 7E FF         [19] 1472 	ld	a, -1 (ix)
+    00000502 17               [ 4] 1473 	rla
+    00000503 3F               [ 4] 1474 	ccf
+    00000504 1F               [ 4] 1475 	rra
+    00000505 DE 80            [ 7] 1476 	sbc	a, #0x80
+    00000507 38 4B            [12] 1477 	jr	c, 00105$
+                                   1478 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1264: *++ptr = '0' + (value % 10);
+    00000509 C5               [11] 1479 	push	bc
+    0000050A C5               [11] 1480 	push	bc
+    0000050B 11 00 00         [10] 1481 	ld	de, #0x0000
+    0000050E D5               [11] 1482 	push	de
+    0000050F 1E 0A            [ 7] 1483 	ld	e, #0x0a
+    00000511 D5               [11] 1484 	push	de
+    00000512 DD 5E FC         [19] 1485 	ld	e, -4 (ix)
+    00000515 DD 56 FD         [19] 1486 	ld	d, -3 (ix)
+    00000518 DD 6E FE         [19] 1487 	ld	l, -2 (ix)
+    0000051B DD 66 FF         [19] 1488 	ld	h, -1 (ix)
+    0000051E CDr00r00         [17] 1489 	call	__modslong
+    00000521 F1               [10] 1490 	pop	af
+    00000522 E3               [19] 1491 	ex	(sp),hl
+    00000523 FD E1            [14] 1492 	pop	iy
+    00000525 C1               [10] 1493 	pop	bc
+    00000526 E1               [10] 1494 	pop	hl
+    00000527 7B               [ 4] 1495 	ld	a, e
+    00000528 C6 30            [ 7] 1496 	add	a, #0x30
+    0000052A 02               [ 7] 1497 	ld	(bc), a
+                                   1498 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1265: value /= 10;
+    0000052B E5               [11] 1499 	push	hl
+    0000052C 11 00 00         [10] 1500 	ld	de, #0x0000
+    0000052F D5               [11] 1501 	push	de
+    00000530 1E 0A            [ 7] 1502 	ld	e, #0x0a
+    00000532 D5               [11] 1503 	push	de
+    00000533 DD 5E FC         [19] 1504 	ld	e, -4 (ix)
+    00000536 DD 56 FD         [19] 1505 	ld	d, -3 (ix)
+    00000539 DD 6E FE         [19] 1506 	ld	l, -2 (ix)
+    0000053C DD 66 FF         [19] 1507 	ld	h, -1 (ix)
+    0000053F CDr00r00         [17] 1508 	call	__divslong
+    00000542 F1               [10] 1509 	pop	af
+    00000543 F1               [10] 1510 	pop	af
+    00000544 DD 73 FC         [19] 1511 	ld	-4 (ix), e
+    00000547 DD 72 FD         [19] 1512 	ld	-3 (ix), d
+    0000054A DD 75 FE         [19] 1513 	ld	-2 (ix), l
+    0000054D DD 74 FF         [19] 1514 	ld	-1 (ix), h
+    00000550 E1               [10] 1515 	pop	hl
+    00000551 C3rEDr04         [10] 1516 	jp	00103$
+    00000554                       1517 00105$:
+                                   1518 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1267: *++ptr = '0' + value;
+    00000554 DD 7E FC         [19] 1519 	ld	a, -4 (ix)
+    00000557 C6 30            [ 7] 1520 	add	a, #0x30
+    00000559 02               [ 7] 1521 	ld	(bc), a
+                                   1522 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1268: while (*ptr != 0)
+    0000055A                       1523 00106$:
+    0000055A 0A               [ 7] 1524 	ld	a, (bc)
+    0000055B B7               [ 4] 1525 	or	a, a
+    0000055C 28 09            [12] 1526 	jr	z, 00109$
+                                   1527 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1269: Print_DrawChar(*ptr--);	
+    0000055E 0B               [ 6] 1528 	dec	bc
+    0000055F C5               [11] 1529 	push	bc
+    00000560 CDrD7r03         [17] 1530 	call	_Print_DrawChar
+    00000563 C1               [10] 1531 	pop	bc
+    00000564 C3r5Ar05         [10] 1532 	jp	00106$
+    00000567                       1533 00109$:
+                                   1534 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.c:1270: }
+    00000567 DD F9            [10] 1535 	ld	sp, ix
+    00000569 DD E1            [14] 1536 	pop	ix
+    0000056B C9               [10] 1537 	ret
+                                   1538 	.area _CODE
+                                   1539 	.area _INITIALIZER
+                                   1540 	.area _CABS (ABS)

@@ -24,10 +24,8 @@ Controles
   Baixo                queda rapida
   Cima, espaco, gatilho  gira no sentido horario
   F1                   pausa (tambem pausa o WAV)
-  M ou 1 2 3           troca a musica
-  ESC na abertura      teste de som
+  M ou 1 2 3           troca a musica (na abertura ou no jogo)
   ESC no jogo          volta a abertura
-  STOP na abertura     volta ao BASIC
 
 Joystick na porta 1: direcoes e gatilho para girar.
 

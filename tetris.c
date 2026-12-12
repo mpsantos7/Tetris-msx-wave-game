@@ -7,7 +7,7 @@
 #include "msxgl.h"
 #include "psg.h"
 #include "device/wavegame.h"
-#include "font/font_mgl_sample6.h"
+#include "font/font_carwar.h"
 
 #define COL_BORDER	0
 #define COL_PAGE	1
@@ -18,12 +18,18 @@
 #define COL_DIM		14
 #define COL_TEXT	15
 
-#define WELL_X		16
-#define WELL_Y		16
-#define PANEL_X		112
+#define COL_WAVE	4
+
+// Poco centralizado: 80 px de largura em 256, moldura de 20 a 188.
+#define WELL_X		88
+#define WELL_Y		24
+#define WELL_CX		128
+#define LEFT_X		12
+#define RIGHT_X		182
+#define HEAD_Y		6
+#define FOOT_Y		196
 
 #define ST_TITLE	0
-#define ST_TEST		1
 #define ST_PLAY		2
 #define ST_CLEAR	3
 #define ST_OVER		4
@@ -107,7 +113,7 @@ static u8 g_ClearN;
 static u8 g_ClearT;
 static u8 g_ClearY[4];
 static u8 g_SfxT;
-static u8 g_MixHi;
+static u8 g_Tick;
 static i8 g_PX;
 static i8 g_PY;
 static u16 g_Lines;
@@ -116,7 +122,7 @@ static u32 g_Hi;
 
 static u8 g_HoldLeft, g_HoldRight, g_HoldDown;
 static u8 g_EdgeLeft, g_EdgeRight, g_EdgeDown, g_EdgeRot, g_EdgeSpace, g_EdgeJoy;
-static u8 g_EdgeF1, g_EdgeEsc, g_EdgeM, g_EdgeRet, g_EdgeStop;
+static u8 g_EdgeF1, g_EdgeEsc, g_EdgeM, g_EdgeRet;
 static u8 g_Edge1, g_Edge2, g_Edge3;
 
 static void Fill(u16 x, u16 y, u16 w, u16 h, u8 col)
@@ -124,16 +130,36 @@ static void Fill(u16 x, u16 y, u16 w, u16 h, u8 col)
 	VDP_CommandHMMV(x, y, w, h, COLOR_MERGE2(col));
 }
 
-static void Text(u16 x, u8 y, const c8* s, u8 fg)
+static void TextBg(u16 x, u8 y, const c8* s, u8 fg, u8 bg)
 {
-	Print_SetColor(fg, COL_PAGE);
+	Print_SetColor(fg, bg);
 	Print_SetPosition(x, y);
 	Print_DrawText(s);
 }
 
+static void Text(u16 x, u8 y, const c8* s, u8 fg)
+{
+	TextBg(x, y, s, fg, COL_PAGE);
+}
+
+static u8 Len(const c8* s)
+{
+	u8 n = 0;
+
+	while (s[n])
+		n++;
+	return n;
+}
+
+// Texto centrado em cx, fonte de 8 px.
+static void TextC(u8 cx, u8 y, const c8* s, u8 fg, u8 bg)
+{
+	TextBg((u16)(cx - Len(s) * 4), y, s, fg, bg);
+}
+
 static void Num(u16 x, u8 y, u32 v, u8 cols)
 {
-	Fill(x, y, (u16)cols * 6, 8, COL_PAGE);
+	Fill(x, y, (u16)cols * 8, 8, COL_PAGE);
 	Print_SetColor(COL_TEXT, COL_PAGE);
 	Print_SetPosition(x, y);
 	Print_DrawInt((i32)v);
@@ -184,17 +210,30 @@ static void Field_Paint(void)
 	}
 }
 
-static void Help_Play(void)
+static void Header(void)
 {
-	Fill(0, 188, 256, 24, COL_PAGE);
-	Text(8, 188, "SETAS MOVE   CIMA GIRA", COL_DIM);
-	Text(8, 200, "F1 PAUSA  M MUSICA  ESC SAI", COL_DIM);
+	Text(84, HEAD_Y, "TETRIS", COL_TEXT);
+	Text(140, HEAD_Y, "WAVE", COL_WAVE);
+}
+
+// Caixa sobre o poco, para pausa e fim de jogo.
+static void Box(u8 y, u8 h)
+{
+	Fill(WELL_X, y, 80, h, COL_FRAME);
+	Fill(WELL_X + 2, (u16)(y + 2), 76, (u16)(h - 4), COL_PAGE);
+}
+
+// Registrador 7 gravado direto, valor cru (1 = desliga o canal).
+// Bit 7 = 1 (porta B saida) e bit 6 = 0 (porta A entrada): e o que o
+// MSX exige. PSG_SetMixer do MSXgl 1.5 inverte o valor e trocava as portas.
+static void Mixer(u8 off)
+{
+	PSG_SetRegister(7, (u8)(0x80 | (off & 0x3F)));
 }
 
 static void Psg_Silence(void)
 {
-	g_MixHi = PSG_GetRegister(7) & 0xC0;
-	PSG_SetMixer(g_MixHi | 0x3F);
+	Mixer(0x3F);
 	PSG_SetVolume(0, 0);
 	PSG_SetVolume(1, 0);
 	PSG_SetVolume(2, 0);
@@ -203,7 +242,7 @@ static void Psg_Silence(void)
 
 static void Sfx_Beep(u16 period, u8 time)
 {
-	PSG_SetMixer(g_MixHi | 0x3E);
+	Mixer(0x3E);
 	PSG_SetTone(0, period);
 	PSG_SetVolume(0, 12);
 	g_SfxT = time;
@@ -217,7 +256,7 @@ static void Sfx_Tick(void)
 	if (!g_SfxT)
 	{
 		PSG_SetVolume(0, 0);
-		PSG_SetMixer(g_MixHi | 0x3F);
+		Mixer(0x3F);
 	}
 	else
 		PSG_SetVolume(0, (g_SfxT > 12) ? 12 : g_SfxT);
@@ -229,22 +268,14 @@ static void Music_Play(void)
 	g_WaveHold = 0;
 }
 
+// Rodape: "MUSICA <nome>" centrado.
 static void Music_Name(void)
 {
-	Fill(PANEL_X, 170, 120, 8, COL_PAGE);
-	Text(PANEL_X, 170, g_SongName[g_Song], COL_TEXT);
-}
+	u16 x = (u16)(128 - (7 + Len(g_SongName[g_Song])) * 4);
 
-static void Songs_Draw(u16 x, u8 y)
-{
-	u8 i;
-
-	for (i = 0; i < 3; i++)
-	{
-		Fill(x, (u8)(y + i * 12), 132, 8, COL_PAGE);
-		Text(x, (u8)(y + i * 12), (i == g_Song) ? ">" : " ", COL_TEXT);
-		Text((u16)(x + 12), (u8)(y + i * 12), g_SongName[i], (i == g_Song) ? COL_TEXT : COL_DIM);
-	}
+	Fill(0, FOOT_Y, 256, 8, COL_PAGE);
+	Text(x, FOOT_Y, "MUSICA", COL_DIM);
+	Text((u16)(x + 56), FOOT_Y, g_SongName[g_Song], COL_TEXT);
 }
 
 static void SelectSong(u8 n)
@@ -308,27 +339,29 @@ static void Preview(void)
 	u8 i;
 	const u8* s = g_Shape[g_Next][0];
 
-	Fill(PANEL_X, 122, 32, 32, COL_PAGE);
+	Fill(RIGHT_X + 16, 42, 32, 32, COL_PAGE);
 	for (i = 0; i < 4; i++)
-		BrickPx((u16)(PANEL_X + (u16)s[i * 2] * 8), (u16)(122 + s[i * 2 + 1] * 8), (u8)(g_Next + 1));
+		BrickPx((u16)(RIGHT_X + 16 + (u16)s[i * 2] * 8), (u16)(42 + s[i * 2 + 1] * 8), (u8)(g_Next + 1));
 }
 
 static void Hud_Figures(void)
 {
-	Num(PANEL_X, 42, g_Score, 8);
-	Num(PANEL_X, 66, (u32)g_Level + 1, 3);
-	Num(PANEL_X, 90, g_Lines, 4);
+	Num(LEFT_X, 40, g_Score, 8);
+	Num(LEFT_X, 104, (u32)g_Level + 1, 3);
+	Num(LEFT_X, 136, g_Lines, 4);
 }
 
 static void Hud(void)
 {
-	Text(PANEL_X, 4, "TETRIS", COL_TEXT);
-	Text(PANEL_X, 14, "WAVE", COL_DIM);
-	Text(PANEL_X, 32, "PONTOS", COL_DIM);
-	Text(PANEL_X, 56, "NIVEL", COL_DIM);
-	Text(PANEL_X, 80, "LINHAS", COL_DIM);
-	Text(PANEL_X, 110, "PROXIMA", COL_DIM);
-	Text(PANEL_X, 158, "MUSICA", COL_DIM);
+	Text(LEFT_X, 28, "PONTOS", COL_DIM);
+	Text(LEFT_X, 60, "RECORDE", COL_DIM);
+	Num(LEFT_X, 72, g_Hi, 8);
+	Text(LEFT_X, 92, "NIVEL", COL_DIM);
+	Text(LEFT_X, 124, "LINHAS", COL_DIM);
+	Text(RIGHT_X, 28, "PROXIMA", COL_DIM);
+	Text(RIGHT_X, 100, "F1 PAUSA", COL_DIM);
+	Text(RIGHT_X, 116, "M MUSICA", COL_DIM);
+	Text(RIGHT_X, 132, "ESC SAI", COL_DIM);
 	Hud_Figures();
 	Preview();
 	Music_Name();
@@ -563,7 +596,7 @@ static void Fall(void)
 		if (g_HoldDown)
 		{
 			g_Score++;
-			Num(PANEL_X, 42, g_Score, 8);
+			Num(LEFT_X, 40, g_Score, 8);
 		}
 	}
 	else
@@ -591,38 +624,22 @@ static void Title_Decor(void)
 	}
 }
 
-static void GoTest(void)
-{
-	Fill(0, 0, 256, 212, COL_PAGE);
-	Text(8, 8, "TESTE DE SOM", COL_TEXT);
-	Text(8, 24, "1 2 3 OU M TROCA", COL_DIM);
-	Songs_Draw(8, 44);
-	Text(8, 92, "ARQUIVOS AO LADO DA ROM", COL_DIM);
-	Text(8, 104, "01 KALINKA   02 KATYUSHA", COL_DIM);
-	Text(8, 116, "03 KOROBEINIKI", COL_DIM);
-	Text(8, 136, "WAV 48 KHZ  MONO  16 BIT", COL_TEXT);
-	Text(8, 156, "O OPENMSX NAO TOCA O WAV", COL_DIM);
-	Text(8, 168, "PICO+ OU PICOVERSE 2350", COL_DIM);
-	Text(8, 192, "ESC VOLTA", COL_TEXT);
-	g_Paused = 0;
-	g_State = ST_TEST;
-}
-
 static void GoTitle(void)
 {
 	Fill(0, 0, 256, 212, COL_PAGE);
+	Header();
 	Frame();
 	Title_Decor();
-	Text(PANEL_X, 4, "TETRIS", COL_TEXT);
-	Text(PANEL_X, 14, "WAVE", COL_DIM);
-	Text(PANEL_X, 28, "MUSICA", COL_DIM);
-	Songs_Draw(PANEL_X, 42);
-	Text(PANEL_X, 86, "RECORDE", COL_DIM);
-	Num(PANEL_X, 96, g_Hi, 8);
-	Text(PANEL_X, 120, "ESPACO JOGA", COL_TEXT);
-	Text(PANEL_X, 134, "ESC OUVIR", COL_DIM);
-	Text(PANEL_X, 148, "JOYSTICK OK", COL_DIM);
-	Text(8, 188, "STOP SAI PARA O BASIC", COL_DIM);
+	Text(LEFT_X, 28, "RECORDE", COL_DIM);
+	Num(LEFT_X, 40, g_Hi, 8);
+	Text(LEFT_X, 60, "ULTIMO", COL_DIM);
+	Num(LEFT_X, 72, g_Score, 8);
+	Text(RIGHT_X, 28, "F1 PAUSA", COL_DIM);
+	Text(RIGHT_X, 44, "M MUSICA", COL_DIM);
+	TextC(WELL_CX, 60, "APERTE", COL_DIM, COL_WELL);
+	TextC(WELL_CX, 76, "ESPACO", COL_TEXT, COL_WELL);
+	Music_Name();
+	g_Tick = 0;
 	g_Paused = 0;
 	g_State = ST_TITLE;
 	Music_Play();
@@ -642,13 +659,14 @@ static void GoPlay(void)
 	g_Paused = 0;
 	g_Next = NextRand();
 	Fill(0, 0, 256, 212, COL_PAGE);
+	Header();
 	Frame();
 	g_State = ST_PLAY;
 	Spawn();
 	if (g_State != ST_PLAY)
 		return;
 	Hud();
-	Help_Play();
+	Music_Name();
 }
 
 static void GoOver(void)
@@ -659,20 +677,26 @@ static void GoOver(void)
 	g_WaveHold = 0;
 	g_Paused = 0;
 	if (record)
+	{
 		g_Hi = g_Score;
-	Text(PANEL_X, 4, "FIM", COL_TEXT);
-	Fill(PANEL_X, 148, 132, 32, COL_PAGE);
+		Num(LEFT_X, 72, g_Hi, 8);
+	}
+	Box(WELL_Y + 48, record ? 64 : 36);
+	TextC(WELL_CX, WELL_Y + 56, "FIM DE", COL_TEXT, COL_PAGE);
+	TextC(WELL_CX, WELL_Y + 68, "JOGO", COL_TEXT, COL_PAGE);
 	if (record)
-		Text(PANEL_X, 148, "NOVO RECORDE", COL_TEXT);
-	Text(PANEL_X, 164, "ESPACO SEGUE", COL_DIM);
-	Fill(0, 188, 256, 24, COL_PAGE);
-	Text(8, 196, "ESPACO OU GATILHO", COL_TEXT);
+	{
+		TextC(WELL_CX, WELL_Y + 88, "NOVO", COL_WAVE, COL_PAGE);
+		TextC(WELL_CX, WELL_Y + 100, "RECORDE", COL_WAVE, COL_PAGE);
+	}
+	Fill(0, FOOT_Y, 256, 8, COL_PAGE);
+	TextC(128, FOOT_Y, "ESPACO SEGUE", COL_TEXT, COL_PAGE);
 	g_State = ST_OVER;
 }
 
 static void Input_Read(void)
 {
-	static u8 pLeft, pRight, pDown, pUp, pJoy, pSpace, pF1, pEsc, pM, pRet, pStop, p1, p2, p3;
+	static u8 pLeft, pRight, pDown, pUp, pJoy, pSpace, pF1, pEsc, pM, pRet, p1, p2, p3;
 	u8 dir = Joystick_GetDirection(JOY_PORT_1);
 	u8 left = Keyboard_IsKeyPressed(KEY_LEFT) || (dir & JOY_INPUT_DIR_LEFT);
 	u8 right = Keyboard_IsKeyPressed(KEY_RIGHT) || (dir & JOY_INPUT_DIR_RIGHT);
@@ -684,7 +708,6 @@ static void Input_Read(void)
 	u8 esc = Keyboard_IsKeyPressed(KEY_ESC);
 	u8 m = Keyboard_IsKeyPressed(KEY_M);
 	u8 ret = Keyboard_IsKeyPressed(KEY_RETURN);
-	u8 stop = Keyboard_IsKeyPressed(KEY_STOP);
 	u8 k1 = Keyboard_IsKeyPressed(KEY_1);
 	u8 k2 = Keyboard_IsKeyPressed(KEY_2);
 	u8 k3 = Keyboard_IsKeyPressed(KEY_3);
@@ -702,7 +725,6 @@ static void Input_Read(void)
 	g_EdgeEsc = esc && !pEsc;
 	g_EdgeM = m && !pM;
 	g_EdgeRet = ret && !pRet;
-	g_EdgeStop = stop && !pStop;
 	g_Edge1 = k1 && !p1;
 	g_Edge2 = k2 && !p2;
 	g_Edge3 = k3 && !p3;
@@ -716,7 +738,6 @@ static void Input_Read(void)
 	pEsc = esc;
 	pM = m;
 	pRet = ret;
-	pStop = stop;
 	p1 = k1;
 	p2 = k2;
 	p3 = k3;
@@ -739,8 +760,8 @@ static void Play_Keys(void)
 				WaveGame_Pause();
 				g_WaveHold = 1;
 			}
-			Fill(0, 188, 256, 24, COL_PAGE);
-			Text(108, 196, "PAUSA", COL_TEXT);
+			Box(WELL_Y + 64, 28);
+			TextC(WELL_CX, WELL_Y + 74, "PAUSA", COL_TEXT, COL_PAGE);
 		}
 		else
 		{
@@ -749,7 +770,12 @@ static void Play_Keys(void)
 				WaveGame_Pause();
 				g_WaveHold = 0;
 			}
-			Help_Play();
+			// Repinta o poco que a caixa cobriu.
+			Field_Paint();
+			if (g_State == ST_CLEAR)
+				FlashLines();
+			else
+				DrawActive(TRUE);
 		}
 	}
 	if (g_Edge1)
@@ -789,47 +815,18 @@ static void Title_Frame(void)
 		redraw = TRUE;
 	}
 	if (redraw)
-		Songs_Draw(PANEL_X, 42);
-	if (g_EdgeEsc)
-		GoTest();
-	else if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet)
+		Music_Name();
+	// "ESPACO" pisca a cada meio segundo, mais ou menos.
+	g_Tick++;
+	if (!(g_Tick & 31))
+	{
+		if (g_Tick & 32)
+			Fill(WELL_CX - 24, 76, 48, 8, COL_WELL);
+		else
+			TextC(WELL_CX, 76, "ESPACO", COL_TEXT, COL_WELL);
+	}
+	if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet)
 		GoPlay();
-	else if (g_EdgeStop)
-	{
-		WaveGame_Fade(1);
-		Psg_Silence();
-		BIOS_Exit(0);
-	}
-}
-
-static void Test_Frame(void)
-{
-	u8 redraw = FALSE;
-
-	if (g_Edge1)
-	{
-		SelectSong(0);
-		redraw = TRUE;
-	}
-	if (g_Edge2)
-	{
-		SelectSong(1);
-		redraw = TRUE;
-	}
-	if (g_Edge3)
-	{
-		SelectSong(2);
-		redraw = TRUE;
-	}
-	if (g_EdgeM)
-	{
-		SelectSong((u8)((g_Song + 1) % 3));
-		redraw = TRUE;
-	}
-	if (redraw)
-		Songs_Draw(8, 44);
-	if (g_EdgeEsc)
-		GoTitle();
 }
 
 static void Play_Frame(void)
@@ -893,14 +890,23 @@ void main(void)
 	VDP_ClearVRAM();
 	Palette();
 	VDP_EnableDisplay(TRUE);
-	Print_SetBitmapFont(g_Font_MGL_Sample6);
+	Print_SetBitmapFont(g_Font_Carwar);
 	BIOS_SetKeyClick(FALSE);
-	PSG_Initialize();
 	Psg_Silence();
 	g_Hz50 = Sys_Is50Hz();
 	g_DasDelay = g_Hz50 ? 10 : 12;
 	g_DasRate = g_Hz50 ? 2 : 3;
+	// O crt0 nao zera a RAM: no MSX real as globais nascem com lixo
+	// (era o recorde gigante). Zera tudo que e lido antes de ser escrito.
+	g_Hi = 0;
+	g_Score = 0;
+	g_Level = 0;
+	g_Lines = 0;
+	g_Paused = 0;
+	g_WaveHold = 0;
+	g_Last = 7;
 	g_Song = 0;
+	Input_Read();
 	GoTitle();
 
 	while (1)
@@ -910,8 +916,6 @@ void main(void)
 		Sfx_Tick();
 		if (g_State == ST_TITLE)
 			Title_Frame();
-		else if (g_State == ST_TEST)
-			Test_Frame();
 		else if (g_State == ST_PLAY)
 			Play_Frame();
 		else if (g_State == ST_CLEAR)

@@ -197,273 +197,283 @@
                                     197 ;--------------------------------------------------------
                                     198 ; special function registers
                                     199 ;--------------------------------------------------------
-                         000000A8   200 _io_PPI_Slot	=	0x00a8
-                         000000A9   201 _io_PPI_KBRead	=	0x00a9
-                         000000AA   202 _io_PPI_KBAccess	=	0x00aa
-                         000000AB   203 _io_PPI_Control	=	0x00ab
-                         00000098   204 _io_VDP_Data	=	0x0098
-                         00000099   205 _io_VDP_Reg	=	0x0099
-                         00000099   206 _io_VDP_Addr	=	0x0099
-                         00000099   207 _io_VDP_Stat	=	0x0099
-                         0000009A   208 _io_VDP_Pal	=	0x009a
-                         0000009B   209 _io_VDP_IReg	=	0x009b
-                         000000A0   210 _io_PSG_Reg	=	0x00a0
-                         000000A1   211 _io_PSG_Data	=	0x00a1
-                         000000A2   212 _io_PSG_Stat	=	0x00a2
-                         00000010   213 _io_PSG_Ext_Reg	=	0x0010
-                         00000011   214 _io_PSG_Ext_Data	=	0x0011
-                         00000012   215 _io_PSG_Ext_Stat	=	0x0012
-                         00000090   216 _io_Printer_Control	=	0x0090
-                         00000091   217 _io_Printer_Data	=	0x0091
-                         000000B4   218 _io_RTC_Reg	=	0x00b4
-                         000000B5   219 _io_RTC_Data	=	0x00b5
-                         000000E6   220 _io_Timer_Low	=	0x00e6
-                         000000E7   221 _io_Timer_High	=	0x00e7
-                                    222 ;--------------------------------------------------------
-                                    223 ; ram data
-                                    224 ;--------------------------------------------------------
-                                    225 	.area _DATA
-                         0000F3AE   226 _g_LINL40	=	0xf3ae
-                         0000F3AF   227 _g_LINL32	=	0xf3af
-                         0000F3B0   228 _g_LINLEN	=	0xf3b0
-                         0000F3B1   229 _g_CRTCNT	=	0xf3b1
-                         0000F3B2   230 _g_CLMLST	=	0xf3b2
-                         0000F3B3   231 _g_TXTNAM	=	0xf3b3
-                         0000F3B5   232 _g_TXTCOL	=	0xf3b5
-                         0000F3B7   233 _g_TXTCGP	=	0xf3b7
-                         0000F3B9   234 _g_TXTATR	=	0xf3b9
-                         0000F3BB   235 _g_TXTPAT	=	0xf3bb
-                         0000F3BD   236 _g_T32NAM	=	0xf3bd
-                         0000F3BF   237 _g_T32COL	=	0xf3bf
-                         0000F3C1   238 _g_T32CGP	=	0xf3c1
-                         0000F3C3   239 _g_T32ATR	=	0xf3c3
-                         0000F3C5   240 _g_T32PAT	=	0xf3c5
-                         0000F3C7   241 _g_GRPNAM	=	0xf3c7
-                         0000F3C9   242 _g_GRPCOL	=	0xf3c9
-                         0000F3CB   243 _g_GRPCGP	=	0xf3cb
-                         0000F3CD   244 _g_GRPATR	=	0xf3cd
-                         0000F3CF   245 _g_GRPPAT	=	0xf3cf
-                         0000F3D1   246 _g_MLTNAM	=	0xf3d1
-                         0000F3D3   247 _g_MLTCOL	=	0xf3d3
-                         0000F3D5   248 _g_MLTCGP	=	0xf3d5
-                         0000F3D7   249 _g_MLTATR	=	0xf3d7
-                         0000F3D9   250 _g_MLTPAT	=	0xf3d9
-                         0000F3DB   251 _g_CLIKSW	=	0xf3db
-                         0000F3DC   252 _g_CSRY	=	0xf3dc
-                         0000F3DD   253 _g_CSRX	=	0xf3dd
-                         0000F3E9   254 _g_FORCLR	=	0xf3e9
-                         0000F3EA   255 _g_BAKCLR	=	0xf3ea
-                         0000F3EB   256 _g_BDRCLR	=	0xf3eb
-                         0000F3F2   257 _g_ATRBYT	=	0xf3f2
-                         0000F3F8   258 _g_PUTPNT	=	0xf3f8
-                         0000F3FA   259 _g_GETPNT	=	0xf3fa
-                         0000F87F   260 _g_FNKSTR	=	0xf87f
-                         0000F92A   261 _g_CLOC	=	0xf92a
-                         0000F92C   262 _g_CMASK	=	0xf92c
-                         0000FB02   263 _g_LOGOPR	=	0xfb02
-                         0000FCB7   264 _g_GRPACX	=	0xfcb7
-                         0000FCB9   265 _g_GRPACY	=	0xfcb9
-                         0000FFFF   266 _g_SLTSL	=	0xffff
-                                    267 ;--------------------------------------------------------
-                                    268 ; ram data
-                                    269 ;--------------------------------------------------------
-                                    270 	.area _INITIALIZED
-                                    271 ;--------------------------------------------------------
-                                    272 ; absolute ram data
-                                    273 ;--------------------------------------------------------
-                                    274 	.area _DABS (ABS)
-                                    275 	.area _DABS (ABS)
-                                    276 ;--------------------------------------------------------
-                                    277 ; global & static initialisations
-                                    278 ;--------------------------------------------------------
-                                    279 	.area _HOME
-                                    280 	.area _GSINIT
-                                    281 	.area _GSFINAL
-                                    282 	.area _GSINIT
+                         000000A0   200 _g_PSG_RegPort	=	0x00a0
+                         000000A1   201 _g_PSG_DataPort	=	0x00a1
+                         000000A2   202 _g_PSG_StatPort	=	0x00a2
+                         00000010   203 _g_PSG_Ext_RegPort	=	0x0010
+                         00000011   204 _g_PSG_Ext_DataPort	=	0x0011
+                         00000012   205 _g_PSG_Ext_StatPort	=	0x0012
+                         00000090   206 _g_Printer_ControlPort	=	0x0090
+                         00000091   207 _g_Printer_DataPort	=	0x0091
+                         0000007C   208 _g_MSXMusic_IndexPort	=	0x007c
+                         0000007D   209 _g_MSXMusic_DataPort	=	0x007d
+                         00000098   210 _g_VDP_DataPort	=	0x0098
+                         00000099   211 _g_VDP_RegPort	=	0x0099
+                         00000099   212 _g_VDP_AddrPort	=	0x0099
+                         00000099   213 _g_VDP_StatPort	=	0x0099
+                         0000009A   214 _g_VDP_PalPort	=	0x009a
+                         0000009B   215 _g_VDP_IRegPort	=	0x009b
+                         000000A8   216 _g_PortPrimarySlot	=	0x00a8
+                         000000A9   217 _g_PortReadKeyboard	=	0x00a9
+                         000000AA   218 _g_PortAccessKeyboard	=	0x00aa
+                         000000AB   219 _g_PortControl	=	0x00ab
+                         000000B4   220 _g_RTC_AddrPort	=	0x00b4
+                         000000B5   221 _g_RTC_DataPort	=	0x00b5
+                         000000C0   222 _g_MSXAudio_IndexPort	=	0x00c0
+                         000000C1   223 _g_MSXAudio_DataPort	=	0x00c1
+                         000000C2   224 _g_MSXAudio_IndexPort2	=	0x00c2
+                         000000C3   225 _g_MSXAudio_DataPort2	=	0x00c3
+                         000000D8   226 _g_Kanji_Level1LowPort	=	0x00d8
+                         000000D9   227 _g_Kanji_Level1HighPort	=	0x00d9
+                         000000DA   228 _g_Kanji_Level2LowPort	=	0x00da
+                         000000DB   229 _g_Kanji_Level2HighPort	=	0x00db
+                         000000E6   230 _g_TimerLowPort	=	0x00e6
+                         000000E7   231 _g_TimerHighPort	=	0x00e7
+                                    232 ;--------------------------------------------------------
+                                    233 ; ram data
+                                    234 ;--------------------------------------------------------
+                                    235 	.area _DATA
+                         0000F3AE   236 _g_LINL40	=	0xf3ae
+                         0000F3AF   237 _g_LINL32	=	0xf3af
+                         0000F3B0   238 _g_LINLEN	=	0xf3b0
+                         0000F3B1   239 _g_CRTCNT	=	0xf3b1
+                         0000F3B2   240 _g_CLMLST	=	0xf3b2
+                         0000F3B3   241 _g_TXTNAM	=	0xf3b3
+                         0000F3B5   242 _g_TXTCOL	=	0xf3b5
+                         0000F3B7   243 _g_TXTCGP	=	0xf3b7
+                         0000F3B9   244 _g_TXTATR	=	0xf3b9
+                         0000F3BB   245 _g_TXTPAT	=	0xf3bb
+                         0000F3BD   246 _g_T32NAM	=	0xf3bd
+                         0000F3BF   247 _g_T32COL	=	0xf3bf
+                         0000F3C1   248 _g_T32CGP	=	0xf3c1
+                         0000F3C3   249 _g_T32ATR	=	0xf3c3
+                         0000F3C5   250 _g_T32PAT	=	0xf3c5
+                         0000F3C7   251 _g_GRPNAM	=	0xf3c7
+                         0000F3C9   252 _g_GRPCOL	=	0xf3c9
+                         0000F3CB   253 _g_GRPCGP	=	0xf3cb
+                         0000F3CD   254 _g_GRPATR	=	0xf3cd
+                         0000F3CF   255 _g_GRPPAT	=	0xf3cf
+                         0000F3D1   256 _g_MLTNAM	=	0xf3d1
+                         0000F3D3   257 _g_MLTCOL	=	0xf3d3
+                         0000F3D5   258 _g_MLTCGP	=	0xf3d5
+                         0000F3D7   259 _g_MLTATR	=	0xf3d7
+                         0000F3D9   260 _g_MLTPAT	=	0xf3d9
+                         0000F3DB   261 _g_CLIKSW	=	0xf3db
+                         0000F3DC   262 _g_CSRY	=	0xf3dc
+                         0000F3DD   263 _g_CSRX	=	0xf3dd
+                         0000F3E9   264 _g_FORCLR	=	0xf3e9
+                         0000F3EA   265 _g_BAKCLR	=	0xf3ea
+                         0000F3EB   266 _g_BDRCLR	=	0xf3eb
+                         0000F3F2   267 _g_ATRBYT	=	0xf3f2
+                         0000F3F8   268 _g_PUTPNT	=	0xf3f8
+                         0000F3FA   269 _g_GETPNT	=	0xf3fa
+                         0000F87F   270 _g_FNKSTR	=	0xf87f
+                         0000F92A   271 _g_CLOC	=	0xf92a
+                         0000F92C   272 _g_CMASK	=	0xf92c
+                         0000FB02   273 _g_LOGOPR	=	0xfb02
+                         0000FCB7   274 _g_GRPACX	=	0xfcb7
+                         0000FCB9   275 _g_GRPACY	=	0xfcb9
+                         0000FFFF   276 _g_SLTSL	=	0xffff
+                                    277 ;--------------------------------------------------------
+                                    278 ; ram data
+                                    279 ;--------------------------------------------------------
+                                    280 	.area _INITIALIZED
+                                    281 ;--------------------------------------------------------
+                                    282 ; absolute ram data
                                     283 ;--------------------------------------------------------
-                                    284 ; Home
-                                    285 ;--------------------------------------------------------
-                                    286 	.area _HOME
-                                    287 	.area _HOME
+                                    284 	.area _DABS (ABS)
+                                    285 	.area _DABS (ABS)
+                                    286 ;--------------------------------------------------------
+                                    287 ; global & static initialisations
                                     288 ;--------------------------------------------------------
-                                    289 ; code
-                                    290 ;--------------------------------------------------------
-                                    291 	.area _CODE
-                                    292 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/joystick.c:39: u8 Joystick_Read(u8 port) __NAKED __FASTCALL __PRESERVES(b, c, d, e, h, iyl, iyh)
-                                    293 ;	---------------------------------
-                                    294 ; Function Joystick_Read
-                                    295 ; ---------------------------------
-    00000000                        296 _Joystick_Read::
-                                    297 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/joystick.c:64: __endasm;
-    00000000 3E 0F            [ 7]  298 	ld a, #15
-    00000002 F3               [ 4]  299 	di
-    00000003 D3 A0            [11]  300 	out (0xA0), a
-    00000005 7D               [ 4]  301 	ld a, l
-    00000006 D3 A1            [11]  302 	out (0xA1), a
-    00000008 3E 0E            [ 7]  303 	ld a, #14
-    0000000A D3 A0            [11]  304 	out (0xA0), a
-    0000000C FB               [ 4]  305 	ei
-    0000000D DB A2            [11]  306 	in a, (0xA2)
-    0000000F 6F               [ 4]  307 	ld l, a
-    00000010 C9               [10]  308 	ret
-                                    309 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/joystick.c:65: }
-                                    310 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/keyboard.c:26: u8 Keyboard_Read(u8 row) __NAKED __FASTCALL __PRESERVES(b, c, d, e, h, iyl, iyh)
-                                    311 ;	---------------------------------
-                                    312 ; Function Keyboard_Read
-                                    313 ; ---------------------------------
-    00000011                        314 _Keyboard_Read::
-                                    315 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/keyboard.c:39: __endasm;
-    00000011 DB AA            [11]  316 	in a, (0xAA)
-    00000013 E6 F0            [ 7]  317 	and #0xF0
-    00000015 B5               [ 4]  318 	or l
-    00000016 D3 AA            [11]  319 	out (0xAA), a
-    00000018 DB A9            [11]  320 	in a, (0xA9)
-    0000001A 6F               [ 4]  321 	ld l, a
-    0000001B C9               [10]  322 	ret
-                                    323 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/keyboard.c:40: }
-                                    324 	.area _CODE
-                         0000F380   325 _g_RDPRIM	=	0xf380
-                         0000F385   326 _g_WRPRIM	=	0xf385
-                         0000F38C   327 _g_CLPRIM	=	0xf38c
-                         0000F39A   328 _g_USRTAB	=	0xf39a
-                         0000F3DE   329 _g_CNSDFG	=	0xf3de
-                         0000F3DF   330 _g_RG0SAV	=	0xf3df
-                         0000F3E0   331 _g_RG1SAV	=	0xf3e0
-                         0000F3E1   332 _g_RG2SAV	=	0xf3e1
-                         0000F3E2   333 _g_RG3SAV	=	0xf3e2
-                         0000F3E3   334 _g_RG4SAV	=	0xf3e3
-                         0000F3E4   335 _g_RG5SAV	=	0xf3e4
-                         0000F3E5   336 _g_RG6SAV	=	0xf3e5
-                         0000F3E6   337 _g_RG7SAV	=	0xf3e6
-                         0000F3E7   338 _g_STATFL	=	0xf3e7
-                         0000F3E8   339 _g_TRGFLG	=	0xf3e8
-                         0000F3EC   340 _g_MAXUPD	=	0xf3ec
-                         0000F3EF   341 _g_MINUPD	=	0xf3ef
-                         0000F3F3   342 _g_QUEUES	=	0xf3f3
-                         0000F3F5   343 _g_FRCNEW	=	0xf3f5
-                         0000F3F6   344 _g_SCNCNT	=	0xf3f6
-                         0000F3F7   345 _g_REPCNT	=	0xf3f7
-                         0000F3FC   346 _g_CS120	=	0xf3fc
-                         0000F401   347 _g_CS240	=	0xf401
-                         0000F406   348 _g_LOW	=	0xf406
-                         0000F408   349 _g_HIGH	=	0xf408
-                         0000F40A   350 _g_HEADER	=	0xf40a
-                         0000F40B   351 _g_ASPCT1	=	0xf40b
-                         0000F40D   352 _g_ASPCT2	=	0xf40d
-                         0000F959   353 _g_QUETAB	=	0xf959
-                         0000F971   354 _g_QUEBAK	=	0xf971
-                         0000F975   355 _g_VOICAQ	=	0xf975
-                         0000F9F5   356 _g_VOICBQ	=	0xf9f5
-                         0000FA75   357 _g_VOICCQ	=	0xfa75
-                         0000FAF5   358 _g_RS2IQ	=	0xfaf5
-                         0000FAF5   359 _g_DPPAGE	=	0xfaf5
-                         0000FAF6   360 _g_ACPAGE	=	0xfaf6
-                         0000FAF7   361 _g_AVCSAV	=	0xfaf7
-                         0000FAF8   362 _g_EXBRSA	=	0xfaf8
-                         0000FAF9   363 _g_CHRCNT	=	0xfaf9
-                         0000FAFA   364 _g_ROMA	=	0xfafa
-                         0000FAFC   365 _g_MODE	=	0xfafc
-                         0000FAFD   366 _g_NORUSE	=	0xfafd
-                         0000FAFE   367 _g_XSAVE	=	0xfafe
-                         0000FB00   368 _g_YSAVE	=	0xfb00
-                         0000FB03   369 _g_RSTMP	=	0xfb03
-                         0000FB03   370 _g_TOCNT	=	0xfb03
-                         0000FB04   371 _g_RSFCB	=	0xfb04
-                         0000FB06   372 _g_RSIQLN	=	0xfb06
-                         0000FB07   373 _g_MEXBIh	=	0xfb07
-                         0000FB0C   374 _g_OLDSTT	=	0xfb0c
-                         0000FB0C   375 _g_OLDINT	=	0xfb0c
-                         0000FB16   376 _g_DEVNUM	=	0xfb16
-                         0000FB17   377 _g_DATCNT	=	0xfb17
-                         0000FB1A   378 _g_ERRORS	=	0xfb1a
-                         0000FB1B   379 _g_FLAGS	=	0xfb1b
-                         0000FB1C   380 _g_ESTBLS	=	0xfb1c
-                         0000FB1D   381 _g_COMMSK	=	0xfb1d
-                         0000FB1E   382 _g_LSTCOM	=	0xfb1e
-                         0000FB1F   383 _g_LSTMOD	=	0xfb1f
-                         0000FB35   384 _g_PRSCNT	=	0xfb35
-                         0000FB36   385 _g_SAVSP	=	0xfb36
-                         0000FB38   386 _g_VOICEN	=	0xfb38
-                         0000FB39   387 _g_SAVVOL	=	0xfb39
-                         0000FB3B   388 _g_MCLLEN	=	0xfb3b
-                         0000FB3C   389 _g_MCLPTR	=	0xfb3c
-                         0000FB3E   390 _g_QUEUEN	=	0xfb3e
-                         0000FB3F   391 _g_MUSICF	=	0xfb3f
-                         0000FB40   392 _g_PLYCNT	=	0xfb40
-                         0000FB41   393 _g_VCBA	=	0xfb41
-                         0000FB66   394 _g_VCBB	=	0xfb66
-                         0000FB8B   395 _g_VCBC	=	0xfb8b
-                         0000FBB0   396 _g_ENSTOP	=	0xfbb0
-                         0000FBB1   397 _g_BASROM	=	0xfbb1
-                         0000FBB2   398 _g_LINTTB	=	0xfbb2
-                         0000FBCA   399 _g_FSTPOS	=	0xfbca
-                         0000FBCC   400 _g_CODSAV	=	0xfbcc
-                         0000FBCD   401 _g_FNKSWI	=	0xfbcd
-                         0000FBCE   402 _g_FNKFLG	=	0xfbce
-                         0000FBD8   403 _g_ONGSBF	=	0xfbd8
-                         0000FBD9   404 _g_CLIKFL	=	0xfbd9
-                         0000FBDA   405 _g_OLDKEY	=	0xfbda
-                         0000FBE5   406 _g_NEWKEY	=	0xfbe5
-                         0000FBF0   407 _g_KEYBUF	=	0xfbf0
-                         0000FC18   408 _g_LINWRK	=	0xfc18
-                         0000FC40   409 _g_PATWRK	=	0xfc40
-                         0000FC48   410 _g_BOTTOM	=	0xfc48
-                         0000FC4A   411 _g_HIMEM	=	0xfc4a
-                         0000FC4C   412 _g_TRPTBL	=	0xfc4c
-                         0000FC9A   413 _g_RTYCNT	=	0xfc9a
-                         0000FC9B   414 _g_INTFLG	=	0xfc9b
-                         0000FC9C   415 _g_PADY	=	0xfc9c
-                         0000FC9D   416 _g_PADX	=	0xfc9d
-                         0000FC9E   417 _g_JIFFY	=	0xfc9e
-                         0000FCA0   418 _g_INTVAL	=	0xfca0
-                         0000FCA2   419 _g_INTCNT	=	0xfca2
-                         0000FCA4   420 _g_LOWLIM	=	0xfca4
-                         0000FCA5   421 _g_WINWID	=	0xfca5
-                         0000FCA6   422 _g_GRPHED	=	0xfca6
-                         0000FCA7   423 _g_ESCCNT	=	0xfca7
-                         0000FCA8   424 _g_INSFLG	=	0xfca8
-                         0000FCA9   425 _g_CSRSW	=	0xfca9
-                         0000FCAA   426 _g_CSTYLE	=	0xfcaa
-                         0000FCAB   427 _g_CAPST	=	0xfcab
-                         0000FCAC   428 _g_KANAST	=	0xfcac
-                         0000FCAD   429 _g_KANAMD	=	0xfcad
-                         0000FCAE   430 _g_FLBMEM	=	0xfcae
-                         0000FCAF   431 _g_SCRMOD	=	0xfcaf
-                         0000FCB0   432 _g_OLDSCR	=	0xfcb0
-                         0000FCB1   433 _g_CASPRV	=	0xfcb1
-                         0000FCB2   434 _g_BRDATR	=	0xfcb2
-                         0000FCB3   435 _g_GXPOS	=	0xfcb3
-                         0000FCB5   436 _g_GYPOS	=	0xfcb5
-                         0000FCBB   437 _g_DRWFLG	=	0xfcbb
-                         0000FCBC   438 _g_DRWSCL	=	0xfcbc
-                         0000FCBD   439 _g_DRWANG	=	0xfcbd
-                         0000FCC1   440 _g_MNROM	=	0xfcc1
-                         0000FCC1   441 _g_EXPTBL	=	0xfcc1
-                         0000FCC5   442 _g_SLTTBL	=	0xfcc5
-                         0000FCC9   443 _g_SLTATR	=	0xfcc9
-                         0000FD09   444 _g_SLTWRK	=	0xfd09
-                         0000FD89   445 _g_PROCNM	=	0xfd89
-                         0000FFE7   446 _g_RG08SAV	=	0xffe7
-                         0000FFE8   447 _g_RG09SAV	=	0xffe8
-                         0000FFE9   448 _g_RG10SAV	=	0xffe9
-                         0000FFEA   449 _g_RG11SAV	=	0xffea
-                         0000FFEB   450 _g_RG12SAV	=	0xffeb
-                         0000FFEC   451 _g_RG13SAV	=	0xffec
-                         0000FFED   452 _g_RG14SAV	=	0xffed
-                         0000FFEE   453 _g_RG15SAV	=	0xffee
-                         0000FFEF   454 _g_RG16SAV	=	0xffef
-                         0000FFF0   455 _g_RG17SAV	=	0xfff0
-                         0000FFF1   456 _g_RG18SAV	=	0xfff1
-                         0000FFF2   457 _g_RG19SAV	=	0xfff2
-                         0000FFF3   458 _g_RG20SAV	=	0xfff3
-                         0000FFF4   459 _g_RG21SAV	=	0xfff4
-                         0000FFF5   460 _g_RG22SAV	=	0xfff5
-                         0000FFF6   461 _g_RG23SAV	=	0xfff6
-                         0000FFF7   462 _g_MINROM	=	0xfff7
-                         0000FFF8   463 _g_SVFFF8	=	0xfff8
-                         0000FFFA   464 _g_RG25SAV	=	0xfffa
-                         0000FFFB   465 _g_RG26SAV	=	0xfffb
-                         0000FFFC   466 _g_RG27SAV	=	0xfffc
-                         0000FFFD   467 _g_SVFFFD	=	0xfffd
-                                    468 	.area _INITIALIZER
-                                    469 	.area _CABS (ABS)
+                                    289 	.area _HOME
+                                    290 	.area _GSINIT
+                                    291 	.area _GSFINAL
+                                    292 	.area _GSINIT
+                                    293 ;--------------------------------------------------------
+                                    294 ; Home
+                                    295 ;--------------------------------------------------------
+                                    296 	.area _HOME
+                                    297 	.area _HOME
+                                    298 ;--------------------------------------------------------
+                                    299 ; code
+                                    300 ;--------------------------------------------------------
+                                    301 	.area _CODE
+                                    302 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/joystick.c:39: u8 Joystick_Read(u8 port) __NAKED __FASTCALL __PRESERVES(b, c, d, e, h, iyl, iyh)
+                                    303 ;	---------------------------------
+                                    304 ; Function Joystick_Read
+                                    305 ; ---------------------------------
+    00000000                        306 _Joystick_Read::
+                                    307 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/joystick.c:64: __endasm;
+    00000000 3E 0F            [ 7]  308 	ld a, #15
+    00000002 F3               [ 4]  309 	di
+    00000003 D3 A0            [11]  310 	out (0xA0), a
+    00000005 7D               [ 4]  311 	ld a, l
+    00000006 D3 A1            [11]  312 	out (0xA1), a
+    00000008 3E 0E            [ 7]  313 	ld a, #14
+    0000000A D3 A0            [11]  314 	out (0xA0), a
+    0000000C FB               [ 4]  315 	ei
+    0000000D DB A2            [11]  316 	in a, (0xA2)
+    0000000F 6F               [ 4]  317 	ld l, a
+    00000010 C9               [10]  318 	ret
+                                    319 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/joystick.c:65: }
+                                    320 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/keyboard.c:26: u8 Keyboard_Read(u8 row) __NAKED __FASTCALL __PRESERVES(b, c, d, e, h, iyl, iyh)
+                                    321 ;	---------------------------------
+                                    322 ; Function Keyboard_Read
+                                    323 ; ---------------------------------
+    00000011                        324 _Keyboard_Read::
+                                    325 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/keyboard.c:39: __endasm;
+    00000011 DB AA            [11]  326 	in a, (0xAA)
+    00000013 E6 F0            [ 7]  327 	and #0xF0
+    00000015 B5               [ 4]  328 	or l
+    00000016 D3 AA            [11]  329 	out (0xAA), a
+    00000018 DB A9            [11]  330 	in a, (0xA9)
+    0000001A 6F               [ 4]  331 	ld l, a
+    0000001B C9               [10]  332 	ret
+                                    333 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/keyboard.c:40: }
+                                    334 	.area _CODE
+                         0000F380   335 _g_RDPRIM	=	0xf380
+                         0000F385   336 _g_WRPRIM	=	0xf385
+                         0000F38C   337 _g_CLPRIM	=	0xf38c
+                         0000F39A   338 _g_USRTAB	=	0xf39a
+                         0000F3DE   339 _g_CNSDFG	=	0xf3de
+                         0000F3DF   340 _g_RG0SAV	=	0xf3df
+                         0000F3E0   341 _g_RG1SAV	=	0xf3e0
+                         0000F3E1   342 _g_RG2SAV	=	0xf3e1
+                         0000F3E2   343 _g_RG3SAV	=	0xf3e2
+                         0000F3E3   344 _g_RG4SAV	=	0xf3e3
+                         0000F3E4   345 _g_RG5SAV	=	0xf3e4
+                         0000F3E5   346 _g_RG6SAV	=	0xf3e5
+                         0000F3E6   347 _g_RG7SAV	=	0xf3e6
+                         0000F3E7   348 _g_STATFL	=	0xf3e7
+                         0000F3E8   349 _g_TRGFLG	=	0xf3e8
+                         0000F3EC   350 _g_MAXUPD	=	0xf3ec
+                         0000F3EF   351 _g_MINUPD	=	0xf3ef
+                         0000F3F3   352 _g_QUEUES	=	0xf3f3
+                         0000F3F5   353 _g_FRCNEW	=	0xf3f5
+                         0000F3F6   354 _g_SCNCNT	=	0xf3f6
+                         0000F3F7   355 _g_REPCNT	=	0xf3f7
+                         0000F3FC   356 _g_CS120	=	0xf3fc
+                         0000F401   357 _g_CS240	=	0xf401
+                         0000F406   358 _g_LOW	=	0xf406
+                         0000F408   359 _g_HIGH	=	0xf408
+                         0000F40A   360 _g_HEADER	=	0xf40a
+                         0000F40B   361 _g_ASPCT1	=	0xf40b
+                         0000F40D   362 _g_ASPCT2	=	0xf40d
+                         0000F959   363 _g_QUETAB	=	0xf959
+                         0000F971   364 _g_QUEBAK	=	0xf971
+                         0000F975   365 _g_VOICAQ	=	0xf975
+                         0000F9F5   366 _g_VOICBQ	=	0xf9f5
+                         0000FA75   367 _g_VOICCQ	=	0xfa75
+                         0000FAF5   368 _g_RS2IQ	=	0xfaf5
+                         0000FAF5   369 _g_DPPAGE	=	0xfaf5
+                         0000FAF6   370 _g_ACPAGE	=	0xfaf6
+                         0000FAF7   371 _g_AVCSAV	=	0xfaf7
+                         0000FAF8   372 _g_EXBRSA	=	0xfaf8
+                         0000FAF9   373 _g_CHRCNT	=	0xfaf9
+                         0000FAFA   374 _g_ROMA	=	0xfafa
+                         0000FAFC   375 _g_MODE	=	0xfafc
+                         0000FAFD   376 _g_NORUSE	=	0xfafd
+                         0000FAFE   377 _g_XSAVE	=	0xfafe
+                         0000FB00   378 _g_YSAVE	=	0xfb00
+                         0000FB03   379 _g_RSTMP	=	0xfb03
+                         0000FB03   380 _g_TOCNT	=	0xfb03
+                         0000FB04   381 _g_RSFCB	=	0xfb04
+                         0000FB06   382 _g_RSIQLN	=	0xfb06
+                         0000FB07   383 _g_MEXBIh	=	0xfb07
+                         0000FB0C   384 _g_OLDSTT	=	0xfb0c
+                         0000FB0C   385 _g_OLDINT	=	0xfb0c
+                         0000FB16   386 _g_DEVNUM	=	0xfb16
+                         0000FB17   387 _g_DATCNT	=	0xfb17
+                         0000FB1A   388 _g_ERRORS	=	0xfb1a
+                         0000FB1B   389 _g_FLAGS	=	0xfb1b
+                         0000FB1C   390 _g_ESTBLS	=	0xfb1c
+                         0000FB1D   391 _g_COMMSK	=	0xfb1d
+                         0000FB1E   392 _g_LSTCOM	=	0xfb1e
+                         0000FB1F   393 _g_LSTMOD	=	0xfb1f
+                         0000FB35   394 _g_PRSCNT	=	0xfb35
+                         0000FB36   395 _g_SAVSP	=	0xfb36
+                         0000FB38   396 _g_VOICEN	=	0xfb38
+                         0000FB39   397 _g_SAVVOL	=	0xfb39
+                         0000FB3B   398 _g_MCLLEN	=	0xfb3b
+                         0000FB3C   399 _g_MCLPTR	=	0xfb3c
+                         0000FB3E   400 _g_QUEUEN	=	0xfb3e
+                         0000FB3F   401 _g_MUSICF	=	0xfb3f
+                         0000FB40   402 _g_PLYCNT	=	0xfb40
+                         0000FB41   403 _g_VCBA	=	0xfb41
+                         0000FB66   404 _g_VCBB	=	0xfb66
+                         0000FB8B   405 _g_VCBC	=	0xfb8b
+                         0000FBB0   406 _g_ENSTOP	=	0xfbb0
+                         0000FBB1   407 _g_BASROM	=	0xfbb1
+                         0000FBB2   408 _g_LINTTB	=	0xfbb2
+                         0000FBCA   409 _g_FSTPOS	=	0xfbca
+                         0000FBCC   410 _g_CODSAV	=	0xfbcc
+                         0000FBCD   411 _g_FNKSWI	=	0xfbcd
+                         0000FBCE   412 _g_FNKFLG	=	0xfbce
+                         0000FBD8   413 _g_ONGSBF	=	0xfbd8
+                         0000FBD9   414 _g_CLIKFL	=	0xfbd9
+                         0000FBDA   415 _g_OLDKEY	=	0xfbda
+                         0000FBE5   416 _g_NEWKEY	=	0xfbe5
+                         0000FBF0   417 _g_KEYBUF	=	0xfbf0
+                         0000FC18   418 _g_LINWRK	=	0xfc18
+                         0000FC40   419 _g_PATWRK	=	0xfc40
+                         0000FC48   420 _g_BOTTOM	=	0xfc48
+                         0000FC4A   421 _g_HIMEM	=	0xfc4a
+                         0000FC4C   422 _g_TRPTBL	=	0xfc4c
+                         0000FC9A   423 _g_RTYCNT	=	0xfc9a
+                         0000FC9B   424 _g_INTFLG	=	0xfc9b
+                         0000FC9C   425 _g_PADY	=	0xfc9c
+                         0000FC9D   426 _g_PADX	=	0xfc9d
+                         0000FC9E   427 _g_JIFFY	=	0xfc9e
+                         0000FCA0   428 _g_INTVAL	=	0xfca0
+                         0000FCA2   429 _g_INTCNT	=	0xfca2
+                         0000FCA4   430 _g_LOWLIM	=	0xfca4
+                         0000FCA5   431 _g_WINWID	=	0xfca5
+                         0000FCA6   432 _g_GRPHED	=	0xfca6
+                         0000FCA7   433 _g_ESCCNT	=	0xfca7
+                         0000FCA8   434 _g_INSFLG	=	0xfca8
+                         0000FCA9   435 _g_CSRSW	=	0xfca9
+                         0000FCAA   436 _g_CSTYLE	=	0xfcaa
+                         0000FCAB   437 _g_CAPST	=	0xfcab
+                         0000FCAC   438 _g_KANAST	=	0xfcac
+                         0000FCAD   439 _g_KANAMD	=	0xfcad
+                         0000FCAE   440 _g_FLBMEM	=	0xfcae
+                         0000FCAF   441 _g_SCRMOD	=	0xfcaf
+                         0000FCB0   442 _g_OLDSCR	=	0xfcb0
+                         0000FCB1   443 _g_CASPRV	=	0xfcb1
+                         0000FCB2   444 _g_BRDATR	=	0xfcb2
+                         0000FCB3   445 _g_GXPOS	=	0xfcb3
+                         0000FCB5   446 _g_GYPOS	=	0xfcb5
+                         0000FCBB   447 _g_DRWFLG	=	0xfcbb
+                         0000FCBC   448 _g_DRWSCL	=	0xfcbc
+                         0000FCBD   449 _g_DRWANG	=	0xfcbd
+                         0000FCC1   450 _g_MNROM	=	0xfcc1
+                         0000FCC1   451 _g_EXPTBL	=	0xfcc1
+                         0000FCC5   452 _g_SLTTBL	=	0xfcc5
+                         0000FCC9   453 _g_SLTATR	=	0xfcc9
+                         0000FD09   454 _g_SLTWRK	=	0xfd09
+                         0000FD89   455 _g_PROCNM	=	0xfd89
+                         0000FFE7   456 _g_RG08SAV	=	0xffe7
+                         0000FFE8   457 _g_RG09SAV	=	0xffe8
+                         0000FFE9   458 _g_RG10SAV	=	0xffe9
+                         0000FFEA   459 _g_RG11SAV	=	0xffea
+                         0000FFEB   460 _g_RG12SAV	=	0xffeb
+                         0000FFEC   461 _g_RG13SAV	=	0xffec
+                         0000FFED   462 _g_RG14SAV	=	0xffed
+                         0000FFEE   463 _g_RG15SAV	=	0xffee
+                         0000FFEF   464 _g_RG16SAV	=	0xffef
+                         0000FFF0   465 _g_RG17SAV	=	0xfff0
+                         0000FFF1   466 _g_RG18SAV	=	0xfff1
+                         0000FFF2   467 _g_RG19SAV	=	0xfff2
+                         0000FFF3   468 _g_RG20SAV	=	0xfff3
+                         0000FFF4   469 _g_RG21SAV	=	0xfff4
+                         0000FFF5   470 _g_RG22SAV	=	0xfff5
+                         0000FFF6   471 _g_RG23SAV	=	0xfff6
+                         0000FFF7   472 _g_MINROM	=	0xfff7
+                         0000FFF8   473 _g_SVFFF8	=	0xfff8
+                         0000FFFA   474 _g_RG25SAV	=	0xfffa
+                         0000FFFB   475 _g_RG26SAV	=	0xfffb
+                         0000FFFC   476 _g_RG27SAV	=	0xfffc
+                         0000FFFD   477 _g_SVFFFD	=	0xfffd
+                                    478 	.area _INITIALIZER
+                                    479 	.area _CABS (ABS)
