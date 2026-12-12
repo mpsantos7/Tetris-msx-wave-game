@@ -100,6 +100,7 @@ static u8 g_Next;
 static u8 g_Rot;
 static u8 g_Last;
 static u8 g_Level;
+static u8 g_StartLevel;
 static u8 g_Period;
 static u8 g_Fall;
 static u8 g_Das;
@@ -121,7 +122,7 @@ static u32 g_Score;
 static u32 g_Hi;
 
 static u8 g_HoldLeft, g_HoldRight, g_HoldDown;
-static u8 g_EdgeLeft, g_EdgeRight, g_EdgeDown, g_EdgeRot, g_EdgeSpace, g_EdgeJoy;
+static u8 g_EdgeLeft, g_EdgeRight, g_EdgeDown, g_EdgeRot, g_EdgeRotL, g_EdgeSpace, g_EdgeJoy;
 static u8 g_EdgeF1, g_EdgeEsc, g_EdgeM, g_EdgeRet;
 static u8 g_Edge1, g_Edge2, g_Edge3;
 
@@ -512,9 +513,10 @@ static void MoveX(i8 d)
 	Sfx_Beep(0x140, 4);
 }
 
-static void Rotate(void)
+// step 1 = horario, 3 = anti-horario (um giro para tras).
+static void Rotate(u8 step)
 {
-	u8 nrot = (u8)((g_Rot + 1) & 3);
+	u8 nrot = (u8)((g_Rot + step) & 3);
 	i8 test[3];
 	u8 i;
 
@@ -624,6 +626,28 @@ static void Title_Decor(void)
 	}
 }
 
+// Nivel inicial na abertura, "< 1 >" a "< 10 >".
+static void Level_Draw(void)
+{
+	c8 b[8];
+	u8 n = (u8)(g_StartLevel + 1);
+	u8 i = 0;
+
+	b[i++] = '<';
+	b[i++] = ' ';
+	if (n >= 10)
+	{
+		b[i++] = '1';
+		n -= 10;
+	}
+	b[i++] = (c8)('0' + n);
+	b[i++] = ' ';
+	b[i++] = '>';
+	b[i] = 0;
+	Fill(LEFT_X, 104, 48, 8, COL_PAGE);
+	Text(LEFT_X, 104, b, COL_TEXT);
+}
+
 static void GoTitle(void)
 {
 	Fill(0, 0, 256, 212, COL_PAGE);
@@ -634,6 +658,8 @@ static void GoTitle(void)
 	Num(LEFT_X, 40, g_Hi, 8);
 	Text(LEFT_X, 60, "ULTIMO", COL_DIM);
 	Num(LEFT_X, 72, g_Score, 8);
+	Text(LEFT_X, 92, "NIVEL", COL_DIM);
+	Level_Draw();
 	Text(RIGHT_X, 28, "F1 PAUSA", COL_DIM);
 	Text(RIGHT_X, 44, "M MUSICA", COL_DIM);
 	TextC(WELL_CX, 60, "APERTE", COL_DIM, COL_WELL);
@@ -651,10 +677,10 @@ static void GoPlay(void)
 
 	for (i = 0; i < 200; i++)
 		g_Field[i] = 0;
-	g_Level = 0;
+	g_Level = g_StartLevel;
 	g_Lines = 0;
 	g_Score = 0;
-	g_Period = Grav(0);
+	g_Period = Grav(g_Level);
 	g_Last = 7;
 	g_Paused = 0;
 	g_Next = NextRand();
@@ -696,13 +722,15 @@ static void GoOver(void)
 
 static void Input_Read(void)
 {
-	static u8 pLeft, pRight, pDown, pUp, pJoy, pSpace, pF1, pEsc, pM, pRet, p1, p2, p3;
+	static u8 pLeft, pRight, pDown, pUp, pJoy, pJoy2, pGraph, pSpace, pF1, pEsc, pM, pRet, p1, p2, p3;
 	u8 dir = Joystick_GetDirection(JOY_PORT_1);
 	u8 left = Keyboard_IsKeyPressed(KEY_LEFT) || (dir & JOY_INPUT_DIR_LEFT);
 	u8 right = Keyboard_IsKeyPressed(KEY_RIGHT) || (dir & JOY_INPUT_DIR_RIGHT);
 	u8 down = Keyboard_IsKeyPressed(KEY_DOWN) || (dir & JOY_INPUT_DIR_DOWN);
 	u8 up = Keyboard_IsKeyPressed(KEY_UP) || (dir & JOY_INPUT_DIR_UP);
 	u8 joy = Joystick_IsButtonPressed(JOY_PORT_1, JOY_INPUT_TRIGGER_A);
+	u8 joy2 = Joystick_IsButtonPressed(JOY_PORT_1, JOY_INPUT_TRIGGER_B);
+	u8 graph = Keyboard_IsKeyPressed(KEY_GRAPH);
 	u8 space = Keyboard_IsKeyPressed(KEY_SPACE);
 	u8 f1 = Keyboard_IsKeyPressed(KEY_F1);
 	u8 esc = Keyboard_IsKeyPressed(KEY_ESC);
@@ -719,6 +747,7 @@ static void Input_Read(void)
 	g_EdgeRight = right && !pRight;
 	g_EdgeDown = down && !pDown;
 	g_EdgeRot = (up && !pUp) || (space && !pSpace) || (joy && !pJoy);
+	g_EdgeRotL = (graph && !pGraph) || (joy2 && !pJoy2);
 	g_EdgeSpace = space && !pSpace;
 	g_EdgeJoy = joy && !pJoy;
 	g_EdgeF1 = f1 && !pF1;
@@ -733,6 +762,8 @@ static void Input_Read(void)
 	pDown = down;
 	pUp = up;
 	pJoy = joy;
+	pJoy2 = joy2;
+	pGraph = graph;
 	pSpace = space;
 	pF1 = f1;
 	pEsc = esc;
@@ -816,6 +847,18 @@ static void Title_Frame(void)
 	}
 	if (redraw)
 		Music_Name();
+	if (g_EdgeLeft && g_StartLevel)
+	{
+		g_StartLevel--;
+		Level_Draw();
+		Sfx_Beep(0x140, 4);
+	}
+	else if (g_EdgeRight && (g_StartLevel < 9))
+	{
+		g_StartLevel++;
+		Level_Draw();
+		Sfx_Beep(0x140, 4);
+	}
 	// "ESPACO" pisca a cada meio segundo, mais ou menos.
 	g_Tick++;
 	if (!(g_Tick & 31))
@@ -835,7 +878,9 @@ static void Play_Frame(void)
 	if ((g_State != ST_PLAY) || g_Paused)
 		return;
 	if (g_EdgeRot)
-		Rotate();
+		Rotate(1);
+	else if (g_EdgeRotL)
+		Rotate(3);
 	Shift();
 	Fall();
 }
@@ -906,6 +951,7 @@ void main(void)
 	g_WaveHold = 0;
 	g_Last = 7;
 	g_Song = 0;
+	g_StartLevel = 0;
 	Input_Read();
 	GoTitle();
 

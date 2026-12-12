@@ -21,13 +21,15 @@ Os tres WAV ja convertidos e com volume nivelado estao em emul\rom.
 
 Controles
   Esquerda / direita   move (com repeticao)
+  Esquerda / direita   na abertura, escolhe o nivel inicial (1 a 10)
   Baixo                queda rapida
-  Cima, espaco, gatilho  gira no sentido horario
+  Cima, espaco, gatilho 1  gira no sentido horario
+  GRAPH, gatilho 2         gira no sentido anti-horario
   F1                   pausa (tambem pausa o WAV)
   M ou 1 2 3           troca a musica (na abertura ou no jogo)
   ESC no jogo          volta a abertura
 
-Joystick na porta 1: direcoes e gatilho para girar.
+Joystick na porta 1: direcoes, gatilho 1 gira horario, gatilho 2 anti-horario.
 
 Jogabilidade desta versao
   Poco de 10 por 20, sete pecas, trava ao tocar, sem queda instantanea e sem peca guardada.
