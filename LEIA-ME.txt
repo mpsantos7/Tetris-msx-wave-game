@@ -1,39 +1,110 @@
 Tetris Wave
 MSX2, screen 5, ROM de 32 KB (mapper plano, Pico+ / PicoVerse: PLA-32).
+Feito com MSXgl 1.5.0. Historico de pedidos e mudancas: HISTORICO.md.
 
-Compilar, na pasta do projeto:
-  build.bat
 
-A ROM sai em emul\rom\tetris.rom
+COMPILAR
+  Na pasta do projeto:
+    build.bat
+  A ROM sai em out\tetris.rom e e copiada para emul\rom\tetris.rom.
 
-Musica Wave (porta 92h, o mesmo protocolo das conversoes do Mauricio Braga)
-Coloque estes arquivos NA MESMA PASTA da ROM, no SD do Pico+ ou do PicoVerse 2350:
-  01.wav   Kalinka
-  02.wav   Katyusha
-  03.wav   Korobeiniki
-  01.cfg, 02.cfg, 03.cfg   opcionais, uma linha com o ponto de loop em amostras (0 = inicio)
+  Cuidados
+  - Feche o openMSX antes de compilar. Com a ROM aberta no emulador a copia
+    para emul\rom falha ("copyfile"); a ROM nova fica so em out\tetris.rom.
+  - O build esta com CompileSkipOld = true: ele nao percebe mudancas no
+    msxgl_config.h. Depois de mexer nesse arquivo, apague out\*.rel (menos
+    crt0_rom32.rel) para forcar a recompilacao da biblioteca.
+  - Rodar no emulador: run_openmsx.bat (C-BIOS MSX2).
 
-Formato exigido pelo firmware: WAV 48 kHz, mono, 16 bits.
-Firmware Pico+ 2.05 ou mais novo. O PicoVerse 2350 tambem toca Wave.
-O openMSX nao emula essa porta: o jogo roda, os efeitos saem no PSG, a musica fica em silencio.
 
-Os tres WAV ja convertidos e com volume nivelado estao em emul\rom.
+MUSICA WAVE (porta 92h, o mesmo protocolo das conversoes do Mauricio Braga)
+  Coloque estes arquivos NA MESMA PASTA da ROM, no SD do Pico+ ou do PicoVerse 2350:
+    01.wav   Kalinka
+    02.wav   Katyusha
+    03.wav   Korobeiniki
+    01.cfg, 02.cfg, 03.cfg   opcionais, uma linha com o ponto de loop em amostras (0 = inicio)
 
-Controles
-  Esquerda / direita   move (com repeticao)
-  Esquerda / direita   na abertura, escolhe o nivel inicial (1 a 10)
-  Baixo                queda rapida
-  Cima, espaco, gatilho 1  gira no sentido horario
-  GRAPH, gatilho 2         gira no sentido anti-horario
-  F1                   pausa (tambem pausa o WAV)
-  M ou 1 2 3           troca a musica (na abertura ou no jogo)
-  ESC no jogo          volta a abertura
+  Formato exigido pelo firmware: WAV 48 kHz, mono, 16 bits.
+  Firmware Pico+ 2.05 ou mais novo. O PicoVerse 2350 tambem toca Wave.
+  O openMSX nao emula essa porta: o jogo roda, os efeitos saem no PSG, a musica fica em silencio.
+  Os tres WAV ja convertidos e com volume nivelado estao em emul\rom.
 
-Joystick na porta 1: direcoes, gatilho 1 gira horario, gatilho 2 anti-horario.
 
-Jogabilidade desta versao
-  Poco de 10 por 20, sete pecas, trava ao tocar, sem queda instantanea e sem peca guardada.
-  Gravidade no ritmo classico (48 quadros na nivel 1 a 60 Hz, mais rapido a cada 10 linhas).
+CONTROLES
+  Abertura
+    Esquerda / direita       escolhe o nivel inicial (1 a 10)
+    Espaco, Enter, gatilho 1 comeca a partida
+    M ou 1 2 3               troca a musica
+
+  Jogo
+    Esquerda / direita       move (com repeticao)
+    Baixo                    queda rapida (1 ponto por linha descida)
+    Cima, espaco, gatilho 1  gira no sentido horario
+    GRAPH, gatilho 2         gira no sentido anti-horario
+    F1                       pausa (tambem pausa o WAV)
+    M ou 1 2 3               troca a musica
+    ESC                      volta a abertura
+
+  Fim de jogo
+    Espaco, Enter, gatilho 1 ou ESC   volta a abertura
+
+  Joystick na porta 1: direcoes, gatilho 1 gira horario, gatilho 2 anti-horario.
+  GRAPH foi escolhida para o giro anti-horario porque existe em todo MSX na
+  mesma posicao da matriz (linha 6, bit 2), nao gera caractere, nao liga
+  nenhum modo e nao forma tecla fantasma com as setas.
+
+
+TELAS
+  Todas: "TETRIS WAVE" no alto e o poco centralizado (84 px de cada lado).
+  Abertura
+    Esquerda: RECORDE, ULTIMO (placar da ultima partida) e NIVEL "< 1 >".
+    Direita: F1 PAUSA, M MUSICA.
+    Poco: pilha de pecas decorativa e "APERTE ESPACO" piscando.
+    Rodape: MUSICA e o nome da musica tocando.
+  Jogo
+    Esquerda: PONTOS, RECORDE, NIVEL, LINHAS.
+    Direita: PROXIMA, F1 PAUSA, M MUSICA, ESC SAI e a estatistica das pecas.
+    Rodape: MUSICA e o nome da musica.
+  Estatistica: uma linha por peca (I O T S Z J L), desenho em miniatura e
+    contagem de 3 digitos. Conta a peca quando ela entra no poco, zera a cada
+    partida e para em 999.
+  Pausa: caixa "PAUSA" sobre o poco (esconde as pecas).
+  Fim: caixa "FIM DE JOGO" sobre o poco, "NOVO RECORDE" quando for o caso.
+
+
+JOGABILIDADE
+  Poco de 10 por 20, sete pecas, uma peca seguinte a vista.
+  Trava ao tocar, sem queda instantanea e sem peca guardada.
+  Sorteio: se repetir a peca anterior, sorteia de novo uma vez.
+  Giro nos dois sentidos; se a peca nao gira no lugar, o jogo tenta uma casa
+  para a esquerda e para a direita.
+  Gravidade no ritmo classico (48 quadros por linha no nivel 1 a 60 Hz).
   Em maquina de 50 Hz os tempos em segundos sao os mesmos.
+  Nivel inicial de 1 a 10. Comecando no nivel N, o primeiro aumento vem com
+  N x 10 linhas; depois, a cada 10 linhas. Velocidade maxima no nivel 21.
   Pontos: 40, 100, 300 e 1200, vezes o nivel, por 1 a 4 linhas.
-  Se a peca nao gira no lugar, o jogo tenta uma casa para a esquerda e para a direita.
+  Repeticao do movimento: 12 quadros de espera e depois 1 casa a cada 3
+  (10 e 2 a 50 Hz).
+
+  Comparado ao Tetris do NES (usado no Classic Tetris World Championship)
+    Igual: poco, pecas, sorteio, uma peca seguinte, sem queda instantanea e
+      sem guardar, trava ao tocar, pontos, velocidade dos niveis 1 a 10
+      (= 0 a 9 do NES) e a regra do primeiro aumento de nivel.
+    Diferente: niveis numerados de 1 a 10 (NES: 0 a 9), sem o atalho de +10
+      do NES, empurrao de 1 casa ao girar, repeticao mais rapida, velocidade
+      maxima mais cedo, sem espera entre pecas fora a limpeza de linha,
+      estatistica na direita.
+
+
+NOTAS TECNICAS
+  - O crt0 do MSXgl nao zera a RAM. No MSX real as globais comecam com
+    lixo; o main zera tudo que e lido antes de ser escrito (era a causa do
+    recorde com numero gigante).
+  - O registrador 7 do PSG e gravado direto (funcao Mixer). Os bits 7 e 6
+    ficam sempre em 1 e 0 (porta B saida, porta A entrada), como o MSX
+    exige. O PSG_SetMixer do MSXgl 1.5.0 inverte o valor e trocava as portas
+    (aviso de "unsafe PSG port directions" no openMSX).
+  - Fonte: font_carwar.h do MSXgl, original, 8 px de avanco
+    (PRINT_WIDTH_8 no msxgl_config.h).
+  - Coordenadas: poco em x 88 a 167, y 24 a 183, moldura de 4 px.
+    Painel esquerdo em x 12, direito em x 182.

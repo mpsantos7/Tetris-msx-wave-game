@@ -1,8 +1,11 @@
 // Tetris Wave — MSX2, screen 5, musica pela porta 92h (Pico+ / PicoVerse).
-// Pecas, gravidade e pontuacao no modelo classico de computador (1987):
-// poco 10x20, giro horario, trava imediata, sem queda dura e sem reserva.
-// O chute de uma casa para o lado evita a peca grudar na parede.
+// Pecas, gravidade, pontos e niveis no modelo classico (NES, niveis 0 a 9
+// aqui numerados de 1 a 10): poco 10x20, trava imediata, sem queda dura e
+// sem reserva. Giro nos dois sentidos (GRAPH / gatilho 2 = anti-horario),
+// com chute de uma casa para o lado. Nivel inicial escolhido na abertura.
+// Estatistica das pecas no painel direito.
 // Efeitos ficam no PSG. A musica e 01.wav, 02.wav e 03.wav ao lado da ROM.
+// Veja LEIA-ME.txt e HISTORICO.md.
 
 #include "msxgl.h"
 #include "psg.h"
@@ -118,6 +121,7 @@ static u8 g_Tick;
 static i8 g_PX;
 static i8 g_PY;
 static u16 g_Lines;
+static u16 g_Stat[7];
 static u32 g_Score;
 static u32 g_Hi;
 
@@ -352,6 +356,63 @@ static void Hud_Figures(void)
 	Num(LEFT_X, 136, g_Lines, 4);
 }
 
+// Estatistica: uma linha por peca, de 9 em 9 px, no canto de baixo
+// do painel direito (y 124 a 186). Desenho com quadradinhos de 4 px.
+#define STAT_Y		124
+#define STAT_NUM_X	(RIGHT_X + 24)
+
+static void Stat_Num(u8 k)
+{
+	c8 b[4];
+	u16 n = g_Stat[k];
+
+	b[0] = (c8)('0' + n / 100);
+	b[1] = (c8)('0' + (n / 10) % 10);
+	b[2] = (c8)('0' + n % 10);
+	b[3] = 0;
+	Text(STAT_NUM_X, (u8)(STAT_Y + k * 9), b, COL_TEXT);
+}
+
+static void Stat_Icon(u8 k)
+{
+	const u8* s = g_Shape[k][0];
+	u8 i, minx = 3, maxx = 0, miny = 3, maxy = 0;
+	u16 x0;
+	u8 y0;
+
+	for (i = 0; i < 4; i++)
+	{
+		u8 x = s[i * 2], y = s[i * 2 + 1];
+
+		if (x < minx) minx = x;
+		if (x > maxx) maxx = x;
+		if (y < miny) miny = y;
+		if (y > maxy) maxy = y;
+	}
+	// Centrado numa caixa de 16x8.
+	x0 = (u16)(RIGHT_X + (16 - (maxx - minx + 1) * 4) / 2);
+	y0 = (u8)(STAT_Y + k * 9 + (8 - (maxy - miny + 1) * 4) / 2);
+	for (i = 0; i < 4; i++)
+	{
+		u16 x = (u16)(x0 + (s[i * 2] - minx) * 4);
+		u8 y = (u8)(y0 + (s[i * 2 + 1] - miny) * 4);
+
+		Fill(x, y, 4, 4, COL_SHADE);
+		VDP_CommandLMMV(x, y, 3, 3, g_Color[k + 1], VDP_OP_IMP);
+	}
+}
+
+static void Stat_Draw(void)
+{
+	u8 k;
+
+	for (k = 0; k < 7; k++)
+	{
+		Stat_Icon(k);
+		Stat_Num(k);
+	}
+}
+
 static void Hud(void)
 {
 	Text(LEFT_X, 28, "PONTOS", COL_DIM);
@@ -360,9 +421,10 @@ static void Hud(void)
 	Text(LEFT_X, 92, "NIVEL", COL_DIM);
 	Text(LEFT_X, 124, "LINHAS", COL_DIM);
 	Text(RIGHT_X, 28, "PROXIMA", COL_DIM);
-	Text(RIGHT_X, 100, "F1 PAUSA", COL_DIM);
-	Text(RIGHT_X, 116, "M MUSICA", COL_DIM);
-	Text(RIGHT_X, 132, "ESC SAI", COL_DIM);
+	Text(RIGHT_X, 84, "F1 PAUSA", COL_DIM);
+	Text(RIGHT_X, 96, "M MUSICA", COL_DIM);
+	Text(RIGHT_X, 108, "ESC SAI", COL_DIM);
+	Stat_Draw();
 	Hud_Figures();
 	Preview();
 	Music_Name();
@@ -385,6 +447,9 @@ static void Spawn(void)
 {
 	g_Kind = g_Next;
 	g_Next = NextRand();
+	if (g_Stat[g_Kind] < 999)
+		g_Stat[g_Kind]++;
+	Stat_Num(g_Kind);
 	g_Rot = 0;
 	g_PX = 3;
 	g_PY = 0;
@@ -681,6 +746,8 @@ static void GoPlay(void)
 	g_Lines = 0;
 	g_Score = 0;
 	g_Period = Grav(g_Level);
+	for (i = 0; i < 7; i++)
+		g_Stat[i] = 0;
 	g_Last = 7;
 	g_Paused = 0;
 	g_Next = NextRand();

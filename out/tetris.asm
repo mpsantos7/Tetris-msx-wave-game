@@ -360,6 +360,8 @@ _g_PY:
 	.ds 1
 _g_Lines:
 	.ds 2
+_g_Stat:
+	.ds 14
 _g_Score:
 	.ds 4
 _g_Hi:
@@ -398,35 +400,35 @@ _g_Edge2:
 	.ds 1
 _g_Edge3:
 	.ds 1
-_Input_Read_pLeft_10000_1082:
+_Input_Read_pLeft_10000_1106:
 	.ds 1
-_Input_Read_pRight_10000_1082:
+_Input_Read_pRight_10000_1106:
 	.ds 1
-_Input_Read_pDown_10000_1082:
+_Input_Read_pDown_10000_1106:
 	.ds 1
-_Input_Read_pUp_10000_1082:
+_Input_Read_pUp_10000_1106:
 	.ds 1
-_Input_Read_pJoy_10000_1082:
+_Input_Read_pJoy_10000_1106:
 	.ds 1
-_Input_Read_pJoy2_10000_1082:
+_Input_Read_pJoy2_10000_1106:
 	.ds 1
-_Input_Read_pGraph_10000_1082:
+_Input_Read_pGraph_10000_1106:
 	.ds 1
-_Input_Read_pSpace_10000_1082:
+_Input_Read_pSpace_10000_1106:
 	.ds 1
-_Input_Read_pF1_10000_1082:
+_Input_Read_pF1_10000_1106:
 	.ds 1
-_Input_Read_pEsc_10000_1082:
+_Input_Read_pEsc_10000_1106:
 	.ds 1
-_Input_Read_pM_10000_1082:
+_Input_Read_pM_10000_1106:
 	.ds 1
-_Input_Read_pRet_10000_1082:
+_Input_Read_pRet_10000_1106:
 	.ds 1
-_Input_Read_p1_10000_1082:
+_Input_Read_p1_10000_1106:
 	.ds 1
-_Input_Read_p2_10000_1082:
+_Input_Read_p2_10000_1106:
 	.ds 1
-_Input_Read_p3_10000_1082:
+_Input_Read_p3_10000_1106:
 	.ds 1
 ;--------------------------------------------------------
 ; ram data
@@ -455,7 +457,7 @@ _g_SongName:
 ; code
 ;--------------------------------------------------------
 	.area _CODE
-;./tetris.c:129: static void Fill(u16 x, u16 y, u16 w, u16 h, u8 col)
+;./tetris.c:133: static void Fill(u16 x, u16 y, u16 w, u16 h, u8 col)
 ;	---------------------------------
 ; Function Fill
 ; ---------------------------------
@@ -464,7 +466,7 @@ _Fill:
 	ld	ix,	#0
 	add	ix, sp
 	dec	sp
-;./tetris.c:131: VDP_CommandHMMV(x, y, w, h, COLOR_MERGE2(col));
+;./tetris.c:135: VDP_CommandHMMV(x, y, w, h, COLOR_MERGE2(col));
 	ld	a, 8 (ix)
 	and	a, #0x0f
 	add	a, a
@@ -503,8 +505,8 @@ _Fill:
 	ld	(hl), #0xc0
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:174: VDP_CommandSetupR36();
 	call	_VDP_CommandSetupR36
-;./tetris.c:131: VDP_CommandHMMV(x, y, w, h, COLOR_MERGE2(col));
-;./tetris.c:132: }
+;./tetris.c:135: VDP_CommandHMMV(x, y, w, h, COLOR_MERGE2(col));
+;./tetris.c:136: }
 	inc	sp
 	pop	ix
 	pop	hl
@@ -1453,7 +1455,7 @@ _g_Pts:
 	.dw #0x0064
 	.dw #0x012c
 	.dw #0x04b0
-;./tetris.c:134: static void TextBg(u16 x, u8 y, const c8* s, u8 fg, u8 bg)
+;./tetris.c:138: static void TextBg(u16 x, u8 y, const c8* s, u8 fg, u8 bg)
 ;	---------------------------------
 ; Function TextBg
 ; ---------------------------------
@@ -1461,36 +1463,36 @@ _TextBg:
 	push	ix
 	ld	ix,	#0
 	add	ix, sp
-;./tetris.c:136: Print_SetColor(fg, bg);
+;./tetris.c:140: Print_SetColor(fg, bg);
 	push	hl
 	ld	l, 8 (ix)
 	ld	a, 7 (ix)
 	call	_Print_SetColor
 	pop	hl
-;./tetris.c:137: Print_SetPosition(x, y);
+;./tetris.c:141: Print_SetPosition(x, y);
 	ld	c, 4 (ix)
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:268: PRINT_DATA.CursorX = x;
 	ld	((_g_PrintData + 5)), hl
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:269: PRINT_DATA.CursorY = y;
 	ld	hl, #(_g_PrintData + 7)
 	ld	(hl), c
-;./tetris.c:138: Print_DrawText(s);
+;./tetris.c:142: Print_DrawText(s);
 	ld	l, 5 (ix)
 	ld	h, 6 (ix)
 	call	_Print_DrawText
-;./tetris.c:139: }
+;./tetris.c:143: }
 	pop	ix
 	pop	hl
 	pop	af
 	pop	af
 	inc	sp
 	jp	(hl)
-;./tetris.c:141: static void Text(u16 x, u8 y, const c8* s, u8 fg)
+;./tetris.c:145: static void Text(u16 x, u8 y, const c8* s, u8 fg)
 ;	---------------------------------
 ; Function Text
 ; ---------------------------------
 _Text:
-;./tetris.c:143: TextBg(x, y, s, fg, COL_PAGE);
+;./tetris.c:147: TextBg(x, y, s, fg, COL_PAGE);
 	ld	a, #0x01
 	push	af
 	inc	sp
@@ -1508,18 +1510,18 @@ _Text:
 	push	af
 	inc	sp
 	call	_TextBg
-;./tetris.c:144: }
+;./tetris.c:148: }
 	pop	hl
 	pop	af
 	pop	af
 	jp	(hl)
-;./tetris.c:146: static u8 Len(const c8* s)
+;./tetris.c:150: static u8 Len(const c8* s)
 ;	---------------------------------
 ; Function Len
 ; ---------------------------------
 _Len:
 	ex	de, hl
-;./tetris.c:150: while (s[n])
+;./tetris.c:154: while (s[n])
 	ld	c, #0x00
 00101$:
 	ld	l, c
@@ -1528,15 +1530,15 @@ _Len:
 	ld	a, (hl)
 	or	a, a
 	jr	z, 00103$
-;./tetris.c:151: n++;
+;./tetris.c:155: n++;
 	inc	c
 	jp	00101$
 00103$:
-;./tetris.c:152: return n;
+;./tetris.c:156: return n;
 	ld	a, c
-;./tetris.c:153: }
+;./tetris.c:157: }
 	ret
-;./tetris.c:156: static void TextC(u8 cx, u8 y, const c8* s, u8 fg, u8 bg)
+;./tetris.c:160: static void TextC(u8 cx, u8 y, const c8* s, u8 fg, u8 bg)
 ;	---------------------------------
 ; Function TextC
 ; ---------------------------------
@@ -1545,7 +1547,7 @@ _TextC:
 	ld	ix,	#0
 	add	ix, sp
 	ld	b, l
-;./tetris.c:158: TextBg((u16)(cx - Len(s) * 4), y, s, fg, bg);
+;./tetris.c:162: TextBg((u16)(cx - Len(s) * 4), y, s, fg, bg);
 	ld	l, a
 	ld	h, #0x00
 	push	hl
@@ -1572,13 +1574,13 @@ _TextC:
 	push	bc
 	inc	sp
 	call	_TextBg
-;./tetris.c:159: }
+;./tetris.c:163: }
 	pop	ix
 	pop	hl
 	pop	af
 	pop	af
 	jp	(hl)
-;./tetris.c:161: static void Num(u16 x, u8 y, u32 v, u8 cols)
+;./tetris.c:165: static void Num(u16 x, u8 y, u32 v, u8 cols)
 ;	---------------------------------
 ; Function Num
 ; ---------------------------------
@@ -1586,7 +1588,7 @@ _Num:
 	push	ix
 	ld	ix,	#0
 	add	ix, sp
-;./tetris.c:163: Fill(x, y, (u16)cols * 8, 8, COL_PAGE);
+;./tetris.c:167: Fill(x, y, (u16)cols * 8, 8, COL_PAGE);
 	ld	e, 9 (ix)
 	ld	d, #0x00
 	ex	de, hl
@@ -1606,32 +1608,32 @@ _Num:
 	ld	e, c
 	ld	d, a
 	call	_Fill
-;./tetris.c:164: Print_SetColor(COL_TEXT, COL_PAGE);
+;./tetris.c:168: Print_SetColor(COL_TEXT, COL_PAGE);
 	ld	l, #0x01
 	ld	a, #0x0f
 	call	_Print_SetColor
 	pop	hl
-;./tetris.c:165: Print_SetPosition(x, y);
+;./tetris.c:169: Print_SetPosition(x, y);
 	ld	c, 4 (ix)
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:268: PRINT_DATA.CursorX = x;
 	ld	((_g_PrintData + 5)), hl
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/print.h:269: PRINT_DATA.CursorY = y;
 	ld	hl, #(_g_PrintData + 7)
 	ld	(hl), c
-;./tetris.c:166: Print_DrawInt((i32)v);
+;./tetris.c:170: Print_DrawInt((i32)v);
 	ld	e, 5 (ix)
 	ld	d, 6 (ix)
 	ld	l, 7 (ix)
 	ld	h, 8 (ix)
 	call	_Print_DrawInt
-;./tetris.c:167: }
+;./tetris.c:171: }
 	pop	ix
 	pop	hl
 	pop	af
 	pop	af
 	pop	af
 	jp	(hl)
-;./tetris.c:169: static void BrickPx(u16 x, u16 y, u8 id)
+;./tetris.c:173: static void BrickPx(u16 x, u16 y, u8 id)
 ;	---------------------------------
 ; Function BrickPx
 ; ---------------------------------
@@ -1639,7 +1641,7 @@ _BrickPx:
 	push	ix
 	ld	ix,	#0
 	add	ix, sp
-;./tetris.c:171: Fill(x, y, 8, 8, COL_SHADE);
+;./tetris.c:175: Fill(x, y, 8, 8, COL_SHADE);
 	push	hl
 	push	de
 	ld	a, #0x0c
@@ -1651,7 +1653,7 @@ _BrickPx:
 	call	_Fill
 	pop	de
 	pop	hl
-;./tetris.c:172: Fill(x, y, 6, 6, g_Color[id]);
+;./tetris.c:176: Fill(x, y, 6, 6, g_Color[id]);
 	ld	a, 4 (ix)
 	add	a, #<(_g_Color)
 	ld	c, a
@@ -1669,7 +1671,7 @@ _BrickPx:
 	call	_Fill
 	pop	de
 	pop	hl
-;./tetris.c:173: Fill(x, y, 6, 1, COL_LIGHT);
+;./tetris.c:177: Fill(x, y, 6, 1, COL_LIGHT);
 	push	hl
 	push	de
 	ld	a, #0x0b
@@ -1703,13 +1705,13 @@ _BrickPx:
 	ld	(hl), #0x80
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:305: VDP_CommandSetupR36();
 	call	_VDP_CommandSetupR36
-;./tetris.c:174: VDP_CommandLMMV(x, y, 1, 6, COL_LIGHT, VDP_OP_IMP);
-;./tetris.c:175: }
+;./tetris.c:178: VDP_CommandLMMV(x, y, 1, 6, COL_LIGHT, VDP_OP_IMP);
+;./tetris.c:179: }
 	pop	ix
 	pop	hl
 	inc	sp
 	jp	(hl)
-;./tetris.c:177: static void Brick(u8 cx, u8 cy, u8 id)
+;./tetris.c:181: static void Brick(u8 cx, u8 cy, u8 id)
 ;	---------------------------------
 ; Function Brick
 ; ---------------------------------
@@ -1718,7 +1720,7 @@ _Brick:
 	ld	ix,	#0
 	add	ix, sp
 	ld	c, a
-;./tetris.c:179: BrickPx((u16)(WELL_X + (u16)cx * 8), (u16)(WELL_Y + (u16)cy * 8), id);
+;./tetris.c:183: BrickPx((u16)(WELL_X + (u16)cx * 8), (u16)(WELL_Y + (u16)cy * 8), id);
 	ld	h, #0x00
 	add	hl, hl
 	add	hl, hl
@@ -1737,12 +1739,12 @@ _Brick:
 	push	af
 	inc	sp
 	call	_BrickPx
-;./tetris.c:180: }
+;./tetris.c:184: }
 	pop	ix
 	pop	hl
 	inc	sp
 	jp	(hl)
-;./tetris.c:182: static void EraseCell(u8 cx, u8 cy)
+;./tetris.c:186: static void EraseCell(u8 cx, u8 cy)
 ;	---------------------------------
 ; Function EraseCell
 ; ---------------------------------
@@ -1755,7 +1757,7 @@ _EraseCell:
 	ld	sp, iy
 	ld	-1 (ix), a
 	ld	-2 (ix), l
-;./tetris.c:184: u8 id = g_Field[(u8)(cy * 10 + cx)];
+;./tetris.c:188: u8 id = g_Field[(u8)(cy * 10 + cx)];
 	ld	bc, #_g_Field+0
 	ld	a, -2 (ix)
 	ld	e, a
@@ -1771,11 +1773,11 @@ _EraseCell:
 	ld	a, (hl)
 	ld	-4 (ix), a
 	ld	-3 (ix), a
-;./tetris.c:186: if (id)
+;./tetris.c:190: if (id)
 	ld	a, -4 (ix)
 	or	a, a
 	jr	z, 00102$
-;./tetris.c:187: Brick(cx, cy, id);
+;./tetris.c:191: Brick(cx, cy, id);
 	ld	a, -3 (ix)
 	push	af
 	inc	sp
@@ -1784,7 +1786,7 @@ _EraseCell:
 	call	_Brick
 	jp	00104$
 00102$:
-;./tetris.c:189: Fill((u16)(WELL_X + (u16)cx * 8), (u16)(WELL_Y + (u16)cy * 8), 8, 8, COL_WELL);
+;./tetris.c:193: Fill((u16)(WELL_X + (u16)cx * 8), (u16)(WELL_Y + (u16)cy * 8), 8, 8, COL_WELL);
 	ld	a, -2 (ix)
 	ld	-4 (ix), a
 	ld	-3 (ix), #0x00
@@ -1835,16 +1837,16 @@ _EraseCell:
 	ld	h, -3 (ix)
 	call	_Fill
 00104$:
-;./tetris.c:190: }
+;./tetris.c:194: }
 	ld	sp, ix
 	pop	ix
 	ret
-;./tetris.c:192: static void Frame(void)
+;./tetris.c:196: static void Frame(void)
 ;	---------------------------------
 ; Function Frame
 ; ---------------------------------
 _Frame:
-;./tetris.c:194: Fill(WELL_X - 4, WELL_Y - 4, 88, 168, COL_FRAME);
+;./tetris.c:198: Fill(WELL_X - 4, WELL_Y - 4, 88, 168, COL_FRAME);
 	ld	a, #0x03
 	push	af
 	inc	sp
@@ -1855,7 +1857,7 @@ _Frame:
 	ld	de, #0x0014
 	ld	l, #0x54
 	call	_Fill
-;./tetris.c:195: Fill(WELL_X - 2, WELL_Y - 2, 84, 164, COL_WELL);
+;./tetris.c:199: Fill(WELL_X - 2, WELL_Y - 2, 84, 164, COL_WELL);
 	ld	a, #0x02
 	push	af
 	inc	sp
@@ -1866,14 +1868,14 @@ _Frame:
 	ld	de, #0x0016
 	ld	l, #0x56
 	call	_Fill
-;./tetris.c:196: }
+;./tetris.c:200: }
 	ret
-;./tetris.c:198: static void Field_Paint(void)
+;./tetris.c:202: static void Field_Paint(void)
 ;	---------------------------------
 ; Function Field_Paint
 ; ---------------------------------
 _Field_Paint:
-;./tetris.c:202: Fill(WELL_X, WELL_Y, 80, 160, COL_WELL);
+;./tetris.c:206: Fill(WELL_X, WELL_Y, 80, 160, COL_WELL);
 	ld	a, #0x02
 	push	af
 	inc	sp
@@ -1884,13 +1886,13 @@ _Field_Paint:
 	ld	de, #0x0018
 	ld	l, #0x58
 	call	_Fill
-;./tetris.c:203: for (y = 0; y < 20; y++)
+;./tetris.c:207: for (y = 0; y < 20; y++)
 	ld	c, #0x00
-;./tetris.c:205: for (x = 0; x < 10; x++)
+;./tetris.c:209: for (x = 0; x < 10; x++)
 00116$:
 	ld	b, #0x00
 00105$:
-;./tetris.c:207: u8 id = g_Field[y * 10 + x];
+;./tetris.c:211: u8 id = g_Field[y * 10 + x];
 	ld	a, c
 	ld	e, a
 	add	a, a
@@ -1906,10 +1908,10 @@ _Field_Paint:
 	ld	h, a
 	ld	a, (hl)
 	ld	d, a
-;./tetris.c:208: if (id)
+;./tetris.c:212: if (id)
 	or	a, a
 	jr	z, 00106$
-;./tetris.c:209: Brick(x, y, id);
+;./tetris.c:213: Brick(x, y, id);
 	push	bc
 	push	de
 	inc	sp
@@ -1918,24 +1920,24 @@ _Field_Paint:
 	call	_Brick
 	pop	bc
 00106$:
-;./tetris.c:205: for (x = 0; x < 10; x++)
+;./tetris.c:209: for (x = 0; x < 10; x++)
 	inc	b
 	ld	a, b
 	sub	a, #0x0a
 	jr	c, 00105$
-;./tetris.c:203: for (y = 0; y < 20; y++)
+;./tetris.c:207: for (y = 0; y < 20; y++)
 	inc	c
 	ld	a, c
 	sub	a, #0x14
 	jr	c, 00116$
-;./tetris.c:212: }
+;./tetris.c:216: }
 	ret
-;./tetris.c:214: static void Header(void)
+;./tetris.c:218: static void Header(void)
 ;	---------------------------------
 ; Function Header
 ; ---------------------------------
 _Header:
-;./tetris.c:216: Text(84, HEAD_Y, "TETRIS", COL_TEXT);
+;./tetris.c:220: Text(84, HEAD_Y, "TETRIS", COL_TEXT);
 	ld	a, #0x0f
 	push	af
 	inc	sp
@@ -1946,7 +1948,7 @@ _Header:
 	inc	sp
 	ld	hl, #0x0054
 	call	_Text
-;./tetris.c:217: Text(140, HEAD_Y, "WAVE", COL_WAVE);
+;./tetris.c:221: Text(140, HEAD_Y, "WAVE", COL_WAVE);
 	ld	a, #0x04
 	push	af
 	inc	sp
@@ -1957,7 +1959,7 @@ _Header:
 	inc	sp
 	ld	hl, #0x008c
 	call	_Text
-;./tetris.c:218: }
+;./tetris.c:222: }
 	ret
 ___str_0:
 	.ascii "TETRIS"
@@ -1965,13 +1967,13 @@ ___str_0:
 ___str_1:
 	.ascii "WAVE"
 	.db 0x00
-;./tetris.c:221: static void Box(u8 y, u8 h)
+;./tetris.c:225: static void Box(u8 y, u8 h)
 ;	---------------------------------
 ; Function Box
 ; ---------------------------------
 _Box:
 	ld	h, a
-;./tetris.c:223: Fill(WELL_X, y, 80, h, COL_FRAME);
+;./tetris.c:227: Fill(WELL_X, y, 80, h, COL_FRAME);
 	ld	c, l
 	ld	b, #0x00
 	ld	e, h
@@ -1986,7 +1988,7 @@ _Box:
 	ld	hl, #0x0058
 	call	_Fill
 	pop	hl
-;./tetris.c:224: Fill(WELL_X + 2, (u16)(y + 2), 76, (u16)(h - 4), COL_PAGE);
+;./tetris.c:228: Fill(WELL_X + 2, (u16)(y + 2), 76, (u16)(h - 4), COL_PAGE);
 	ld	c, l
 	ld	b, #0x00
 	ld	a, c
@@ -2007,96 +2009,96 @@ _Box:
 	push	hl
 	ld	l, #0x5a
 	call	_Fill
-;./tetris.c:225: }
+;./tetris.c:229: }
 	ret
-;./tetris.c:230: static void Mixer(u8 off)
+;./tetris.c:234: static void Mixer(u8 off)
 ;	---------------------------------
 ; Function Mixer
 ; ---------------------------------
 _Mixer:
-;./tetris.c:232: PSG_SetRegister(7, (u8)(0x80 | (off & 0x3F)));
+;./tetris.c:236: PSG_SetRegister(7, (u8)(0x80 | (off & 0x3F)));
 	and	a, #0x3f
 	or	a, #0x80
 	ld	l, a
 	ld	a, #0x07
-;./tetris.c:233: }
+;./tetris.c:237: }
 	jp	_PSG_SetRegister
-;./tetris.c:235: static void Psg_Silence(void)
+;./tetris.c:239: static void Psg_Silence(void)
 ;	---------------------------------
 ; Function Psg_Silence
 ; ---------------------------------
 _Psg_Silence:
-;./tetris.c:237: Mixer(0x3F);
+;./tetris.c:241: Mixer(0x3F);
 	ld	a, #0x3f
 	call	_Mixer
-;./tetris.c:238: PSG_SetVolume(0, 0);
+;./tetris.c:242: PSG_SetVolume(0, 0);
 	xor	a, a
 	ld	l, a
 	call	_PSG_SetVolume
-;./tetris.c:239: PSG_SetVolume(1, 0);
+;./tetris.c:243: PSG_SetVolume(1, 0);
 	ld	l, #0x00
 	ld	a, #0x01
 	call	_PSG_SetVolume
-;./tetris.c:240: PSG_SetVolume(2, 0);
+;./tetris.c:244: PSG_SetVolume(2, 0);
 	ld	l, #0x00
 	ld	a, #0x02
 	call	_PSG_SetVolume
-;./tetris.c:241: g_SfxT = 0;
+;./tetris.c:245: g_SfxT = 0;
 	xor	a, a
 	ld	(#_g_SfxT), a
-;./tetris.c:242: }
+;./tetris.c:246: }
 	ret
-;./tetris.c:244: static void Sfx_Beep(u16 period, u8 time)
+;./tetris.c:248: static void Sfx_Beep(u16 period, u8 time)
 ;	---------------------------------
 ; Function Sfx_Beep
 ; ---------------------------------
 _Sfx_Beep:
-;./tetris.c:246: Mixer(0x3E);
+;./tetris.c:250: Mixer(0x3E);
 	push	hl
 	ld	a, #0x3e
 	call	_Mixer
 	pop	de
-;./tetris.c:247: PSG_SetTone(0, period);
+;./tetris.c:251: PSG_SetTone(0, period);
 	xor	a, a
 	call	_PSG_SetTone
-;./tetris.c:248: PSG_SetVolume(0, 12);
+;./tetris.c:252: PSG_SetVolume(0, 12);
 	ld	l, #0x0c
 	xor	a, a
 	call	_PSG_SetVolume
-;./tetris.c:249: g_SfxT = time;
+;./tetris.c:253: g_SfxT = time;
 	ld	iy, #2
 	add	iy, sp
 	ld	a, 0 (iy)
 	ld	(#_g_SfxT), a
-;./tetris.c:250: }
+;./tetris.c:254: }
 	pop	hl
 	inc	sp
 	jp	(hl)
-;./tetris.c:252: static void Sfx_Tick(void)
+;./tetris.c:256: static void Sfx_Tick(void)
 ;	---------------------------------
 ; Function Sfx_Tick
 ; ---------------------------------
 _Sfx_Tick:
-;./tetris.c:254: if (!g_SfxT)
+;./tetris.c:258: if (!g_SfxT)
 	ld	a, (_g_SfxT+0)
 	or	a, a
-;./tetris.c:255: return;
+;./tetris.c:259: return;
 	ret	z
-;./tetris.c:256: g_SfxT--;
+;./tetris.c:260: g_SfxT--;
 	ld	hl, #_g_SfxT
 	dec	(hl)
-;./tetris.c:257: if (!g_SfxT)
+;./tetris.c:261: if (!g_SfxT)
 	ld	a, (_g_SfxT+0)
-;./tetris.c:259: PSG_SetVolume(0, 0);
+;./tetris.c:263: PSG_SetVolume(0, 0);
 	or	a,a
 	jr	nz, 00104$
 	ld	l, a
 	call	_PSG_SetVolume
-;./tetris.c:260: Mixer(0x3F);
+;./tetris.c:264: Mixer(0x3F);
 	ld	a, #0x3f
 	jp	_Mixer
 00104$:
-;./tetris.c:263: PSG_SetVolume(0, (g_SfxT > 12) ? 12 : g_SfxT);
+;./tetris.c:267: PSG_SetVolume(0, (g_SfxT > 12) ? 12 : g_SfxT);
 	ld	a, #0x0c
 	ld	hl, #_g_SfxT
 	sub	a, (hl)
@@ -2108,31 +2110,31 @@ _Sfx_Tick:
 	ld	l, a
 00109$:
 	xor	a, a
-;./tetris.c:264: }
+;./tetris.c:268: }
 	jp	_PSG_SetVolume
-;./tetris.c:266: static void Music_Play(void)
+;./tetris.c:270: static void Music_Play(void)
 ;	---------------------------------
 ; Function Music_Play
 ; ---------------------------------
 _Music_Play:
-;./tetris.c:268: WaveGame_PlayLoop((u8)(g_Song + 1));
+;./tetris.c:272: WaveGame_PlayLoop((u8)(g_Song + 1));
 	ld	a, (_g_Song)
 	inc	a
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/device/wavegame.h:84: inline void WaveGame_PlayLoop(u8 song) { g_PortWaveGame = WAVEGAME_CMD_PLAY_LOOP | (song & 0b00111111); }
 	and	a, #0x3f
 	or	a, #0x80
 	out	(_g_PortWaveGame), a
-;./tetris.c:269: g_WaveHold = 0;
+;./tetris.c:273: g_WaveHold = 0;
 	xor	a, a
 	ld	(#_g_WaveHold), a
-;./tetris.c:270: }
+;./tetris.c:274: }
 	ret
-;./tetris.c:273: static void Music_Name(void)
+;./tetris.c:277: static void Music_Name(void)
 ;	---------------------------------
 ; Function Music_Name
 ; ---------------------------------
 _Music_Name:
-;./tetris.c:275: u16 x = (u16)(128 - (7 + Len(g_SongName[g_Song])) * 4);
+;./tetris.c:279: u16 x = (u16)(128 - (7 + Len(g_SongName[g_Song])) * 4);
 	ld	a, (_g_Song)
 	ld	h, #0x00
 	ld	l, a
@@ -2156,7 +2158,7 @@ _Music_Name:
 	sbc	a, a
 	sub	a, h
 	ld	d, a
-;./tetris.c:277: Fill(0, FOOT_Y, 256, 8, COL_PAGE);
+;./tetris.c:281: Fill(0, FOOT_Y, 256, 8, COL_PAGE);
 	push	de
 	ld	a, #0x01
 	push	af
@@ -2169,7 +2171,7 @@ _Music_Name:
 	ld	h, l
 	call	_Fill
 	pop	de
-;./tetris.c:278: Text(x, FOOT_Y, "MUSICA", COL_DIM);
+;./tetris.c:282: Text(x, FOOT_Y, "MUSICA", COL_DIM);
 	push	de
 	ld	a, #0x0e
 	push	af
@@ -2182,7 +2184,7 @@ _Music_Name:
 	ex	de, hl
 	call	_Text
 	pop	de
-;./tetris.c:279: Text((u16)(x + 56), FOOT_Y, g_SongName[g_Song], COL_TEXT);
+;./tetris.c:283: Text((u16)(x + 56), FOOT_Y, g_SongName[g_Song], COL_TEXT);
 	ld	a, (_g_Song)
 	ld	h, #0x00
 	ld	l, a
@@ -2202,36 +2204,36 @@ _Music_Name:
 	push	af
 	inc	sp
 	call	_Text
-;./tetris.c:280: }
+;./tetris.c:284: }
 	ret
 ___str_2:
 	.ascii "MUSICA"
 	.db 0x00
-;./tetris.c:282: static void SelectSong(u8 n)
+;./tetris.c:286: static void SelectSong(u8 n)
 ;	---------------------------------
 ; Function SelectSong
 ; ---------------------------------
 _SelectSong:
 	ld	(#_g_Song), a
-;./tetris.c:285: Music_Play();
-;./tetris.c:286: }
+;./tetris.c:289: Music_Play();
+;./tetris.c:290: }
 	jp	_Music_Play
-;./tetris.c:288: static u8 Grav(u8 level)
+;./tetris.c:292: static u8 Grav(u8 level)
 ;	---------------------------------
 ; Function Grav
 ; ---------------------------------
 _Grav:
 	ld	c, a
-;./tetris.c:290: u8 f = g_Grav60[level];
+;./tetris.c:294: u8 f = g_Grav60[level];
 	ld	hl, #_g_Grav60
 	ld	b, #0x00
 	add	hl, bc
 	ld	e, (hl)
-;./tetris.c:292: if (g_Hz50)
+;./tetris.c:296: if (g_Hz50)
 	ld	a, (_g_Hz50+0)
 	or	a, a
 	jr	z, 00104$
-;./tetris.c:294: f = (u8)(((u16)f * 5) / 6);
+;./tetris.c:298: f = (u8)(((u16)f * 5) / 6);
 	ld	d, #0x00
 	ld	l, e
 	ld	h, d
@@ -2240,18 +2242,18 @@ _Grav:
 	add	hl, de
 	ld	de, #0x0006
 	call	__divuint
-;./tetris.c:295: if (!f)
+;./tetris.c:299: if (!f)
 	ld	a, e
 	or	a, a
 	jr	nz, 00104$
-;./tetris.c:296: f = 1;
+;./tetris.c:300: f = 1;
 	ld	e, #0x01
 00104$:
-;./tetris.c:298: return f;
+;./tetris.c:302: return f;
 	ld	a, e
-;./tetris.c:299: }
+;./tetris.c:303: }
 	ret
-;./tetris.c:301: static u8 Fit(i8 px, i8 py, u8 rot)
+;./tetris.c:305: static u8 Fit(i8 px, i8 py, u8 rot)
 ;	---------------------------------
 ; Function Fit
 ; ---------------------------------
@@ -2262,7 +2264,7 @@ _Fit:
 	push	af
 	ld	-1 (ix), a
 	ld	-2 (ix), l
-;./tetris.c:304: const u8* s = g_Shape[g_Kind][rot];
+;./tetris.c:308: const u8* s = g_Shape[g_Kind][rot];
 	ld	bc, #_g_Shape+0
 	ld	a, (_g_Kind)
 	ld	l, a
@@ -2281,10 +2283,10 @@ _Fit:
 	ld	d, #0x00
 	add	hl, de
 	ex	de, hl
-;./tetris.c:306: for (i = 0; i < 4; i++)
+;./tetris.c:310: for (i = 0; i < 4; i++)
 	ld	c, #0x00
 00109$:
-;./tetris.c:308: i8 x = (i8)(px + (i8)s[i * 2]);
+;./tetris.c:312: i8 x = (i8)(px + (i8)s[i * 2]);
 	ld	l, c
 	ld	h, #0x00
 	add	hl, hl
@@ -2293,14 +2295,14 @@ _Fit:
 	add	iy, de
 	ld	a, (iy)
 	add	a, -1 (ix)
-;./tetris.c:309: i8 y = (i8)(py + (i8)s[i * 2 + 1]);
+;./tetris.c:313: i8 y = (i8)(py + (i8)s[i * 2 + 1]);
 	inc	hl
 	ld	b, a
 	add	hl, de
 	ld	a, (hl)
 	add	a, -2 (ix)
 	ld	l, a
-;./tetris.c:311: if ((x < 0) || (x >= 10) || (y >= 20))
+;./tetris.c:315: if ((x < 0) || (x >= 10) || (y >= 20))
 	bit	7, b
 	jr	nz, 00101$
 	ld	a, b
@@ -2312,11 +2314,11 @@ _Fit:
 	sub	a, #0x94
 	jr	c, 00102$
 00101$:
-;./tetris.c:312: return FALSE;
+;./tetris.c:316: return FALSE;
 	xor	a, a
 	jp	00111$
 00102$:
-;./tetris.c:313: if ((y >= 0) && g_Field[(u8)y * 10 + (u8)x])
+;./tetris.c:317: if ((y >= 0) && g_Field[(u8)y * 10 + (u8)x])
 	bit	7, l
 	jr	nz, 00110$
 	push	de
@@ -2336,25 +2338,25 @@ _Fit:
 	ld	a, (hl)
 	or	a, a
 	jr	z, 00110$
-;./tetris.c:314: return FALSE;
+;./tetris.c:318: return FALSE;
 	xor	a, a
 	jp	00111$
 00110$:
-;./tetris.c:306: for (i = 0; i < 4; i++)
+;./tetris.c:310: for (i = 0; i < 4; i++)
 	inc	c
 	ld	a, c
 	sub	a, #0x04
 	jr	c, 00109$
-;./tetris.c:316: return TRUE;
+;./tetris.c:320: return TRUE;
 	ld	a, #0x01
 00111$:
-;./tetris.c:317: }
+;./tetris.c:321: }
 	ld	sp, ix
 	pop	ix
 	pop	hl
 	inc	sp
 	jp	(hl)
-;./tetris.c:319: static void DrawActive(u8 show)
+;./tetris.c:323: static void DrawActive(u8 show)
 ;	---------------------------------
 ; Function DrawActive
 ; ---------------------------------
@@ -2365,7 +2367,7 @@ _DrawActive:
 	push	af
 	dec	sp
 	ld	-2 (ix), a
-;./tetris.c:322: const u8* s = g_Shape[g_Kind][g_Rot];
+;./tetris.c:326: const u8* s = g_Shape[g_Kind][g_Rot];
 	ld	bc, #_g_Shape+0
 	ld	a, (_g_Kind)
 	ld	l, a
@@ -2384,10 +2386,10 @@ _DrawActive:
 	ld	d, #0x00
 	add	hl, de
 	ex	de, hl
-;./tetris.c:324: for (i = 0; i < 4; i++)
+;./tetris.c:328: for (i = 0; i < 4; i++)
 	ld	-1 (ix), #0x00
 00111$:
-;./tetris.c:326: i8 x = (i8)(g_PX + (i8)s[i * 2]);
+;./tetris.c:330: i8 x = (i8)(g_PX + (i8)s[i * 2]);
 	ld	c, -1 (ix)
 	ld	b, #0x00
 	sla	c
@@ -2399,7 +2401,7 @@ _DrawActive:
 	ld	hl, #_g_PX
 	add	a, (hl)
 	ld	-3 (ix), a
-;./tetris.c:327: i8 y = (i8)(g_PY + (i8)s[i * 2 + 1]);
+;./tetris.c:331: i8 y = (i8)(g_PY + (i8)s[i * 2 + 1]);
 	inc	bc
 	ld	h, b
 	ld	l, c
@@ -2408,7 +2410,7 @@ _DrawActive:
 	ld	hl, #_g_PY
 	add	a, (hl)
 	ld	l, a
-;./tetris.c:329: if ((x < 0) || (x >= 10) || (y < 0) || (y >= 20))
+;./tetris.c:333: if ((x < 0) || (x >= 10) || (y < 0) || (y >= 20))
 	bit	7, -3 (ix)
 	jr	nz, 00109$
 	ld	a, -3 (ix)
@@ -2421,13 +2423,13 @@ _DrawActive:
 	xor	a, #0x80
 	sub	a, #0x94
 	jr	nc, 00109$
-;./tetris.c:332: Brick((u8)x, (u8)y, (u8)(g_Kind + 1));
+;./tetris.c:336: Brick((u8)x, (u8)y, (u8)(g_Kind + 1));
 	ld	c, -3 (ix)
-;./tetris.c:331: if (show)
+;./tetris.c:335: if (show)
 	ld	a, -2 (ix)
 	or	a, a
 	jr	z, 00107$
-;./tetris.c:332: Brick((u8)x, (u8)y, (u8)(g_Kind + 1));
+;./tetris.c:336: Brick((u8)x, (u8)y, (u8)(g_Kind + 1));
 	ld	a, (_g_Kind+0)
 	inc	a
 	push	de
@@ -2438,22 +2440,22 @@ _DrawActive:
 	pop	de
 	jp	00109$
 00107$:
-;./tetris.c:334: EraseCell((u8)x, (u8)y);
+;./tetris.c:338: EraseCell((u8)x, (u8)y);
 	push	de
 	ld	a, c
 	call	_EraseCell
 	pop	de
 00109$:
-;./tetris.c:324: for (i = 0; i < 4; i++)
+;./tetris.c:328: for (i = 0; i < 4; i++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x04
 	jr	c, 00111$
-;./tetris.c:336: }
+;./tetris.c:340: }
 	ld	sp, ix
 	pop	ix
 	ret
-;./tetris.c:338: static void Preview(void)
+;./tetris.c:342: static void Preview(void)
 ;	---------------------------------
 ; Function Preview
 ; ---------------------------------
@@ -2462,7 +2464,7 @@ _Preview:
 	ld	ix,	#0
 	add	ix, sp
 	dec	sp
-;./tetris.c:341: const u8* s = g_Shape[g_Next][0];
+;./tetris.c:345: const u8* s = g_Shape[g_Next][0];
 	ld	bc, #_g_Shape+0
 	ld	a, (_g_Next)
 	ld	h, #0x00
@@ -2473,7 +2475,7 @@ _Preview:
 	add	hl, hl
 	add	hl, hl
 	add	hl, bc
-;./tetris.c:343: Fill(RIGHT_X + 16, 42, 32, 32, COL_PAGE);
+;./tetris.c:347: Fill(RIGHT_X + 16, 42, 32, 32, COL_PAGE);
 	push	hl
 	ld	a, #0x01
 	push	af
@@ -2485,10 +2487,10 @@ _Preview:
 	ld	l, #0xc6
 	call	_Fill
 	pop	bc
-;./tetris.c:344: for (i = 0; i < 4; i++)
+;./tetris.c:348: for (i = 0; i < 4; i++)
 	ld	-1 (ix), #0x00
 00102$:
-;./tetris.c:345: BrickPx((u16)(RIGHT_X + 16 + (u16)s[i * 2] * 8), (u16)(42 + s[i * 2 + 1] * 8), (u8)(g_Next + 1));
+;./tetris.c:349: BrickPx((u16)(RIGHT_X + 16 + (u16)s[i * 2] * 8), (u16)(42 + s[i * 2 + 1] * 8), (u8)(g_Next + 1));
 	ld	a, (_g_Next)
 	inc	a
 	ld	e, a
@@ -2533,21 +2535,21 @@ _Preview:
 	pop	de
 	call	_BrickPx
 	pop	bc
-;./tetris.c:344: for (i = 0; i < 4; i++)
+;./tetris.c:348: for (i = 0; i < 4; i++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x04
 	jr	c, 00102$
-;./tetris.c:346: }
+;./tetris.c:350: }
 	inc	sp
 	pop	ix
 	ret
-;./tetris.c:348: static void Hud_Figures(void)
+;./tetris.c:352: static void Hud_Figures(void)
 ;	---------------------------------
 ; Function Hud_Figures
 ; ---------------------------------
 _Hud_Figures:
-;./tetris.c:350: Num(LEFT_X, 40, g_Score, 8);
+;./tetris.c:354: Num(LEFT_X, 40, g_Score, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
@@ -2560,7 +2562,7 @@ _Hud_Figures:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Num
-;./tetris.c:351: Num(LEFT_X, 104, (u32)g_Level + 1, 3);
+;./tetris.c:355: Num(LEFT_X, 104, (u32)g_Level + 1, 3);
 	ld	a, (_g_Level)
 	ld	c, a
 	ld	b, #0x00
@@ -2579,7 +2581,7 @@ _Hud_Figures:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Num
-;./tetris.c:352: Num(LEFT_X, 136, g_Lines, 4);
+;./tetris.c:356: Num(LEFT_X, 136, g_Lines, 4);
 	ld	hl, (_g_Lines)
 	ld	bc, #0x0000
 	ld	a, #0x04
@@ -2592,14 +2594,365 @@ _Hud_Figures:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Num
-;./tetris.c:353: }
+;./tetris.c:357: }
 	ret
-;./tetris.c:355: static void Hud(void)
+;./tetris.c:364: static void Stat_Num(u8 k)
+;	---------------------------------
+; Function Stat_Num
+; ---------------------------------
+_Stat_Num:
+	push	ix
+	ld	ix,	#0
+	add	ix, sp
+	ld	hl, #-5
+	add	hl, sp
+	ld	sp, hl
+	ld	-1 (ix), a
+;./tetris.c:367: u16 n = g_Stat[k];
+	ld	bc, #_g_Stat+0
+	ld	l, -1 (ix)
+	ld	h, #0x00
+	add	hl, hl
+	add	hl, bc
+	ld	a, (hl)
+	inc	hl
+	ld	h, (hl)
+	ld	l, a
+;./tetris.c:369: b[0] = (c8)('0' + n / 100);
+	push	hl
+	ld	de, #0x0064
+	call	__divuint
+	pop	hl
+	ld	a, e
+	add	a, #0x30
+	ld	-5 (ix), a
+;./tetris.c:370: b[1] = (c8)('0' + (n / 10) % 10);
+	push	hl
+	ld	de, #0x000a
+	call	__divuint
+	ld	c, e
+	ld	b, d
+	ld	de, #0x000a
+	ld	l, c
+	ld	h, b
+	call	__moduint
+	pop	hl
+	ld	a, e
+	add	a, #0x30
+	ld	-4 (ix), a
+;./tetris.c:371: b[2] = (c8)('0' + n % 10);
+	ld	de, #0x000a
+	call	__moduint
+	ld	a, e
+	add	a, #0x30
+	ld	-3 (ix), a
+;./tetris.c:372: b[3] = 0;
+	ld	-2 (ix), #0x00
+;./tetris.c:373: Text(STAT_NUM_X, (u8)(STAT_Y + k * 9), b, COL_TEXT);
+	ld	a, -1 (ix)
+	ld	c, a
+	add	a, a
+	add	a, a
+	add	a, a
+	add	a, c
+	add	a, #0x7c
+	ld	h, #0x0f
+	push	hl
+	inc	sp
+	ld	hl, #1
+	add	hl, sp
+	push	hl
+	push	af
+	inc	sp
+	ld	hl, #0x00ce
+	call	_Text
+;./tetris.c:374: }
+	ld	sp, ix
+	pop	ix
+	ret
+;./tetris.c:376: static void Stat_Icon(u8 k)
+;	---------------------------------
+; Function Stat_Icon
+; ---------------------------------
+_Stat_Icon:
+	push	ix
+	ld	ix,	#0
+	add	ix, sp
+	ld	hl, #-9
+	add	hl, sp
+	ld	sp, hl
+	ld	c, a
+;./tetris.c:378: const u8* s = g_Shape[k][0];
+	ld	de, #_g_Shape+0
+	ld	l, c
+	ld	h, #0x00
+	add	hl, hl
+	add	hl, hl
+	add	hl, hl
+	add	hl, hl
+	add	hl, hl
+	add	hl, de
+	ex	(sp), hl
+;./tetris.c:379: u8 i, minx = 3, maxx = 0, miny = 3, maxy = 0;
+	ld	e, #0x03
+	ld	-4 (ix), #0x00
+	ld	-7 (ix), #0x03
+	ld	-1 (ix), #0x00
+;./tetris.c:383: for (i = 0; i < 4; i++)
+	ld	-2 (ix), #0x00
+00113$:
+;./tetris.c:385: u8 x = s[i * 2], y = s[i * 2 + 1];
+	ld	l, -2 (ix)
+	ld	h, #0x00
+	add	hl, hl
+	ld	b, l
+	ld	d, h
+	ld	a, -9 (ix)
+	add	a, b
+	ld	l, a
+	ld	a, -8 (ix)
+	adc	a, d
+	ld	h, a
+	ld	a, (hl)
+	ld	-3 (ix), a
+	ld	l, b
+	ld	h, d
+	inc	hl
+	ld	a, l
+	add	a, -9 (ix)
+	ld	l, a
+	ld	a, h
+	adc	a, -8 (ix)
+	ld	h, a
+	ld	b, (hl)
+;./tetris.c:387: if (x < minx) minx = x;
+	ld	a, -3 (ix)
+	sub	a, e
+	jr	nc, 00102$
+	ld	e, -3 (ix)
+00102$:
+;./tetris.c:388: if (x > maxx) maxx = x;
+	ld	a, -4 (ix)
+	sub	a, -3 (ix)
+	jr	nc, 00104$
+	ld	a, -3 (ix)
+	ld	-4 (ix), a
+00104$:
+;./tetris.c:389: if (y < miny) miny = y;
+	ld	a, b
+	sub	a, -7 (ix)
+	jr	nc, 00106$
+	ld	-7 (ix), b
+00106$:
+;./tetris.c:390: if (y > maxy) maxy = y;
+	ld	a, -1 (ix)
+	sub	a, b
+	jr	nc, 00114$
+	ld	-1 (ix), b
+00114$:
+;./tetris.c:383: for (i = 0; i < 4; i++)
+	inc	-2 (ix)
+	ld	a, -2 (ix)
+	sub	a, #0x04
+	jr	c, 00113$
+;./tetris.c:393: x0 = (u16)(RIGHT_X + (16 - (maxx - minx + 1) * 4) / 2);
+	ld	a, -4 (ix)
+	ld	-6 (ix), e
+	ld	-5 (ix), #0x00
+	sub	a, -6 (ix)
+	ld	l, a
+	sbc	a, a
+	ld	h, a
+	inc	hl
+	add	hl, hl
+	add	hl, hl
+	ld	a, #0x10
+	sub	a, l
+	ld	l, a
+	sbc	a, a
+	sub	a, h
+	ld	h, a
+	ld	e, l
+	ld	d, h
+	bit	7, h
+	jr	z, 00119$
+	ex	de, hl
+	inc	de
+00119$:
+	sra	d
+	rr	e
+	ld	hl, #0x00b6
+	add	hl, de
+	ld	-4 (ix), l
+	ld	-3 (ix), h
+;./tetris.c:394: y0 = (u8)(STAT_Y + k * 9 + (8 - (maxy - miny + 1) * 4) / 2);
+	ld	a, c
+	ld	e, a
+	add	a, a
+	add	a, a
+	add	a, a
+	add	a, e
+	add	a, #0x7c
+	ld	b, a
+	ld	l, -1 (ix)
+	ld	h, #0x00
+	ld	e, -7 (ix)
+	ld	d, #0x00
+	cp	a, a
+	sbc	hl, de
+	inc	hl
+	add	hl, hl
+	add	hl, hl
+	ld	a, #0x08
+	sub	a, l
+	ld	l, a
+	sbc	a, a
+	sub	a, h
+	ld	h, a
+	ld	e, l
+	ld	d, h
+	bit	7, h
+	jr	z, 00120$
+	ex	de, hl
+	inc	de
+00120$:
+	ld	a, e
+	sra	d
+	rr	a
+	add	a, b
+	ld	-2 (ix), a
+;./tetris.c:395: for (i = 0; i < 4; i++)
+	ld	-1 (ix), #0x00
+00115$:
+;./tetris.c:397: u16 x = (u16)(x0 + (s[i * 2] - minx) * 4);
+	ld	e, -1 (ix)
+	ld	d, #0x00
+	ex	de, hl
+	add	hl, hl
+	ex	de, hl
+	pop	hl
+	push	hl
+	add	hl, de
+	ld	a, (hl)
+	sub	a, -6 (ix)
+	ld	l, a
+	sbc	a, a
+	ld	h, a
+	add	hl, hl
+	add	hl, hl
+	ld	a, -4 (ix)
+	ld	b, -3 (ix)
+	add	a, l
+	ld	l, a
+	ld	a, b
+	adc	a, h
+	ld	h, a
+;./tetris.c:398: u8 y = (u8)(y0 + (s[i * 2 + 1] - miny) * 4);
+	inc	de
+	ld	a, -9 (ix)
+	add	a, e
+	ld	e, a
+	ld	a, -8 (ix)
+	adc	a, d
+	ld	d, a
+	ld	a, (de)
+	sub	a, -7 (ix)
+	add	a, a
+	add	a, a
+	ld	b, -2 (ix)
+	add	a, b
+;./tetris.c:400: Fill(x, y, 4, 4, COL_SHADE);
+	ld	e, a
+	ld	d, #0x00
+	push	hl
+	push	bc
+	push	de
+	ld	a, #0x0c
+	push	af
+	inc	sp
+	ld	bc, #0x0004
+	push	bc
+	push	bc
+	call	_Fill
+	pop	de
+	pop	bc
+	pop	hl
+;./tetris.c:401: VDP_CommandLMMV(x, y, 3, 3, g_Color[k + 1], VDP_OP_IMP);
+	ld	a, c
+	inc	a
+	push	af
+	rlca
+	sbc	a, a
+	ld	b, a
+	pop	af
+	ld	iy, #_g_Color
+	push	bc
+	ld	c, a
+	add	iy, bc
+	pop	bc
+	ld	b, (iy)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:298: g_VDP_Command.DX = dx; 
+	ld	((_g_VDP_Command + 4)), hl
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:299: g_VDP_Command.DY = dy; 
+	ld	((_g_VDP_Command + 6)), de
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:300: g_VDP_Command.NX = nx; 
+	ld	hl, #0x0003
+	ld	((_g_VDP_Command + 8)), hl
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:301: g_VDP_Command.NY = ny; 
+	ld	((_g_VDP_Command + 10)), hl
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:302: g_VDP_Command.CLR = col; 
+	ld	hl, #(_g_VDP_Command + 12)
+	ld	(hl), b
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:303: g_VDP_Command.ARG = arg; 
+	ld	hl, #_g_VDP_Command + 13
+	ld	(hl), #0x00
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:304: g_VDP_Command.CMD = VDP_CMD_LMMV + op;
+	ld	hl, #_g_VDP_Command + 14
+	ld	(hl), #0x80
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp_inl.h:305: VDP_CommandSetupR36();
+	push	bc
+	call	_VDP_CommandSetupR36
+	pop	bc
+;./tetris.c:395: for (i = 0; i < 4; i++)
+	inc	-1 (ix)
+	ld	a, -1 (ix)
+	sub	a, #0x04
+	jp	c, 00115$
+;./tetris.c:403: }
+	ld	sp, ix
+	pop	ix
+	ret
+;./tetris.c:405: static void Stat_Draw(void)
+;	---------------------------------
+; Function Stat_Draw
+; ---------------------------------
+_Stat_Draw:
+;./tetris.c:409: for (k = 0; k < 7; k++)
+	ld	c, #0x00
+00102$:
+;./tetris.c:411: Stat_Icon(k);
+	push	bc
+	ld	a, c
+	call	_Stat_Icon
+	pop	bc
+;./tetris.c:412: Stat_Num(k);
+	push	bc
+	ld	a, c
+	call	_Stat_Num
+	pop	bc
+;./tetris.c:409: for (k = 0; k < 7; k++)
+	inc	c
+	ld	a, c
+	sub	a, #0x07
+	jr	c, 00102$
+;./tetris.c:414: }
+	ret
+;./tetris.c:416: static void Hud(void)
 ;	---------------------------------
 ; Function Hud
 ; ---------------------------------
 _Hud:
-;./tetris.c:357: Text(LEFT_X, 28, "PONTOS", COL_DIM);
+;./tetris.c:418: Text(LEFT_X, 28, "PONTOS", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
@@ -2610,7 +2963,7 @@ _Hud:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Text
-;./tetris.c:358: Text(LEFT_X, 60, "RECORDE", COL_DIM);
+;./tetris.c:419: Text(LEFT_X, 60, "RECORDE", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
@@ -2621,7 +2974,7 @@ _Hud:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Text
-;./tetris.c:359: Num(LEFT_X, 72, g_Hi, 8);
+;./tetris.c:420: Num(LEFT_X, 72, g_Hi, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
@@ -2634,7 +2987,7 @@ _Hud:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Num
-;./tetris.c:360: Text(LEFT_X, 92, "NIVEL", COL_DIM);
+;./tetris.c:421: Text(LEFT_X, 92, "NIVEL", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
@@ -2645,7 +2998,7 @@ _Hud:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Text
-;./tetris.c:361: Text(LEFT_X, 124, "LINHAS", COL_DIM);
+;./tetris.c:422: Text(LEFT_X, 124, "LINHAS", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
@@ -2656,7 +3009,7 @@ _Hud:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Text
-;./tetris.c:362: Text(RIGHT_X, 28, "PROXIMA", COL_DIM);
+;./tetris.c:423: Text(RIGHT_X, 28, "PROXIMA", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
@@ -2667,45 +3020,47 @@ _Hud:
 	inc	sp
 	ld	hl, #0x00b6
 	call	_Text
-;./tetris.c:363: Text(RIGHT_X, 100, "F1 PAUSA", COL_DIM);
+;./tetris.c:424: Text(RIGHT_X, 84, "F1 PAUSA", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
 	ld	hl, #___str_8
 	push	hl
-	ld	a, #0x64
+	ld	a, #0x54
 	push	af
 	inc	sp
 	ld	hl, #0x00b6
 	call	_Text
-;./tetris.c:364: Text(RIGHT_X, 116, "M MUSICA", COL_DIM);
+;./tetris.c:425: Text(RIGHT_X, 96, "M MUSICA", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
 	ld	hl, #___str_9
 	push	hl
-	ld	a, #0x74
+	ld	a, #0x60
 	push	af
 	inc	sp
 	ld	hl, #0x00b6
 	call	_Text
-;./tetris.c:365: Text(RIGHT_X, 132, "ESC SAI", COL_DIM);
+;./tetris.c:426: Text(RIGHT_X, 108, "ESC SAI", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
 	ld	hl, #___str_10
 	push	hl
-	ld	a, #0x84
+	ld	a, #0x6c
 	push	af
 	inc	sp
 	ld	hl, #0x00b6
 	call	_Text
-;./tetris.c:366: Hud_Figures();
+;./tetris.c:427: Stat_Draw();
+	call	_Stat_Draw
+;./tetris.c:428: Hud_Figures();
 	call	_Hud_Figures
-;./tetris.c:367: Preview();
+;./tetris.c:429: Preview();
 	call	_Preview
-;./tetris.c:368: Music_Name();
-;./tetris.c:369: }
+;./tetris.c:430: Music_Name();
+;./tetris.c:431: }
 	jp	_Music_Name
 ___str_3:
 	.ascii "PONTOS"
@@ -2731,57 +3086,84 @@ ___str_9:
 ___str_10:
 	.ascii "ESC SAI"
 	.db 0x00
-;./tetris.c:371: static u8 NextRand(void)
+;./tetris.c:433: static u8 NextRand(void)
 ;	---------------------------------
 ; Function NextRand
 ; ---------------------------------
 _NextRand:
-;./tetris.c:373: u8 p = Math_GetRandom8() % 7;
+;./tetris.c:435: u8 p = Math_GetRandom8() % 7;
 	call	_Math_GetRandom8
 	ld	l, #0x07
 	call	__moduchar
-;./tetris.c:375: if (p == g_Last)
+;./tetris.c:437: if (p == g_Last)
 	ld	a, (_g_Last)
 	sub	a, e
 	jr	nz, 00102$
-;./tetris.c:376: p = Math_GetRandom8() % 7;
+;./tetris.c:438: p = Math_GetRandom8() % 7;
 	call	_Math_GetRandom8
 	ld	l, #0x07
 	call	__moduchar
 00102$:
-;./tetris.c:377: g_Last = p;
+;./tetris.c:439: g_Last = p;
 	ld	hl, #_g_Last
-;./tetris.c:378: return p;
+;./tetris.c:440: return p;
 	ld	a,e
 	ld	(hl),a
-;./tetris.c:379: }
+;./tetris.c:441: }
 	ret
-;./tetris.c:384: static void Spawn(void)
+;./tetris.c:446: static void Spawn(void)
 ;	---------------------------------
 ; Function Spawn
 ; ---------------------------------
 _Spawn:
-;./tetris.c:386: g_Kind = g_Next;
+;./tetris.c:448: g_Kind = g_Next;
 	ld	a, (_g_Next+0)
 	ld	(#_g_Kind), a
-;./tetris.c:387: g_Next = NextRand();
+;./tetris.c:449: g_Next = NextRand();
 	call	_NextRand
 	ld	(#_g_Next), a
-;./tetris.c:388: g_Rot = 0;
+;./tetris.c:450: if (g_Stat[g_Kind] < 999)
+	ld	bc, #_g_Stat+0
+	ld	a, (_g_Kind)
+	ld	l, a
+	ld	h, #0x00
+	add	hl, hl
+	add	hl, bc
+	ld	c, (hl)
+	inc	hl
+	ld	b, (hl)
+	dec	hl
+	ld	e, c
+	ld	d, b
+	ld	a, e
+	sub	a, #0xe7
+	ld	a, d
+	sbc	a, #0x03
+	jr	nc, 00102$
+;./tetris.c:451: g_Stat[g_Kind]++;
+	inc	bc
+	ld	(hl), c
+	inc	hl
+	ld	(hl), b
+00102$:
+;./tetris.c:452: Stat_Num(g_Kind);
+	ld	a, (_g_Kind)
+	call	_Stat_Num
+;./tetris.c:453: g_Rot = 0;
 	xor	a, a
 	ld	(#_g_Rot), a
-;./tetris.c:389: g_PX = 3;
+;./tetris.c:454: g_PX = 3;
 	ld	hl, #_g_PX
 	ld	(hl), #0x03
-;./tetris.c:390: g_PY = 0;
+;./tetris.c:455: g_PY = 0;
 	xor	a, a
 	ld	(#_g_PY), a
-;./tetris.c:391: g_Fall = g_Period;
+;./tetris.c:456: g_Fall = g_Period;
 	ld	a, (_g_Period+0)
 	ld	(#_g_Fall), a
-;./tetris.c:392: Preview();
+;./tetris.c:457: Preview();
 	call	_Preview
-;./tetris.c:393: if (!Fit(g_PX, g_PY, 0))
+;./tetris.c:458: if (!Fit(g_PX, g_PY, 0))
 	xor	a, a
 	push	af
 	inc	sp
@@ -2790,22 +3172,22 @@ _Spawn:
 	ld	a, (_g_PX)
 	call	_Fit
 	or	a, a
-	jr	nz, 00102$
-;./tetris.c:395: DrawActive(TRUE);
+	jr	nz, 00104$
+;./tetris.c:460: DrawActive(TRUE);
 	ld	a, #0x01
 	call	_DrawActive
-;./tetris.c:396: GoOver();
-;./tetris.c:397: return;
+;./tetris.c:461: GoOver();
+;./tetris.c:462: return;
 	jp	_GoOver
-00102$:
-;./tetris.c:399: g_State = ST_PLAY;
+00104$:
+;./tetris.c:464: g_State = ST_PLAY;
 	ld	hl, #_g_State
 	ld	(hl), #0x02
-;./tetris.c:400: DrawActive(TRUE);
+;./tetris.c:465: DrawActive(TRUE);
 	ld	a, #0x01
-;./tetris.c:401: }
+;./tetris.c:466: }
 	jp	_DrawActive
-;./tetris.c:403: static u8 FindLines(void)
+;./tetris.c:468: static u8 FindLines(void)
 ;	---------------------------------
 ; Function FindLines
 ; ---------------------------------
@@ -2815,16 +3197,16 @@ _FindLines:
 	add	ix, sp
 	push	af
 	push	af
-;./tetris.c:407: for (y = 0; y < 20; y++)
+;./tetris.c:472: for (y = 0; y < 20; y++)
 	ld	-3 (ix), #0x00
 	ld	-2 (ix), #0x00
 00109$:
-;./tetris.c:409: u8 x, full = TRUE;
+;./tetris.c:474: u8 x, full = TRUE;
 	ld	-4 (ix), #0x01
-;./tetris.c:411: for (x = 0; x < 10; x++)
+;./tetris.c:476: for (x = 0; x < 10; x++)
 	ld	-1 (ix), #0x00
 00107$:
-;./tetris.c:413: if (!g_Field[y * 10 + x])
+;./tetris.c:478: if (!g_Field[y * 10 + x])
 	ld	a, -2 (ix)
 	ld	c, a
 	add	a, a
@@ -2841,22 +3223,22 @@ _FindLines:
 	ld	a, (hl)
 	or	a, a
 	jr	nz, 00108$
-;./tetris.c:415: full = FALSE;
+;./tetris.c:480: full = FALSE;
 	ld	-4 (ix), #0x00
-;./tetris.c:416: break;
+;./tetris.c:481: break;
 	jp	00103$
 00108$:
-;./tetris.c:411: for (x = 0; x < 10; x++)
+;./tetris.c:476: for (x = 0; x < 10; x++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x0a
 	jr	c, 00107$
 00103$:
-;./tetris.c:419: if (full)
+;./tetris.c:484: if (full)
 	ld	a, -4 (ix)
 	or	a, a
 	jr	z, 00110$
-;./tetris.c:420: g_ClearY[n++] = y;
+;./tetris.c:485: g_ClearY[n++] = y;
 	ld	a, #<(_g_ClearY)
 	add	a, -3 (ix)
 	ld	l, a
@@ -2867,21 +3249,21 @@ _FindLines:
 	ld	a, -2 (ix)
 	ld	(hl), a
 00110$:
-;./tetris.c:407: for (y = 0; y < 20; y++)
+;./tetris.c:472: for (y = 0; y < 20; y++)
 	inc	-2 (ix)
 	ld	a, -2 (ix)
 	sub	a, #0x14
 	jr	c, 00109$
-;./tetris.c:422: g_ClearN = n;
+;./tetris.c:487: g_ClearN = n;
 	ld	a, -3 (ix)
 	ld	(#_g_ClearN), a
-;./tetris.c:423: return n;
+;./tetris.c:488: return n;
 	ld	a, -3 (ix)
-;./tetris.c:424: }
+;./tetris.c:489: }
 	ld	sp, ix
 	pop	ix
 	ret
-;./tetris.c:426: static void FlashLines(void)
+;./tetris.c:491: static void FlashLines(void)
 ;	---------------------------------
 ; Function FlashLines
 ; ---------------------------------
@@ -2890,14 +3272,14 @@ _FlashLines:
 	ld	ix,	#0
 	add	ix, sp
 	push	af
-;./tetris.c:430: for (i = 0; i < g_ClearN; i++)
+;./tetris.c:495: for (i = 0; i < g_ClearN; i++)
 	ld	c, #0x00
 00106$:
 	ld	a, c
 	ld	hl, #_g_ClearN
 	sub	a, (hl)
 	jr	nc, 00108$
-;./tetris.c:432: for (x = 0; x < 10; x++)
+;./tetris.c:497: for (x = 0; x < 10; x++)
 	ld	a, #<(_g_ClearY)
 	add	a, c
 	ld	-2 (ix), a
@@ -2906,7 +3288,7 @@ _FlashLines:
 	ld	-1 (ix), a
 	ld	b, #0x00
 00103$:
-;./tetris.c:433: Fill((u16)(WELL_X + (u16)x * 8), (u16)(WELL_Y + (u16)g_ClearY[i] * 8), 8, 8, COL_LIGHT);
+;./tetris.c:498: Fill((u16)(WELL_X + (u16)x * 8), (u16)(WELL_Y + (u16)g_ClearY[i] * 8), 8, 8, COL_LIGHT);
 	pop	hl
 	push	hl
 	ld	l, (hl)
@@ -2937,20 +3319,20 @@ _FlashLines:
 	push	bc
 	call	_Fill
 	pop	bc
-;./tetris.c:432: for (x = 0; x < 10; x++)
+;./tetris.c:497: for (x = 0; x < 10; x++)
 	inc	b
 	ld	a, b
 	sub	a, #0x0a
 	jr	c, 00103$
-;./tetris.c:430: for (i = 0; i < g_ClearN; i++)
+;./tetris.c:495: for (i = 0; i < g_ClearN; i++)
 	inc	c
 	jp	00106$
 00108$:
-;./tetris.c:435: }
+;./tetris.c:500: }
 	ld	sp, ix
 	pop	ix
 	ret
-;./tetris.c:437: static void Collapse(void)
+;./tetris.c:502: static void Collapse(void)
 ;	---------------------------------
 ; Function Collapse
 ; ---------------------------------
@@ -2961,17 +3343,17 @@ _Collapse:
 	ld	hl, #-8
 	add	hl, sp
 	ld	sp, hl
-;./tetris.c:441: while (y >= 0)
+;./tetris.c:506: while (y >= 0)
 	ld	-2 (ix), #0x13
 00110$:
 	bit	7, -2 (ix)
 	jp	nz, 00122$
-;./tetris.c:443: u8 x, full = TRUE;
+;./tetris.c:508: u8 x, full = TRUE;
 	ld	-4 (ix), #0x01
-;./tetris.c:445: for (x = 0; x < 10; x++)
+;./tetris.c:510: for (x = 0; x < 10; x++)
 	ld	-1 (ix), #0x00
 00113$:
-;./tetris.c:447: if (!g_Field[(u8)y * 10 + x])
+;./tetris.c:512: if (!g_Field[(u8)y * 10 + x])
 	ld	a, -2 (ix)
 	ld	-3 (ix), a
 	ld	c, a
@@ -2998,35 +3380,35 @@ _Collapse:
 	ld	a, (hl)
 	or	a, a
 	jr	nz, 00114$
-;./tetris.c:449: full = FALSE;
+;./tetris.c:514: full = FALSE;
 	ld	-4 (ix), #0x00
-;./tetris.c:450: break;
+;./tetris.c:515: break;
 	jp	00103$
 00114$:
-;./tetris.c:445: for (x = 0; x < 10; x++)
+;./tetris.c:510: for (x = 0; x < 10; x++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x0a
 	jr	c, 00113$
 00103$:
-;./tetris.c:453: if (full)
+;./tetris.c:518: if (full)
 	ld	a, -4 (ix)
 	or	a, a
 	jp	z, 00108$
-;./tetris.c:457: for (yy = y; yy > 0; yy--)
+;./tetris.c:522: for (yy = y; yy > 0; yy--)
 	ld	a, -2 (ix)
 	ld	-8 (ix), a
 00118$:
 	xor	a, a
 	sub	a, -8 (ix)
 	jr	nc, 00143$
-;./tetris.c:459: for (x = 0; x < 10; x++)
+;./tetris.c:524: for (x = 0; x < 10; x++)
 	ld	a, -8 (ix)
 	dec	a
 	ld	-7 (ix), a
 	ld	-1 (ix), #0x00
 00115$:
-;./tetris.c:460: g_Field[(u8)yy * 10 + x] = g_Field[(u8)(yy - 1) * 10 + x];
+;./tetris.c:525: g_Field[(u8)yy * 10 + x] = g_Field[(u8)(yy - 1) * 10 + x];
 	ld	a, -8 (ix)
 	ld	c, a
 	add	a, a
@@ -3060,41 +3442,41 @@ _Collapse:
 	ld	h, -5 (ix)
 	ld	a, -3 (ix)
 	ld	(hl), a
-;./tetris.c:459: for (x = 0; x < 10; x++)
+;./tetris.c:524: for (x = 0; x < 10; x++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x0a
 	jr	c, 00115$
-;./tetris.c:457: for (yy = y; yy > 0; yy--)
+;./tetris.c:522: for (yy = y; yy > 0; yy--)
 	ld	a, -7 (ix)
 	ld	-8 (ix), a
 	jp	00118$
-;./tetris.c:462: for (x = 0; x < 10; x++)
+;./tetris.c:527: for (x = 0; x < 10; x++)
 00143$:
 	ld	c, #0x00
 00120$:
-;./tetris.c:463: g_Field[x] = 0;
+;./tetris.c:528: g_Field[x] = 0;
 	ld	l, c
 	ld	h, #0x00
 	ld	de, #_g_Field
 	add	hl, de
 	ld	(hl), #0x00
-;./tetris.c:462: for (x = 0; x < 10; x++)
+;./tetris.c:527: for (x = 0; x < 10; x++)
 	inc	c
 	ld	a, c
 	sub	a, #0x0a
 	jr	c, 00120$
 	jp	00110$
 00108$:
-;./tetris.c:466: y--;
+;./tetris.c:531: y--;
 	dec	-2 (ix)
 	jp	00110$
 00122$:
-;./tetris.c:468: }
+;./tetris.c:533: }
 	ld	sp, ix
 	pop	ix
 	ret
-;./tetris.c:470: static void AddScore(void)
+;./tetris.c:535: static void AddScore(void)
 ;	---------------------------------
 ; Function AddScore
 ; ---------------------------------
@@ -3103,7 +3485,7 @@ _AddScore:
 	ld	ix,	#0
 	add	ix, sp
 	push	af
-;./tetris.c:472: g_Score += (u32)g_Pts[g_ClearN] * (u32)(g_Level + 1);
+;./tetris.c:537: g_Score += (u32)g_Pts[g_ClearN] * (u32)(g_Level + 1);
 	ld	bc, #_g_Pts+0
 	ld	a, (_g_ClearN+0)
 	ld	-2 (ix), a
@@ -3148,13 +3530,13 @@ _AddScore:
 	ld	a, b
 	adc	a, (hl)
 	ld	(hl), a
-;./tetris.c:473: g_Lines = (u16)(g_Lines + g_ClearN);
+;./tetris.c:538: g_Lines = (u16)(g_Lines + g_ClearN);
 	ld	hl, (_g_Lines)
 	pop	bc
 	push	bc
 	add	hl, bc
 	ld	(_g_Lines), hl
-;./tetris.c:474: while ((g_Level < 20) && (g_Lines >= (u16)(g_Level + 1) * 10))
+;./tetris.c:539: while ((g_Level < 20) && (g_Lines >= (u16)(g_Level + 1) * 10))
 00102$:
 	ld	a, (_g_Level+0)
 	sub	a, #0x14
@@ -3174,22 +3556,22 @@ _AddScore:
 	xor	a, a
 	sbc	hl, de
 	jr	c, 00104$
-;./tetris.c:476: g_Level++;
+;./tetris.c:541: g_Level++;
 	ld	hl, #_g_Level
 	inc	(hl)
-;./tetris.c:477: g_Period = Grav(g_Level);
+;./tetris.c:542: g_Period = Grav(g_Level);
 	ld	a, (_g_Level)
 	call	_Grav
 	ld	(#_g_Period), a
 	jp	00102$
 00104$:
-;./tetris.c:479: Hud_Figures();
+;./tetris.c:544: Hud_Figures();
 	call	_Hud_Figures
-;./tetris.c:480: }
+;./tetris.c:545: }
 	ld	sp, ix
 	pop	ix
 	ret
-;./tetris.c:482: static void Piece_Lock(void)
+;./tetris.c:547: static void Piece_Lock(void)
 ;	---------------------------------
 ; Function Piece_Lock
 ; ---------------------------------
@@ -3199,7 +3581,7 @@ _Piece_Lock:
 	add	ix, sp
 	push	af
 	dec	sp
-;./tetris.c:485: const u8* s = g_Shape[g_Kind][g_Rot];
+;./tetris.c:550: const u8* s = g_Shape[g_Kind][g_Rot];
 	ld	bc, #_g_Shape+0
 	ld	a, (_g_Kind)
 	ld	h, #0x00
@@ -3219,10 +3601,10 @@ _Piece_Lock:
 	ld	a, #0x00
 	adc	a, h
 	ld	b, a
-;./tetris.c:487: for (i = 0; i < 4; i++)
+;./tetris.c:552: for (i = 0; i < 4; i++)
 	ld	e, #0x00
 00109$:
-;./tetris.c:489: i8 x = (i8)(g_PX + (i8)s[i * 2]);
+;./tetris.c:554: i8 x = (i8)(g_PX + (i8)s[i * 2]);
 	ld	l, e
 	ld	h, #0x00
 	add	hl, hl
@@ -3234,7 +3616,7 @@ _Piece_Lock:
 	ld	hl, #_g_PX
 	add	a, (hl)
 	ld	-1 (ix), a
-;./tetris.c:490: i8 y = (i8)(g_PY + (i8)s[i * 2 + 1]);
+;./tetris.c:555: i8 y = (i8)(g_PY + (i8)s[i * 2 + 1]);
 	pop	hl
 	push	hl
 	inc	hl
@@ -3243,7 +3625,7 @@ _Piece_Lock:
 	ld	hl, #_g_PY
 	add	a, (hl)
 	ld	d, a
-;./tetris.c:492: if ((x >= 0) && (x < 10) && (y >= 0) && (y < 20))
+;./tetris.c:557: if ((x >= 0) && (x < 10) && (y >= 0) && (y < 20))
 	bit	7, -1 (ix)
 	jr	nz, 00110$
 	ld	a, -1 (ix)
@@ -3256,7 +3638,7 @@ _Piece_Lock:
 	xor	a, #0x80
 	sub	a, #0x94
 	jr	nc, 00110$
-;./tetris.c:493: g_Field[(u8)y * 10 + (u8)x] = (u8)(g_Kind + 1);
+;./tetris.c:558: g_Field[(u8)y * 10 + (u8)x] = (u8)(g_Kind + 1);
 	ld	a, d
 	push	de
 	ld	e, a
@@ -3276,24 +3658,24 @@ _Piece_Lock:
 	inc	a
 	ld	(hl), a
 00110$:
-;./tetris.c:487: for (i = 0; i < 4; i++)
+;./tetris.c:552: for (i = 0; i < 4; i++)
 	inc	e
 	ld	a, e
 	sub	a, #0x04
 	jr	c, 00109$
-;./tetris.c:495: Sfx_Beep(0x220, 8);
+;./tetris.c:560: Sfx_Beep(0x220, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
 	ld	hl, #0x0220
 	call	_Sfx_Beep
-;./tetris.c:496: if (FindLines())
+;./tetris.c:561: if (FindLines())
 	call	_FindLines
 	or	a, a
 	jr	z, 00108$
-;./tetris.c:498: FlashLines();
+;./tetris.c:563: FlashLines();
 	call	_FlashLines
-;./tetris.c:499: g_ClearT = g_Hz50 ? 15 : 18;
+;./tetris.c:564: g_ClearT = g_Hz50 ? 15 : 18;
 	ld	a, (_g_Hz50+0)
 	or	a, a
 	ld	a, #0x0f
@@ -3301,26 +3683,26 @@ _Piece_Lock:
 	ld	a, #0x12
 00114$:
 	ld	(#_g_ClearT), a
-;./tetris.c:500: g_State = ST_CLEAR;
+;./tetris.c:565: g_State = ST_CLEAR;
 	ld	hl, #_g_State
 	ld	(hl), #0x03
-;./tetris.c:501: return;
+;./tetris.c:566: return;
 	jp	00111$
 00108$:
-;./tetris.c:503: Spawn();
+;./tetris.c:568: Spawn();
 	call	_Spawn
 00111$:
-;./tetris.c:504: }
+;./tetris.c:569: }
 	ld	sp, ix
 	pop	ix
 	ret
-;./tetris.c:506: static void MoveX(i8 d)
+;./tetris.c:571: static void MoveX(i8 d)
 ;	---------------------------------
 ; Function MoveX
 ; ---------------------------------
 _MoveX:
 	ld	c, a
-;./tetris.c:508: if (!Fit((i8)(g_PX + d), g_PY, g_Rot))
+;./tetris.c:573: if (!Fit((i8)(g_PX + d), g_PY, g_Rot))
 	ld	a, (_g_PX+0)
 	add	a, c
 	ld	b, a
@@ -3334,30 +3716,30 @@ _MoveX:
 	call	_Fit
 	pop	bc
 	or	a, a
-;./tetris.c:509: return;
+;./tetris.c:574: return;
 	ret	z
-;./tetris.c:510: DrawActive(FALSE);
+;./tetris.c:575: DrawActive(FALSE);
 	push	bc
 	xor	a, a
 	call	_DrawActive
 	pop	bc
-;./tetris.c:511: g_PX = (i8)(g_PX + d);
+;./tetris.c:576: g_PX = (i8)(g_PX + d);
 	ld	hl, #_g_PX
 	ld	a, c
 	add	a, (hl)
 	ld	(hl), a
-;./tetris.c:512: DrawActive(TRUE);
+;./tetris.c:577: DrawActive(TRUE);
 	ld	a, #0x01
 	call	_DrawActive
-;./tetris.c:513: Sfx_Beep(0x140, 4);
+;./tetris.c:578: Sfx_Beep(0x140, 4);
 	ld	a, #0x04
 	push	af
 	inc	sp
 	ld	hl, #0x0140
 	call	_Sfx_Beep
-;./tetris.c:514: }
+;./tetris.c:579: }
 	ret
-;./tetris.c:517: static void Rotate(u8 step)
+;./tetris.c:582: static void Rotate(u8 step)
 ;	---------------------------------
 ; Function Rotate
 ; ---------------------------------
@@ -3367,26 +3749,26 @@ _Rotate:
 	add	ix, sp
 	push	af
 	push	af
-;./tetris.c:519: u8 nrot = (u8)((g_Rot + step) & 3);
+;./tetris.c:584: u8 nrot = (u8)((g_Rot + step) & 3);
 	ld	hl, #_g_Rot
 	add	a, (hl)
 	and	a, #0x03
 	ld	-1 (ix), a
-;./tetris.c:523: test[0] = g_PX;
+;./tetris.c:588: test[0] = g_PX;
 	ld	a, (_g_PX+0)
 	ld	-4 (ix), a
-;./tetris.c:524: test[1] = (i8)(g_PX - 1);
+;./tetris.c:589: test[1] = (i8)(g_PX - 1);
 	ld	a, (_g_PX+0)
 	dec	a
 	ld	-3 (ix), a
-;./tetris.c:525: test[2] = (i8)(g_PX + 1);
+;./tetris.c:590: test[2] = (i8)(g_PX + 1);
 	ld	a, (_g_PX+0)
 	inc	a
 	ld	-2 (ix), a
-;./tetris.c:526: for (i = 0; i < 3; i++)
+;./tetris.c:591: for (i = 0; i < 3; i++)
 	ld	e, #0x00
 00104$:
-;./tetris.c:528: if (Fit(test[i], g_PY, nrot))
+;./tetris.c:593: if (Fit(test[i], g_PY, nrot))
 	push	de
 	ld	d, #0x00
 	ld	hl, #2
@@ -3410,147 +3792,147 @@ _Rotate:
 	pop	bc
 	or	a, a
 	jr	z, 00105$
-;./tetris.c:530: DrawActive(FALSE);
+;./tetris.c:595: DrawActive(FALSE);
 	push	bc
 	xor	a, a
 	call	_DrawActive
 	pop	bc
-;./tetris.c:531: g_PX = test[i];
+;./tetris.c:596: g_PX = test[i];
 	ld	a, (bc)
 	ld	(#_g_PX), a
-;./tetris.c:532: g_Rot = nrot;
+;./tetris.c:597: g_Rot = nrot;
 	ld	a, -1 (ix)
 	ld	(#_g_Rot), a
-;./tetris.c:533: DrawActive(TRUE);
+;./tetris.c:598: DrawActive(TRUE);
 	ld	a, #0x01
 	call	_DrawActive
-;./tetris.c:534: Sfx_Beep(0x0C0, 4);
+;./tetris.c:599: Sfx_Beep(0x0C0, 4);
 	ld	a, #0x04
 	push	af
 	inc	sp
 	ld	hl, #0x00c0
 	call	_Sfx_Beep
-;./tetris.c:535: return;
+;./tetris.c:600: return;
 	jp	00106$
 00105$:
-;./tetris.c:526: for (i = 0; i < 3; i++)
+;./tetris.c:591: for (i = 0; i < 3; i++)
 	inc	e
 	ld	a, e
 	sub	a, #0x03
 	jr	c, 00104$
 00106$:
-;./tetris.c:538: }
+;./tetris.c:603: }
 	ld	sp, ix
 	pop	ix
 	ret
-;./tetris.c:540: static void Shift(void)
+;./tetris.c:605: static void Shift(void)
 ;	---------------------------------
 ; Function Shift
 ; ---------------------------------
 _Shift:
-;./tetris.c:542: if (g_HoldLeft && !g_HoldRight)
+;./tetris.c:607: if (g_HoldLeft && !g_HoldRight)
 	ld	a, (_g_HoldLeft+0)
 	or	a, a
 	jr	z, 00118$
 	ld	a, (_g_HoldRight+0)
 	or	a, a
 	jr	nz, 00118$
-;./tetris.c:544: if (g_EdgeLeft)
+;./tetris.c:609: if (g_EdgeLeft)
 	ld	a, (_g_EdgeLeft+0)
 	or	a, a
 	jr	z, 00105$
-;./tetris.c:546: MoveX(-1);
+;./tetris.c:611: MoveX(-1);
 	ld	a, #0xff
 	call	_MoveX
-;./tetris.c:547: g_Das = g_DasDelay;
+;./tetris.c:612: g_Das = g_DasDelay;
 	ld	a, (_g_DasDelay+0)
 	ld	(#_g_Das), a
 	ret
 00105$:
-;./tetris.c:549: else if (g_Das)
+;./tetris.c:614: else if (g_Das)
 	ld	a, (_g_Das+0)
 	or	a, a
 	jr	z, 00102$
-;./tetris.c:550: g_Das--;
+;./tetris.c:615: g_Das--;
 	ld	hl, #_g_Das
 	dec	(hl)
 	ret
 00102$:
-;./tetris.c:553: MoveX(-1);
+;./tetris.c:618: MoveX(-1);
 	ld	a, #0xff
 	call	_MoveX
-;./tetris.c:554: g_Das = g_DasRate;
+;./tetris.c:619: g_Das = g_DasRate;
 	ld	a, (_g_DasRate+0)
 	ld	(#_g_Das), a
 	ret
 00118$:
-;./tetris.c:557: else if (g_HoldRight && !g_HoldLeft)
+;./tetris.c:622: else if (g_HoldRight && !g_HoldLeft)
 	ld	a, (_g_HoldRight+0)
 	or	a, a
 	jr	z, 00114$
 	ld	a, (_g_HoldLeft+0)
 	or	a, a
 	jr	nz, 00114$
-;./tetris.c:559: if (g_EdgeRight)
+;./tetris.c:624: if (g_EdgeRight)
 	ld	a, (_g_EdgeRight+0)
 	or	a, a
 	jr	z, 00111$
-;./tetris.c:561: MoveX(1);
+;./tetris.c:626: MoveX(1);
 	ld	a, #0x01
 	call	_MoveX
-;./tetris.c:562: g_Das = g_DasDelay;
+;./tetris.c:627: g_Das = g_DasDelay;
 	ld	a, (_g_DasDelay+0)
 	ld	(#_g_Das), a
 	ret
 00111$:
-;./tetris.c:564: else if (g_Das)
+;./tetris.c:629: else if (g_Das)
 	ld	a, (_g_Das+0)
 	or	a, a
 	jr	z, 00108$
-;./tetris.c:565: g_Das--;
+;./tetris.c:630: g_Das--;
 	ld	hl, #_g_Das
 	dec	(hl)
 	ret
 00108$:
-;./tetris.c:568: MoveX(1);
+;./tetris.c:633: MoveX(1);
 	ld	a, #0x01
 	call	_MoveX
-;./tetris.c:569: g_Das = g_DasRate;
+;./tetris.c:634: g_Das = g_DasRate;
 	ld	a, (_g_DasRate+0)
 	ld	(#_g_Das), a
 	ret
 00114$:
-;./tetris.c:573: g_Das = 0;
+;./tetris.c:638: g_Das = 0;
 	xor	a, a
 	ld	(#_g_Das), a
-;./tetris.c:574: }
+;./tetris.c:639: }
 	ret
-;./tetris.c:576: static void Fall(void)
+;./tetris.c:641: static void Fall(void)
 ;	---------------------------------
 ; Function Fall
 ; ---------------------------------
 _Fall:
-;./tetris.c:578: u8 fast = g_Period;
+;./tetris.c:643: u8 fast = g_Period;
 	ld	a, (_g_Period)
 	ld	c, a
 	ld	b, c
-;./tetris.c:580: if (fast > 2)
+;./tetris.c:645: if (fast > 2)
 	ld	a, #0x02
 	sub	a, c
 	jr	nc, 00102$
-;./tetris.c:581: fast = 2;
+;./tetris.c:646: fast = 2;
 	ld	b, #0x02
 00102$:
-;./tetris.c:584: if (g_EdgeDown)
+;./tetris.c:649: if (g_EdgeDown)
 	ld	a, (_g_EdgeDown+0)
 	or	a, a
 	jr	z, 00107$
-;./tetris.c:585: g_Fall = 0;
+;./tetris.c:650: g_Fall = 0;
 	xor	a, a
 	ld	(#_g_Fall), a
 	jp	00108$
 00107$:
-;./tetris.c:586: else if (g_HoldDown && (g_Fall > fast))
+;./tetris.c:651: else if (g_HoldDown && (g_Fall > fast))
 	ld	a, (_g_HoldDown+0)
 	or	a, a
 	jr	z, 00108$
@@ -3558,27 +3940,27 @@ _Fall:
 	ld	hl, #_g_Fall
 	sub	a, (hl)
 	jr	nc, 00108$
-;./tetris.c:587: g_Fall = fast;
+;./tetris.c:652: g_Fall = fast;
 	ld	hl, #_g_Fall
 	ld	(hl), b
 00108$:
-;./tetris.c:588: if (g_Fall)
+;./tetris.c:653: if (g_Fall)
 	ld	a, (_g_Fall+0)
 	or	a, a
 	jr	z, 00110$
-;./tetris.c:589: g_Fall--;
+;./tetris.c:654: g_Fall--;
 	ld	hl, #_g_Fall
 	dec	(hl)
 00110$:
-;./tetris.c:590: if (g_Fall)
+;./tetris.c:655: if (g_Fall)
 	ld	a, (_g_Fall+0)
 	or	a, a
-;./tetris.c:591: return;
+;./tetris.c:656: return;
 	ret	nz
-;./tetris.c:592: g_Fall = g_Period;
+;./tetris.c:657: g_Fall = g_Period;
 	ld	hl, #_g_Fall
 	ld	(hl), c
-;./tetris.c:593: if (Fit(g_PX, (i8)(g_PY + 1), g_Rot))
+;./tetris.c:658: if (Fit(g_PX, (i8)(g_PY + 1), g_Rot))
 	ld	a, (_g_PY+0)
 	inc	a
 	ld	iy, #_g_Rot
@@ -3590,20 +3972,20 @@ _Fall:
 	call	_Fit
 	or	a, a
 	jp	z, _Piece_Lock
-;./tetris.c:595: DrawActive(FALSE);
+;./tetris.c:660: DrawActive(FALSE);
 	xor	a, a
 	call	_DrawActive
-;./tetris.c:596: g_PY++;
+;./tetris.c:661: g_PY++;
 	ld	hl, #_g_PY
 	inc	(hl)
-;./tetris.c:597: DrawActive(TRUE);
+;./tetris.c:662: DrawActive(TRUE);
 	ld	a, #0x01
 	call	_DrawActive
-;./tetris.c:598: if (g_HoldDown)
+;./tetris.c:663: if (g_HoldDown)
 	ld	a, (_g_HoldDown+0)
 	or	a, a
 	ret	z
-;./tetris.c:600: g_Score++;
+;./tetris.c:665: g_Score++;
 	ld	iy, #_g_Score
 	inc	0 (iy)
 	jr	nz, 00184$
@@ -3613,7 +3995,7 @@ _Fall:
 	jr	nz, 00184$
 	inc	3 (iy)
 00184$:
-;./tetris.c:601: Num(LEFT_X, 40, g_Score, 8);
+;./tetris.c:666: Num(LEFT_X, 40, g_Score, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
@@ -3626,10 +4008,10 @@ _Fall:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Num
-;./tetris.c:605: Piece_Lock();
-;./tetris.c:606: }
+;./tetris.c:670: Piece_Lock();
+;./tetris.c:671: }
 	ret
-;./tetris.c:608: static void Title_Decor(void)
+;./tetris.c:673: static void Title_Decor(void)
 ;	---------------------------------
 ; Function Title_Decor
 ; ---------------------------------
@@ -3638,9 +4020,9 @@ _Title_Decor:
 	ld	ix,	#0
 	add	ix, sp
 	push	af
-;./tetris.c:619: for (y = 0; y < 4; y++)
+;./tetris.c:684: for (y = 0; y < 4; y++)
 	ld	c, #0x00
-;./tetris.c:621: for (x = 0; x < 10; x++)
+;./tetris.c:686: for (x = 0; x < 10; x++)
 00116$:
 	ld	b, #0x00
 	ld	l, c
@@ -3650,14 +4032,14 @@ _Title_Decor:
 	add	hl, bc
 	add	hl, hl
 	ld	a, l
-	add	a, #<(_Title_Decor_pile_10000_1056)
+	add	a, #<(_Title_Decor_pile_10000_1079)
 	ld	-2 (ix), a
 	ld	a, h
-	adc	a, #>(_Title_Decor_pile_10000_1056)
+	adc	a, #>(_Title_Decor_pile_10000_1079)
 	ld	-1 (ix), a
 	ld	b, #0x00
 00105$:
-;./tetris.c:623: if (pile[y][x])
+;./tetris.c:688: if (pile[y][x])
 	ld	a, b
 	add	a, -2 (ix)
 	ld	l, a
@@ -3668,7 +4050,7 @@ _Title_Decor:
 	ld	a, d
 	or	a, a
 	jr	z, 00106$
-;./tetris.c:624: Brick(x, (u8)(16 + y), pile[y][x]);
+;./tetris.c:689: Brick(x, (u8)(16 + y), pile[y][x]);
 	ld	a, c
 	add	a, #0x10
 	push	bc
@@ -3679,21 +4061,21 @@ _Title_Decor:
 	call	_Brick
 	pop	bc
 00106$:
-;./tetris.c:621: for (x = 0; x < 10; x++)
+;./tetris.c:686: for (x = 0; x < 10; x++)
 	inc	b
 	ld	a, b
 	sub	a, #0x0a
 	jr	c, 00105$
-;./tetris.c:619: for (y = 0; y < 4; y++)
+;./tetris.c:684: for (y = 0; y < 4; y++)
 	inc	c
 	ld	a, c
 	sub	a, #0x04
 	jr	c, 00116$
-;./tetris.c:627: }
+;./tetris.c:692: }
 	ld	sp, ix
 	pop	ix
 	ret
-_Title_Decor_pile_10000_1056:
+_Title_Decor_pile_10000_1079:
 	.db #0x00	; 0
 	.db #0x00	; 0
 	.db #0x00	; 0
@@ -3734,7 +4116,7 @@ _Title_Decor_pile_10000_1056:
 	.db #0x00	; 0
 	.db #0x04	; 4
 	.db #0x04	; 4
-;./tetris.c:630: static void Level_Draw(void)
+;./tetris.c:695: static void Level_Draw(void)
 ;	---------------------------------
 ; Function Level_Draw
 ; ---------------------------------
@@ -3745,28 +4127,28 @@ _Level_Draw:
 	ld	hl, #-8
 	add	hl, sp
 	ld	sp, hl
-;./tetris.c:633: u8 n = (u8)(g_StartLevel + 1);
+;./tetris.c:698: u8 n = (u8)(g_StartLevel + 1);
 	ld	a, (_g_StartLevel)
 	inc	a
 	ld	d, a
-;./tetris.c:636: b[i++] = '<';
+;./tetris.c:701: b[i++] = '<';
 	ld	-8 (ix), #0x3c
-;./tetris.c:637: b[i++] = ' ';
+;./tetris.c:702: b[i++] = ' ';
 	ld	c, #0x02
 	ld	-7 (ix), #0x20
-;./tetris.c:638: if (n >= 10)
+;./tetris.c:703: if (n >= 10)
 	ld	a, d
 	sub	a, #0x0a
 	jr	c, 00102$
-;./tetris.c:640: b[i++] = '1';
+;./tetris.c:705: b[i++] = '1';
 	ld	c, #0x03
 	ld	-6 (ix), #0x31
-;./tetris.c:641: n -= 10;
+;./tetris.c:706: n -= 10;
 	ld	a, d
 	add	a, #0xf6
 	ld	d, a
 00102$:
-;./tetris.c:643: b[i++] = (c8)('0' + n);
+;./tetris.c:708: b[i++] = (c8)('0' + n);
 	ld	e, c
 	inc	c
 	push	de
@@ -3778,7 +4160,7 @@ _Level_Draw:
 	ld	a, d
 	add	a, #0x30
 	ld	(hl), a
-;./tetris.c:644: b[i++] = ' ';
+;./tetris.c:709: b[i++] = ' ';
 	ld	e, c
 	inc	c
 	ld	d, #0x00
@@ -3786,7 +4168,7 @@ _Level_Draw:
 	add	hl, sp
 	add	hl, de
 	ld	(hl), #0x20
-;./tetris.c:645: b[i++] = '>';
+;./tetris.c:710: b[i++] = '>';
 	ld	e, c
 	inc	c
 	ld	d, #0x00
@@ -3794,14 +4176,14 @@ _Level_Draw:
 	add	hl, sp
 	add	hl, de
 	ld	(hl), #0x3e
-;./tetris.c:646: b[i] = 0;
+;./tetris.c:711: b[i] = 0;
 	ld	e, c
 	ld	d, #0x00
 	ld	hl, #0
 	add	hl, sp
 	add	hl, de
 	ld	(hl), #0x00
-;./tetris.c:647: Fill(LEFT_X, 104, 48, 8, COL_PAGE);
+;./tetris.c:712: Fill(LEFT_X, 104, 48, 8, COL_PAGE);
 	ld	a, #0x01
 	push	af
 	inc	sp
@@ -3812,7 +4194,7 @@ _Level_Draw:
 	ld	de, #0x0068
 	ld	l, #0x0c
 	call	_Fill
-;./tetris.c:648: Text(LEFT_X, 104, b, COL_TEXT);
+;./tetris.c:713: Text(LEFT_X, 104, b, COL_TEXT);
 	ld	a, #0x0f
 	push	af
 	inc	sp
@@ -3824,16 +4206,16 @@ _Level_Draw:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Text
-;./tetris.c:649: }
+;./tetris.c:714: }
 	ld	sp, ix
 	pop	ix
 	ret
-;./tetris.c:651: static void GoTitle(void)
+;./tetris.c:716: static void GoTitle(void)
 ;	---------------------------------
 ; Function GoTitle
 ; ---------------------------------
 _GoTitle:
-;./tetris.c:653: Fill(0, 0, 256, 212, COL_PAGE);
+;./tetris.c:718: Fill(0, 0, 256, 212, COL_PAGE);
 	ld	a, #0x01
 	push	af
 	inc	sp
@@ -3844,13 +4226,13 @@ _GoTitle:
 	ld	de, #0x0000
 	ld	h, l
 	call	_Fill
-;./tetris.c:654: Header();
+;./tetris.c:719: Header();
 	call	_Header
-;./tetris.c:655: Frame();
+;./tetris.c:720: Frame();
 	call	_Frame
-;./tetris.c:656: Title_Decor();
+;./tetris.c:721: Title_Decor();
 	call	_Title_Decor
-;./tetris.c:657: Text(LEFT_X, 28, "RECORDE", COL_DIM);
+;./tetris.c:722: Text(LEFT_X, 28, "RECORDE", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
@@ -3861,7 +4243,7 @@ _GoTitle:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Text
-;./tetris.c:658: Num(LEFT_X, 40, g_Hi, 8);
+;./tetris.c:723: Num(LEFT_X, 40, g_Hi, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
@@ -3874,7 +4256,7 @@ _GoTitle:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Num
-;./tetris.c:659: Text(LEFT_X, 60, "ULTIMO", COL_DIM);
+;./tetris.c:724: Text(LEFT_X, 60, "ULTIMO", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
@@ -3885,7 +4267,7 @@ _GoTitle:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Text
-;./tetris.c:660: Num(LEFT_X, 72, g_Score, 8);
+;./tetris.c:725: Num(LEFT_X, 72, g_Score, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
@@ -3898,7 +4280,7 @@ _GoTitle:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Num
-;./tetris.c:661: Text(LEFT_X, 92, "NIVEL", COL_DIM);
+;./tetris.c:726: Text(LEFT_X, 92, "NIVEL", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
@@ -3909,9 +4291,9 @@ _GoTitle:
 	inc	sp
 	ld	hl, #0x000c
 	call	_Text
-;./tetris.c:662: Level_Draw();
+;./tetris.c:727: Level_Draw();
 	call	_Level_Draw
-;./tetris.c:663: Text(RIGHT_X, 28, "F1 PAUSA", COL_DIM);
+;./tetris.c:728: Text(RIGHT_X, 28, "F1 PAUSA", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
@@ -3922,7 +4304,7 @@ _GoTitle:
 	inc	sp
 	ld	hl, #0x00b6
 	call	_Text
-;./tetris.c:664: Text(RIGHT_X, 44, "M MUSICA", COL_DIM);
+;./tetris.c:729: Text(RIGHT_X, 44, "M MUSICA", COL_DIM);
 	ld	a, #0x0e
 	push	af
 	inc	sp
@@ -3933,7 +4315,7 @@ _GoTitle:
 	inc	sp
 	ld	hl, #0x00b6
 	call	_Text
-;./tetris.c:665: TextC(WELL_CX, 60, "APERTE", COL_DIM, COL_WELL);
+;./tetris.c:730: TextC(WELL_CX, 60, "APERTE", COL_DIM, COL_WELL);
 	ld	hl, #0x20e
 	push	hl
 	ld	hl, #___str_16
@@ -3941,7 +4323,7 @@ _GoTitle:
 	ld	l, #0x3c
 	ld	a, #0x80
 	call	_TextC
-;./tetris.c:666: TextC(WELL_CX, 76, "ESPACO", COL_TEXT, COL_WELL);
+;./tetris.c:731: TextC(WELL_CX, 76, "ESPACO", COL_TEXT, COL_WELL);
 	ld	hl, #0x20f
 	push	hl
 	ld	hl, #___str_17
@@ -3949,18 +4331,18 @@ _GoTitle:
 	ld	l, #0x4c
 	ld	a, #0x80
 	call	_TextC
-;./tetris.c:667: Music_Name();
+;./tetris.c:732: Music_Name();
 	call	_Music_Name
-;./tetris.c:668: g_Tick = 0;
-;./tetris.c:669: g_Paused = 0;
+;./tetris.c:733: g_Tick = 0;
+;./tetris.c:734: g_Paused = 0;
 	xor	a, a
 	ld	(#_g_Tick), a
 	ld	(#_g_Paused), a
-;./tetris.c:670: g_State = ST_TITLE;
+;./tetris.c:735: g_State = ST_TITLE;
 	xor	a, a
 	ld	(#_g_State), a
-;./tetris.c:671: Music_Play();
-;./tetris.c:672: }
+;./tetris.c:736: Music_Play();
+;./tetris.c:737: }
 	jp	_Music_Play
 ___str_11:
 	.ascii "RECORDE"
@@ -3983,19 +4365,19 @@ ___str_16:
 ___str_17:
 	.ascii "ESPACO"
 	.db 0x00
-;./tetris.c:674: static void GoPlay(void)
+;./tetris.c:739: static void GoPlay(void)
 ;	---------------------------------
 ; Function GoPlay
 ; ---------------------------------
 _GoPlay:
-;./tetris.c:678: for (i = 0; i < 200; i++)
+;./tetris.c:743: for (i = 0; i < 200; i++)
 	ld	bc, #0x0000
-00104$:
-;./tetris.c:679: g_Field[i] = 0;
+00105$:
+;./tetris.c:744: g_Field[i] = 0;
 	ld	hl, #_g_Field
 	add	hl, bc
 	ld	(hl), #0x00
-;./tetris.c:678: for (i = 0; i < 200; i++)
+;./tetris.c:743: for (i = 0; i < 200; i++)
 	inc	bc
 	ld	e, c
 	ld	d, b
@@ -4003,33 +4385,55 @@ _GoPlay:
 	sub	a, #0xc8
 	ld	a, d
 	sbc	a, #0x00
-	jr	c, 00104$
-;./tetris.c:680: g_Level = g_StartLevel;
+	jr	c, 00105$
+;./tetris.c:745: g_Level = g_StartLevel;
 	ld	a, (_g_StartLevel+0)
 	ld	(#_g_Level), a
-;./tetris.c:681: g_Lines = 0;
+;./tetris.c:746: g_Lines = 0;
 	ld	hl, #0x0000
 	ld	(_g_Lines), hl
-;./tetris.c:682: g_Score = 0;
+;./tetris.c:747: g_Score = 0;
 	xor	a, a
 	ld	(_g_Score+0), a
 	ld	(_g_Score+1), a
 	ld	(_g_Score+2), a
 	ld	(_g_Score+3), a
-;./tetris.c:683: g_Period = Grav(g_Level);
+;./tetris.c:748: g_Period = Grav(g_Level);
 	ld	a, (_g_Level)
 	call	_Grav
 	ld	(#_g_Period), a
-;./tetris.c:684: g_Last = 7;
+;./tetris.c:749: for (i = 0; i < 7; i++)
+	ld	bc, #_g_Stat+0
+	ld	de, #0x0000
+00107$:
+;./tetris.c:750: g_Stat[i] = 0;
+	ld	l, e
+	ld	h, d
+	add	hl, hl
+	add	hl, bc
+	xor	a, a
+	ld	(hl), a
+	inc	hl
+	ld	(hl), a
+;./tetris.c:749: for (i = 0; i < 7; i++)
+	inc	de
+	ld	l, e
+	ld	h, d
+	ld	a, l
+	sub	a, #0x07
+	ld	a, h
+	sbc	a, #0x00
+	jr	c, 00107$
+;./tetris.c:751: g_Last = 7;
 	ld	hl, #_g_Last
 	ld	(hl), #0x07
-;./tetris.c:685: g_Paused = 0;
+;./tetris.c:752: g_Paused = 0;
 	xor	a, a
 	ld	(#_g_Paused), a
-;./tetris.c:686: g_Next = NextRand();
+;./tetris.c:753: g_Next = NextRand();
 	call	_NextRand
 	ld	(#_g_Next), a
-;./tetris.c:687: Fill(0, 0, 256, 212, COL_PAGE);
+;./tetris.c:754: Fill(0, 0, 256, 212, COL_PAGE);
 	ld	a, #0x01
 	push	af
 	inc	sp
@@ -4040,31 +4444,31 @@ _GoPlay:
 	ld	de, #0x0000
 	ld	h, l
 	call	_Fill
-;./tetris.c:688: Header();
+;./tetris.c:755: Header();
 	call	_Header
-;./tetris.c:689: Frame();
+;./tetris.c:756: Frame();
 	call	_Frame
-;./tetris.c:690: g_State = ST_PLAY;
+;./tetris.c:757: g_State = ST_PLAY;
 	ld	hl, #_g_State
 	ld	(hl), #0x02
-;./tetris.c:691: Spawn();
+;./tetris.c:758: Spawn();
 	call	_Spawn
-;./tetris.c:692: if (g_State != ST_PLAY)
+;./tetris.c:759: if (g_State != ST_PLAY)
 	ld	a, (_g_State)
 	sub	a, #0x02
-;./tetris.c:693: return;
+;./tetris.c:760: return;
 	ret	nz
-;./tetris.c:694: Hud();
+;./tetris.c:761: Hud();
 	call	_Hud
-;./tetris.c:695: Music_Name();
-;./tetris.c:696: }
+;./tetris.c:762: Music_Name();
+;./tetris.c:763: }
 	jp	_Music_Name
-;./tetris.c:698: static void GoOver(void)
+;./tetris.c:765: static void GoOver(void)
 ;	---------------------------------
 ; Function GoOver
 ; ---------------------------------
 _GoOver:
-;./tetris.c:700: u8 record = (g_Score > g_Hi);
+;./tetris.c:767: u8 record = (g_Score > g_Hi);
 	ld	hl, #_g_Hi
 	ld	a, (hl)
 	ld	iy, #_g_Score
@@ -4084,22 +4488,22 @@ _GoOver:
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/device/wavegame.h:70: inline void WaveGame_Fade(u8 sec) { g_PortWaveGame = WAVEGAME_CMD_FADE | (sec & 0b00001111); }
 	ld	a, #0x02
 	out	(_g_PortWaveGame), a
-;./tetris.c:703: g_WaveHold = 0;
-;./tetris.c:704: g_Paused = 0;
+;./tetris.c:770: g_WaveHold = 0;
+;./tetris.c:771: g_Paused = 0;
 	xor	a, a
 	ld	(#_g_WaveHold), a
 	ld	(#_g_Paused), a
-;./tetris.c:705: if (record)
+;./tetris.c:772: if (record)
 	ld	a, c
 	or	a, a
 	jr	z, 00102$
-;./tetris.c:707: g_Hi = g_Score;
+;./tetris.c:774: g_Hi = g_Score;
 	push	bc
 	ld	de, #_g_Hi
 	ld	hl, #_g_Score
 	ld	bc, #4
 	ldir
-;./tetris.c:708: Num(LEFT_X, 72, g_Hi, 8);
+;./tetris.c:775: Num(LEFT_X, 72, g_Hi, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
@@ -4114,7 +4518,7 @@ _GoOver:
 	call	_Num
 	pop	bc
 00102$:
-;./tetris.c:710: Box(WELL_Y + 48, record ? 64 : 36);
+;./tetris.c:777: Box(WELL_Y + 48, record ? 64 : 36);
 	ld	a, c
 	or	a, a
 	ld	l, #0x40
@@ -4124,7 +4528,7 @@ _GoOver:
 	push	bc
 	ld	a, #0x48
 	call	_Box
-;./tetris.c:711: TextC(WELL_CX, WELL_Y + 56, "FIM DE", COL_TEXT, COL_PAGE);
+;./tetris.c:778: TextC(WELL_CX, WELL_Y + 56, "FIM DE", COL_TEXT, COL_PAGE);
 	ld	hl, #0x10f
 	push	hl
 	ld	hl, #___str_18
@@ -4132,7 +4536,7 @@ _GoOver:
 	ld	l, #0x50
 	ld	a, #0x80
 	call	_TextC
-;./tetris.c:712: TextC(WELL_CX, WELL_Y + 68, "JOGO", COL_TEXT, COL_PAGE);
+;./tetris.c:779: TextC(WELL_CX, WELL_Y + 68, "JOGO", COL_TEXT, COL_PAGE);
 	ld	hl, #0x10f
 	push	hl
 	ld	hl, #___str_19
@@ -4141,11 +4545,11 @@ _GoOver:
 	ld	a, #0x80
 	call	_TextC
 	pop	bc
-;./tetris.c:713: if (record)
+;./tetris.c:780: if (record)
 	ld	a, c
 	or	a, a
 	jr	z, 00104$
-;./tetris.c:715: TextC(WELL_CX, WELL_Y + 88, "NOVO", COL_WAVE, COL_PAGE);
+;./tetris.c:782: TextC(WELL_CX, WELL_Y + 88, "NOVO", COL_WAVE, COL_PAGE);
 	ld	hl, #0x104
 	push	hl
 	ld	hl, #___str_20
@@ -4153,7 +4557,7 @@ _GoOver:
 	ld	l, #0x70
 	ld	a, #0x80
 	call	_TextC
-;./tetris.c:716: TextC(WELL_CX, WELL_Y + 100, "RECORDE", COL_WAVE, COL_PAGE);
+;./tetris.c:783: TextC(WELL_CX, WELL_Y + 100, "RECORDE", COL_WAVE, COL_PAGE);
 	ld	hl, #0x104
 	push	hl
 	ld	hl, #___str_21
@@ -4162,7 +4566,7 @@ _GoOver:
 	ld	a, #0x80
 	call	_TextC
 00104$:
-;./tetris.c:718: Fill(0, FOOT_Y, 256, 8, COL_PAGE);
+;./tetris.c:785: Fill(0, FOOT_Y, 256, 8, COL_PAGE);
 	ld	a, #0x01
 	push	af
 	inc	sp
@@ -4173,7 +4577,7 @@ _GoOver:
 	ld	de, #0x00c4
 	ld	h, l
 	call	_Fill
-;./tetris.c:719: TextC(128, FOOT_Y, "ESPACO SEGUE", COL_TEXT, COL_PAGE);
+;./tetris.c:786: TextC(128, FOOT_Y, "ESPACO SEGUE", COL_TEXT, COL_PAGE);
 	ld	hl, #0x10f
 	push	hl
 	ld	hl, #___str_22
@@ -4181,10 +4585,10 @@ _GoOver:
 	ld	l, #0xc4
 	ld	a, #0x80
 	call	_TextC
-;./tetris.c:720: g_State = ST_OVER;
+;./tetris.c:787: g_State = ST_OVER;
 	ld	hl, #_g_State
 	ld	(hl), #0x04
-;./tetris.c:721: }
+;./tetris.c:788: }
 	ret
 ___str_18:
 	.ascii "FIM DE"
@@ -4201,7 +4605,7 @@ ___str_21:
 ___str_22:
 	.ascii "ESPACO SEGUE"
 	.db 0x00
-;./tetris.c:723: static void Input_Read(void)
+;./tetris.c:790: static void Input_Read(void)
 ;	---------------------------------
 ; Function Input_Read
 ; ---------------------------------
@@ -4217,11 +4621,11 @@ _Input_Read:
 	call	_Joystick_Read
 	ld	a, l
 	cpl
-;./tetris.c:726: u8 dir = Joystick_GetDirection(JOY_PORT_1);
+;./tetris.c:793: u8 dir = Joystick_GetDirection(JOY_PORT_1);
 	and	a, #0x0f
 	ld	c, a
 	ld	b, c
-;./tetris.c:727: u8 left = Keyboard_IsKeyPressed(KEY_LEFT) || (dir & JOY_INPUT_DIR_LEFT);
+;./tetris.c:794: u8 left = Keyboard_IsKeyPressed(KEY_LEFT) || (dir & JOY_INPUT_DIR_LEFT);
 	ld	l, #0x08
 	call	_Keyboard_Read
 	ld	a, l
@@ -4236,7 +4640,7 @@ _Input_Read:
 	ld	a, #0x01
 00121$:
 	ld	-11 (ix), a
-;./tetris.c:728: u8 right = Keyboard_IsKeyPressed(KEY_RIGHT) || (dir & JOY_INPUT_DIR_RIGHT);
+;./tetris.c:795: u8 right = Keyboard_IsKeyPressed(KEY_RIGHT) || (dir & JOY_INPUT_DIR_RIGHT);
 	ld	l, #0x08
 	call	_Keyboard_Read
 	ld	a, l
@@ -4253,7 +4657,7 @@ _Input_Read:
 00123$:
 	ld	e, #0x01
 00124$:
-;./tetris.c:729: u8 down = Keyboard_IsKeyPressed(KEY_DOWN) || (dir & JOY_INPUT_DIR_DOWN);
+;./tetris.c:796: u8 down = Keyboard_IsKeyPressed(KEY_DOWN) || (dir & JOY_INPUT_DIR_DOWN);
 	ld	l, #0x08
 	call	_Keyboard_Read
 	ld	a, l
@@ -4268,7 +4672,7 @@ _Input_Read:
 00126$:
 	ld	c, #0x01
 00127$:
-;./tetris.c:730: u8 up = Keyboard_IsKeyPressed(KEY_UP) || (dir & JOY_INPUT_DIR_UP);
+;./tetris.c:797: u8 up = Keyboard_IsKeyPressed(KEY_UP) || (dir & JOY_INPUT_DIR_UP);
 	ld	l, #0x08
 	call	_Keyboard_Read
 	ld	a, l
@@ -4285,7 +4689,7 @@ _Input_Read:
 	ld	l, #0x0f
 	call	_Joystick_Read
 	ld	a, l
-;./tetris.c:731: u8 joy = Joystick_IsButtonPressed(JOY_PORT_1, JOY_INPUT_TRIGGER_A);
+;./tetris.c:798: u8 joy = Joystick_IsButtonPressed(JOY_PORT_1, JOY_INPUT_TRIGGER_A);
 	and	a, #0x10
 	ld	a, #0x01
 	jr	z, 00396$
@@ -4296,14 +4700,14 @@ _Input_Read:
 	ld	l, #0x0f
 	call	_Joystick_Read
 	ld	a, l
-;./tetris.c:732: u8 joy2 = Joystick_IsButtonPressed(JOY_PORT_1, JOY_INPUT_TRIGGER_B);
+;./tetris.c:799: u8 joy2 = Joystick_IsButtonPressed(JOY_PORT_1, JOY_INPUT_TRIGGER_B);
 	and	a, #0x20
 	ld	a, #0x01
 	jr	z, 00398$
 	xor	a, a
 00398$:
 	ld	-8 (ix), a
-;./tetris.c:733: u8 graph = Keyboard_IsKeyPressed(KEY_GRAPH);
+;./tetris.c:800: u8 graph = Keyboard_IsKeyPressed(KEY_GRAPH);
 	ld	l, #0x06
 	call	_Keyboard_Read
 	ld	a, l
@@ -4313,7 +4717,7 @@ _Input_Read:
 	xor	a, a
 00400$:
 	ld	-7 (ix), a
-;./tetris.c:734: u8 space = Keyboard_IsKeyPressed(KEY_SPACE);
+;./tetris.c:801: u8 space = Keyboard_IsKeyPressed(KEY_SPACE);
 	ld	l, #0x08
 	call	_Keyboard_Read
 	ld	a, l
@@ -4323,7 +4727,7 @@ _Input_Read:
 	xor	a, a
 00402$:
 	ld	-6 (ix), a
-;./tetris.c:735: u8 f1 = Keyboard_IsKeyPressed(KEY_F1);
+;./tetris.c:802: u8 f1 = Keyboard_IsKeyPressed(KEY_F1);
 	ld	l, #0x06
 	call	_Keyboard_Read
 	ld	a, l
@@ -4333,7 +4737,7 @@ _Input_Read:
 	xor	a, a
 00404$:
 	ld	-5 (ix), a
-;./tetris.c:736: u8 esc = Keyboard_IsKeyPressed(KEY_ESC);
+;./tetris.c:803: u8 esc = Keyboard_IsKeyPressed(KEY_ESC);
 	ld	l, #0x07
 	call	_Keyboard_Read
 	ld	a, l
@@ -4343,7 +4747,7 @@ _Input_Read:
 	xor	a, a
 00406$:
 	ld	-4 (ix), a
-;./tetris.c:737: u8 m = Keyboard_IsKeyPressed(KEY_M);
+;./tetris.c:804: u8 m = Keyboard_IsKeyPressed(KEY_M);
 	ld	l, #0x04
 	call	_Keyboard_Read
 	ld	a, l
@@ -4353,7 +4757,7 @@ _Input_Read:
 	xor	a, a
 00408$:
 	ld	-3 (ix), a
-;./tetris.c:738: u8 ret = Keyboard_IsKeyPressed(KEY_RETURN);
+;./tetris.c:805: u8 ret = Keyboard_IsKeyPressed(KEY_RETURN);
 	ld	l, #0x07
 	call	_Keyboard_Read
 	ld	a, l
@@ -4363,7 +4767,7 @@ _Input_Read:
 	xor	a, a
 00410$:
 	ld	-2 (ix), a
-;./tetris.c:739: u8 k1 = Keyboard_IsKeyPressed(KEY_1);
+;./tetris.c:806: u8 k1 = Keyboard_IsKeyPressed(KEY_1);
 	ld	l, #0x00
 	call	_Keyboard_Read
 	ld	a, l
@@ -4373,7 +4777,7 @@ _Input_Read:
 	xor	a, a
 00412$:
 	ld	-1 (ix), a
-;./tetris.c:740: u8 k2 = Keyboard_IsKeyPressed(KEY_2);
+;./tetris.c:807: u8 k2 = Keyboard_IsKeyPressed(KEY_2);
 	ld	l, #0x00
 	call	_Keyboard_Read
 	ld	a, l
@@ -4383,7 +4787,7 @@ _Input_Read:
 	xor	a, a
 00414$:
 	ld	d, a
-;./tetris.c:741: u8 k3 = Keyboard_IsKeyPressed(KEY_3);
+;./tetris.c:808: u8 k3 = Keyboard_IsKeyPressed(KEY_3);
 	ld	l, #0x00
 	call	_Keyboard_Read
 	ld	a, l
@@ -4393,20 +4797,20 @@ _Input_Read:
 	xor	a, a
 00416$:
 	ld	b, a
-;./tetris.c:743: g_HoldLeft = left;
+;./tetris.c:810: g_HoldLeft = left;
 	ld	a, -11 (ix)
 	ld	(#_g_HoldLeft), a
-;./tetris.c:744: g_HoldRight = right;
+;./tetris.c:811: g_HoldRight = right;
 	ld	hl, #_g_HoldRight
 	ld	(hl), e
-;./tetris.c:745: g_HoldDown = down;
+;./tetris.c:812: g_HoldDown = down;
 	ld	hl, #_g_HoldDown
 	ld	(hl), c
-;./tetris.c:746: g_EdgeLeft = left && !pLeft;
+;./tetris.c:813: g_EdgeLeft = left && !pLeft;
 	ld	a, -11 (ix)
 	or	a, a
 	jr	z, 00131$
-	ld	a, (_Input_Read_pLeft_10000_1082+0)
+	ld	a, (_Input_Read_pLeft_10000_1106+0)
 	or	a, a
 	jr	z, 00132$
 00131$:
@@ -4416,11 +4820,11 @@ _Input_Read:
 	ld	a, #0x01
 00133$:
 	ld	(#_g_EdgeLeft), a
-;./tetris.c:747: g_EdgeRight = right && !pRight;
+;./tetris.c:814: g_EdgeRight = right && !pRight;
 	ld	a, e
 	or	a, a
 	jr	z, 00134$
-	ld	a, (_Input_Read_pRight_10000_1082+0)
+	ld	a, (_Input_Read_pRight_10000_1106+0)
 	or	a, a
 	jr	z, 00135$
 00134$:
@@ -4430,11 +4834,11 @@ _Input_Read:
 	ld	a, #0x01
 00136$:
 	ld	(#_g_EdgeRight), a
-;./tetris.c:748: g_EdgeDown = down && !pDown;
+;./tetris.c:815: g_EdgeDown = down && !pDown;
 	ld	a, c
 	or	a, a
 	jr	z, 00137$
-	ld	a, (_Input_Read_pDown_10000_1082+0)
+	ld	a, (_Input_Read_pDown_10000_1106+0)
 	or	a, a
 	jr	z, 00138$
 00137$:
@@ -4444,25 +4848,25 @@ _Input_Read:
 	ld	a, #0x01
 00139$:
 	ld	(#_g_EdgeDown), a
-;./tetris.c:749: g_EdgeRot = (up && !pUp) || (space && !pSpace) || (joy && !pJoy);
+;./tetris.c:816: g_EdgeRot = (up && !pUp) || (space && !pSpace) || (joy && !pJoy);
 	ld	a, -10 (ix)
 	or	a, a
 	jr	z, 00148$
-	ld	a, (_Input_Read_pUp_10000_1082+0)
+	ld	a, (_Input_Read_pUp_10000_1106+0)
 	or	a, a
 	jr	z, 00141$
 00148$:
 	ld	a, -6 (ix)
 	or	a, a
 	jr	z, 00145$
-	ld	a, (_Input_Read_pSpace_10000_1082+0)
+	ld	a, (_Input_Read_pSpace_10000_1106+0)
 	or	a, a
 	jr	z, 00141$
 00145$:
 	ld	a, -9 (ix)
 	or	a, a
 	jr	z, 00140$
-	ld	a, (_Input_Read_pJoy_10000_1082+0)
+	ld	a, (_Input_Read_pJoy_10000_1106+0)
 	or	a, a
 	jr	z, 00141$
 00140$:
@@ -4472,18 +4876,18 @@ _Input_Read:
 	ld	a, #0x01
 00142$:
 	ld	(#_g_EdgeRot), a
-;./tetris.c:750: g_EdgeRotL = (graph && !pGraph) || (joy2 && !pJoy2);
+;./tetris.c:817: g_EdgeRotL = (graph && !pGraph) || (joy2 && !pJoy2);
 	ld	a, -7 (ix)
 	or	a, a
 	jr	z, 00160$
-	ld	a, (_Input_Read_pGraph_10000_1082+0)
+	ld	a, (_Input_Read_pGraph_10000_1106+0)
 	or	a, a
 	jr	z, 00156$
 00160$:
 	ld	a, -8 (ix)
 	or	a, a
 	jr	z, 00155$
-	ld	a, (_Input_Read_pJoy2_10000_1082+0)
+	ld	a, (_Input_Read_pJoy2_10000_1106+0)
 	or	a, a
 	jr	z, 00156$
 00155$:
@@ -4493,11 +4897,11 @@ _Input_Read:
 	ld	a, #0x01
 00157$:
 	ld	(#_g_EdgeRotL), a
-;./tetris.c:751: g_EdgeSpace = space && !pSpace;
+;./tetris.c:818: g_EdgeSpace = space && !pSpace;
 	ld	a, -6 (ix)
 	or	a, a
 	jr	z, 00164$
-	ld	a, (_Input_Read_pSpace_10000_1082+0)
+	ld	a, (_Input_Read_pSpace_10000_1106+0)
 	or	a, a
 	jr	z, 00165$
 00164$:
@@ -4507,11 +4911,11 @@ _Input_Read:
 	ld	a, #0x01
 00166$:
 	ld	(#_g_EdgeSpace), a
-;./tetris.c:752: g_EdgeJoy = joy && !pJoy;
+;./tetris.c:819: g_EdgeJoy = joy && !pJoy;
 	ld	a, -9 (ix)
 	or	a, a
 	jr	z, 00167$
-	ld	a, (_Input_Read_pJoy_10000_1082+0)
+	ld	a, (_Input_Read_pJoy_10000_1106+0)
 	or	a, a
 	jr	z, 00168$
 00167$:
@@ -4521,11 +4925,11 @@ _Input_Read:
 	ld	a, #0x01
 00169$:
 	ld	(#_g_EdgeJoy), a
-;./tetris.c:753: g_EdgeF1 = f1 && !pF1;
+;./tetris.c:820: g_EdgeF1 = f1 && !pF1;
 	ld	a, -5 (ix)
 	or	a, a
 	jr	z, 00170$
-	ld	a, (_Input_Read_pF1_10000_1082+0)
+	ld	a, (_Input_Read_pF1_10000_1106+0)
 	or	a, a
 	jr	z, 00171$
 00170$:
@@ -4535,11 +4939,11 @@ _Input_Read:
 	ld	a, #0x01
 00172$:
 	ld	(#_g_EdgeF1), a
-;./tetris.c:754: g_EdgeEsc = esc && !pEsc;
+;./tetris.c:821: g_EdgeEsc = esc && !pEsc;
 	ld	a, -4 (ix)
 	or	a, a
 	jr	z, 00173$
-	ld	a, (_Input_Read_pEsc_10000_1082+0)
+	ld	a, (_Input_Read_pEsc_10000_1106+0)
 	or	a, a
 	jr	z, 00174$
 00173$:
@@ -4549,11 +4953,11 @@ _Input_Read:
 	ld	a, #0x01
 00175$:
 	ld	(#_g_EdgeEsc), a
-;./tetris.c:755: g_EdgeM = m && !pM;
+;./tetris.c:822: g_EdgeM = m && !pM;
 	ld	a, -3 (ix)
 	or	a, a
 	jr	z, 00176$
-	ld	a, (_Input_Read_pM_10000_1082+0)
+	ld	a, (_Input_Read_pM_10000_1106+0)
 	or	a, a
 	jr	z, 00177$
 00176$:
@@ -4563,11 +4967,11 @@ _Input_Read:
 	ld	a, #0x01
 00178$:
 	ld	(#_g_EdgeM), a
-;./tetris.c:756: g_EdgeRet = ret && !pRet;
+;./tetris.c:823: g_EdgeRet = ret && !pRet;
 	ld	a, -2 (ix)
 	or	a, a
 	jr	z, 00179$
-	ld	a, (_Input_Read_pRet_10000_1082+0)
+	ld	a, (_Input_Read_pRet_10000_1106+0)
 	or	a, a
 	jr	z, 00180$
 00179$:
@@ -4577,11 +4981,11 @@ _Input_Read:
 	ld	a, #0x01
 00181$:
 	ld	(#_g_EdgeRet), a
-;./tetris.c:757: g_Edge1 = k1 && !p1;
+;./tetris.c:824: g_Edge1 = k1 && !p1;
 	ld	a, -1 (ix)
 	or	a, a
 	jr	z, 00182$
-	ld	a, (_Input_Read_p1_10000_1082+0)
+	ld	a, (_Input_Read_p1_10000_1106+0)
 	or	a, a
 	jr	z, 00183$
 00182$:
@@ -4591,11 +4995,11 @@ _Input_Read:
 	ld	a, #0x01
 00184$:
 	ld	(#_g_Edge1), a
-;./tetris.c:758: g_Edge2 = k2 && !p2;
+;./tetris.c:825: g_Edge2 = k2 && !p2;
 	ld	a, d
 	or	a, a
 	jr	z, 00185$
-	ld	a, (_Input_Read_p2_10000_1082+0)
+	ld	a, (_Input_Read_p2_10000_1106+0)
 	or	a, a
 	jr	z, 00186$
 00185$:
@@ -4605,11 +5009,11 @@ _Input_Read:
 	ld	a, #0x01
 00187$:
 	ld	(#_g_Edge2), a
-;./tetris.c:759: g_Edge3 = k3 && !p3;
+;./tetris.c:826: g_Edge3 = k3 && !p3;
 	ld	a, b
 	or	a, a
 	jr	z, 00188$
-	ld	a, (_Input_Read_p3_10000_1082+0)
+	ld	a, (_Input_Read_p3_10000_1106+0)
 	or	a, a
 	jr	z, 00189$
 00188$:
@@ -4619,96 +5023,96 @@ _Input_Read:
 	ld	a, #0x01
 00190$:
 	ld	(#_g_Edge3), a
-;./tetris.c:760: pLeft = left;
+;./tetris.c:827: pLeft = left;
 	ld	a, -11 (ix)
-	ld	(#_Input_Read_pLeft_10000_1082), a
-;./tetris.c:761: pRight = right;
-	ld	hl, #_Input_Read_pRight_10000_1082
+	ld	(#_Input_Read_pLeft_10000_1106), a
+;./tetris.c:828: pRight = right;
+	ld	hl, #_Input_Read_pRight_10000_1106
 	ld	(hl), e
-;./tetris.c:762: pDown = down;
-	ld	hl, #_Input_Read_pDown_10000_1082
+;./tetris.c:829: pDown = down;
+	ld	hl, #_Input_Read_pDown_10000_1106
 	ld	(hl), c
-;./tetris.c:763: pUp = up;
+;./tetris.c:830: pUp = up;
 	ld	a, -10 (ix)
-	ld	(#_Input_Read_pUp_10000_1082), a
-;./tetris.c:764: pJoy = joy;
+	ld	(#_Input_Read_pUp_10000_1106), a
+;./tetris.c:831: pJoy = joy;
 	ld	a, -9 (ix)
-	ld	(#_Input_Read_pJoy_10000_1082), a
-;./tetris.c:765: pJoy2 = joy2;
+	ld	(#_Input_Read_pJoy_10000_1106), a
+;./tetris.c:832: pJoy2 = joy2;
 	ld	a, -8 (ix)
-	ld	(#_Input_Read_pJoy2_10000_1082), a
-;./tetris.c:766: pGraph = graph;
+	ld	(#_Input_Read_pJoy2_10000_1106), a
+;./tetris.c:833: pGraph = graph;
 	ld	a, -7 (ix)
-	ld	(#_Input_Read_pGraph_10000_1082), a
-;./tetris.c:767: pSpace = space;
+	ld	(#_Input_Read_pGraph_10000_1106), a
+;./tetris.c:834: pSpace = space;
 	ld	a, -6 (ix)
-	ld	(#_Input_Read_pSpace_10000_1082), a
-;./tetris.c:768: pF1 = f1;
+	ld	(#_Input_Read_pSpace_10000_1106), a
+;./tetris.c:835: pF1 = f1;
 	ld	a, -5 (ix)
-	ld	(#_Input_Read_pF1_10000_1082), a
-;./tetris.c:769: pEsc = esc;
+	ld	(#_Input_Read_pF1_10000_1106), a
+;./tetris.c:836: pEsc = esc;
 	ld	a, -4 (ix)
-	ld	(#_Input_Read_pEsc_10000_1082), a
-;./tetris.c:770: pM = m;
+	ld	(#_Input_Read_pEsc_10000_1106), a
+;./tetris.c:837: pM = m;
 	ld	a, -3 (ix)
-	ld	(#_Input_Read_pM_10000_1082), a
-;./tetris.c:771: pRet = ret;
+	ld	(#_Input_Read_pM_10000_1106), a
+;./tetris.c:838: pRet = ret;
 	ld	a, -2 (ix)
-	ld	(#_Input_Read_pRet_10000_1082), a
-;./tetris.c:772: p1 = k1;
+	ld	(#_Input_Read_pRet_10000_1106), a
+;./tetris.c:839: p1 = k1;
 	ld	a, -1 (ix)
-	ld	(#_Input_Read_p1_10000_1082), a
-;./tetris.c:773: p2 = k2;
-	ld	hl, #_Input_Read_p2_10000_1082
+	ld	(#_Input_Read_p1_10000_1106), a
+;./tetris.c:840: p2 = k2;
+	ld	hl, #_Input_Read_p2_10000_1106
 	ld	(hl), d
-;./tetris.c:774: p3 = k3;
-	ld	hl, #_Input_Read_p3_10000_1082
+;./tetris.c:841: p3 = k3;
+	ld	hl, #_Input_Read_p3_10000_1106
 	ld	(hl), b
-;./tetris.c:775: }
+;./tetris.c:842: }
 	ld	sp, ix
 	pop	ix
 	ret
-;./tetris.c:777: static void Play_Keys(void)
+;./tetris.c:844: static void Play_Keys(void)
 ;	---------------------------------
 ; Function Play_Keys
 ; ---------------------------------
 _Play_Keys:
-;./tetris.c:779: if (g_EdgeEsc)
+;./tetris.c:846: if (g_EdgeEsc)
 	ld	a, (_g_EdgeEsc+0)
 	or	a, a
-;./tetris.c:781: GoTitle();
-;./tetris.c:782: return;
+;./tetris.c:848: GoTitle();
+;./tetris.c:849: return;
 	jp	nz, _GoTitle
-;./tetris.c:784: if (g_EdgeF1)
+;./tetris.c:851: if (g_EdgeF1)
 	ld	a, (_g_EdgeF1+0)
 	or	a, a
 	jr	z, 00114$
-;./tetris.c:786: g_Paused = !g_Paused;
+;./tetris.c:853: g_Paused = !g_Paused;
 	ld	a, (_g_Paused+0)
 	sub	a, #0x01
 	ld	a, #0x00
 	rla
 	ld	(#_g_Paused), a
-;./tetris.c:787: if (g_Paused)
+;./tetris.c:854: if (g_Paused)
 	ld	a, (_g_Paused+0)
 	or	a, a
 	jr	z, 00111$
-;./tetris.c:789: if (!g_WaveHold)
+;./tetris.c:856: if (!g_WaveHold)
 	ld	a, (_g_WaveHold+0)
 	or	a, a
 	jr	nz, 00104$
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/device/wavegame.h:96: inline void WaveGame_Pause() { g_PortWaveGame = WAVEGAME_CMD_TOGGLE_PAUSE; }
 	ld	a, #0xc0
 	out	(_g_PortWaveGame), a
-;./tetris.c:792: g_WaveHold = 1;
+;./tetris.c:859: g_WaveHold = 1;
 	ld	hl, #_g_WaveHold
 	ld	(hl), #0x01
 00104$:
-;./tetris.c:794: Box(WELL_Y + 64, 28);
+;./tetris.c:861: Box(WELL_Y + 64, 28);
 	ld	l, #0x1c
 	ld	a, #0x58
 	call	_Box
-;./tetris.c:795: TextC(WELL_CX, WELL_Y + 74, "PAUSA", COL_TEXT, COL_PAGE);
+;./tetris.c:862: TextC(WELL_CX, WELL_Y + 74, "PAUSA", COL_TEXT, COL_PAGE);
 	ld	hl, #0x10f
 	push	hl
 	ld	hl, #___str_23
@@ -4718,63 +5122,63 @@ _Play_Keys:
 	call	_TextC
 	jp	00114$
 00111$:
-;./tetris.c:799: if (g_WaveHold)
+;./tetris.c:866: if (g_WaveHold)
 	ld	a, (_g_WaveHold+0)
 	or	a, a
 	jr	z, 00106$
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/device/wavegame.h:96: inline void WaveGame_Pause() { g_PortWaveGame = WAVEGAME_CMD_TOGGLE_PAUSE; }
 	ld	a, #0xc0
 	out	(_g_PortWaveGame), a
-;./tetris.c:802: g_WaveHold = 0;
+;./tetris.c:869: g_WaveHold = 0;
 	xor	a, a
 	ld	(#_g_WaveHold), a
 00106$:
-;./tetris.c:805: Field_Paint();
+;./tetris.c:872: Field_Paint();
 	call	_Field_Paint
-;./tetris.c:806: if (g_State == ST_CLEAR)
+;./tetris.c:873: if (g_State == ST_CLEAR)
 	ld	a, (_g_State)
 	sub	a, #0x03
 	jr	nz, 00108$
-;./tetris.c:807: FlashLines();
+;./tetris.c:874: FlashLines();
 	call	_FlashLines
 	jp	00114$
 00108$:
-;./tetris.c:809: DrawActive(TRUE);
+;./tetris.c:876: DrawActive(TRUE);
 	ld	a, #0x01
 	call	_DrawActive
 00114$:
-;./tetris.c:812: if (g_Edge1)
+;./tetris.c:879: if (g_Edge1)
 	ld	a, (_g_Edge1+0)
 	or	a, a
 	jr	z, 00124$
-;./tetris.c:813: SelectSong(0);
+;./tetris.c:880: SelectSong(0);
 	xor	a, a
 	call	_SelectSong
 	jp	00125$
 00124$:
-;./tetris.c:814: else if (g_Edge2)
+;./tetris.c:881: else if (g_Edge2)
 	ld	a, (_g_Edge2+0)
 	or	a, a
 	jr	z, 00121$
-;./tetris.c:815: SelectSong(1);
+;./tetris.c:882: SelectSong(1);
 	ld	a, #0x01
 	call	_SelectSong
 	jp	00125$
 00121$:
-;./tetris.c:816: else if (g_Edge3)
+;./tetris.c:883: else if (g_Edge3)
 	ld	a, (_g_Edge3+0)
 	or	a, a
 	jr	z, 00118$
-;./tetris.c:817: SelectSong(2);
+;./tetris.c:884: SelectSong(2);
 	ld	a, #0x02
 	call	_SelectSong
 	jp	00125$
 00118$:
-;./tetris.c:818: else if (g_EdgeM)
+;./tetris.c:885: else if (g_EdgeM)
 	ld	a, (_g_EdgeM+0)
 	or	a, a
 	jr	z, 00125$
-;./tetris.c:819: SelectSong((u8)((g_Song + 1) % 3));
+;./tetris.c:886: SelectSong((u8)((g_Song + 1) % 3));
 	ld	a, (_g_Song)
 	ld	h, #0x00
 	ld	l, a
@@ -4784,7 +5188,7 @@ _Play_Keys:
 	ld	a, e
 	call	_SelectSong
 00125$:
-;./tetris.c:820: if (g_Edge1 || g_Edge2 || g_Edge3 || g_EdgeM)
+;./tetris.c:887: if (g_Edge1 || g_Edge2 || g_Edge3 || g_EdgeM)
 	ld	a, (_g_Edge1+0)
 	or	a, a
 	jp	nz, _Music_Name
@@ -4796,64 +5200,64 @@ _Play_Keys:
 	jp	nz, _Music_Name
 	ld	a, (_g_EdgeM+0)
 	or	a, a
-;./tetris.c:821: Music_Name();
+;./tetris.c:888: Music_Name();
 	jp	nz, _Music_Name
-;./tetris.c:822: }
+;./tetris.c:889: }
 	ret
 ___str_23:
 	.ascii "PAUSA"
 	.db 0x00
-;./tetris.c:824: static void Title_Frame(void)
+;./tetris.c:891: static void Title_Frame(void)
 ;	---------------------------------
 ; Function Title_Frame
 ; ---------------------------------
 _Title_Frame:
 	dec	sp
-;./tetris.c:826: u8 redraw = FALSE;
+;./tetris.c:893: u8 redraw = FALSE;
 	ld	iy, #0
 	add	iy, sp
 	ld	0 (iy), #0x00
-;./tetris.c:828: if (g_Edge1)
+;./tetris.c:895: if (g_Edge1)
 	ld	a, (_g_Edge1+0)
 	or	a, a
 	jr	z, 00102$
-;./tetris.c:830: SelectSong(0);
+;./tetris.c:897: SelectSong(0);
 	xor	a, a
 	call	_SelectSong
-;./tetris.c:831: redraw = TRUE;
+;./tetris.c:898: redraw = TRUE;
 	ld	iy, #0
 	add	iy, sp
 	ld	0 (iy), #0x01
 00102$:
-;./tetris.c:833: if (g_Edge2)
+;./tetris.c:900: if (g_Edge2)
 	ld	a, (_g_Edge2+0)
 	or	a, a
 	jr	z, 00104$
-;./tetris.c:835: SelectSong(1);
+;./tetris.c:902: SelectSong(1);
 	ld	a, #0x01
 	call	_SelectSong
-;./tetris.c:836: redraw = TRUE;
+;./tetris.c:903: redraw = TRUE;
 	ld	iy, #0
 	add	iy, sp
 	ld	0 (iy), #0x01
 00104$:
-;./tetris.c:838: if (g_Edge3)
+;./tetris.c:905: if (g_Edge3)
 	ld	a, (_g_Edge3+0)
 	or	a, a
 	jr	z, 00106$
-;./tetris.c:840: SelectSong(2);
+;./tetris.c:907: SelectSong(2);
 	ld	a, #0x02
 	call	_SelectSong
-;./tetris.c:841: redraw = TRUE;
+;./tetris.c:908: redraw = TRUE;
 	ld	iy, #0
 	add	iy, sp
 	ld	0 (iy), #0x01
 00106$:
-;./tetris.c:843: if (g_EdgeM)
+;./tetris.c:910: if (g_EdgeM)
 	ld	a, (_g_EdgeM+0)
 	or	a, a
 	jr	z, 00108$
-;./tetris.c:845: SelectSong((u8)((g_Song + 1) % 3));
+;./tetris.c:912: SelectSong((u8)((g_Song + 1) % 3));
 	ld	a, (_g_Song)
 	ld	h, #0x00
 	ld	l, a
@@ -4862,33 +5266,33 @@ _Title_Frame:
 	call	__modsint
 	ld	a, e
 	call	_SelectSong
-;./tetris.c:846: redraw = TRUE;
+;./tetris.c:913: redraw = TRUE;
 	ld	iy, #0
 	add	iy, sp
 	ld	0 (iy), #0x01
 00108$:
-;./tetris.c:848: if (redraw)
+;./tetris.c:915: if (redraw)
 	ld	hl, #0
 	add	hl, sp
 	ld	a, (hl)
 	or	a, a
 	jr	z, 00110$
-;./tetris.c:849: Music_Name();
+;./tetris.c:916: Music_Name();
 	call	_Music_Name
 00110$:
-;./tetris.c:850: if (g_EdgeLeft && g_StartLevel)
+;./tetris.c:917: if (g_EdgeLeft && g_StartLevel)
 	ld	a, (_g_EdgeLeft+0)
 	or	a, a
 	jr	z, 00115$
 	ld	a, (_g_StartLevel+0)
 	or	a, a
 	jr	z, 00115$
-;./tetris.c:852: g_StartLevel--;
+;./tetris.c:919: g_StartLevel--;
 	ld	hl, #_g_StartLevel
 	dec	(hl)
-;./tetris.c:853: Level_Draw();
+;./tetris.c:920: Level_Draw();
 	call	_Level_Draw
-;./tetris.c:854: Sfx_Beep(0x140, 4);
+;./tetris.c:921: Sfx_Beep(0x140, 4);
 	ld	a, #0x04
 	push	af
 	inc	sp
@@ -4896,37 +5300,37 @@ _Title_Frame:
 	call	_Sfx_Beep
 	jp	00116$
 00115$:
-;./tetris.c:856: else if (g_EdgeRight && (g_StartLevel < 9))
+;./tetris.c:923: else if (g_EdgeRight && (g_StartLevel < 9))
 	ld	a, (_g_EdgeRight+0)
 	or	a, a
 	jr	z, 00116$
 	ld	a, (_g_StartLevel+0)
 	sub	a, #0x09
 	jr	nc, 00116$
-;./tetris.c:858: g_StartLevel++;
+;./tetris.c:925: g_StartLevel++;
 	ld	hl, #_g_StartLevel
 	inc	(hl)
-;./tetris.c:859: Level_Draw();
+;./tetris.c:926: Level_Draw();
 	call	_Level_Draw
-;./tetris.c:860: Sfx_Beep(0x140, 4);
+;./tetris.c:927: Sfx_Beep(0x140, 4);
 	ld	a, #0x04
 	push	af
 	inc	sp
 	ld	hl, #0x0140
 	call	_Sfx_Beep
 00116$:
-;./tetris.c:863: g_Tick++;
+;./tetris.c:930: g_Tick++;
 	ld	hl, #_g_Tick
 	inc	(hl)
-;./tetris.c:864: if (!(g_Tick & 31))
+;./tetris.c:931: if (!(g_Tick & 31))
 	ld	a, (_g_Tick)
 	ld	c, a
 	and	a, #0x1f
 	jr	nz, 00122$
-;./tetris.c:866: if (g_Tick & 32)
+;./tetris.c:933: if (g_Tick & 32)
 	bit	5, c
 	jr	z, 00119$
-;./tetris.c:867: Fill(WELL_CX - 24, 76, 48, 8, COL_WELL);
+;./tetris.c:934: Fill(WELL_CX - 24, 76, 48, 8, COL_WELL);
 	ld	a, #0x02
 	push	af
 	inc	sp
@@ -4939,7 +5343,7 @@ _Title_Frame:
 	call	_Fill
 	jp	00122$
 00119$:
-;./tetris.c:869: TextC(WELL_CX, 76, "ESPACO", COL_TEXT, COL_WELL);
+;./tetris.c:936: TextC(WELL_CX, 76, "ESPACO", COL_TEXT, COL_WELL);
 	ld	hl, #0x20f
 	push	hl
 	ld	hl, #___str_24
@@ -4948,7 +5352,7 @@ _Title_Frame:
 	ld	a, #0x80
 	call	_TextC
 00122$:
-;./tetris.c:871: if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet)
+;./tetris.c:938: if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet)
 	ld	a, (_g_EdgeSpace+0)
 	or	a, a
 	jr	nz, 00123$
@@ -4959,93 +5363,93 @@ _Title_Frame:
 	or	a, a
 	jr	z, 00127$
 00123$:
-;./tetris.c:872: GoPlay();
+;./tetris.c:939: GoPlay();
 	inc	sp
 	jp	_GoPlay
 00127$:
-;./tetris.c:873: }
+;./tetris.c:940: }
 	inc	sp
 	ret
 ___str_24:
 	.ascii "ESPACO"
 	.db 0x00
-;./tetris.c:875: static void Play_Frame(void)
+;./tetris.c:942: static void Play_Frame(void)
 ;	---------------------------------
 ; Function Play_Frame
 ; ---------------------------------
 _Play_Frame:
-;./tetris.c:877: Play_Keys();
+;./tetris.c:944: Play_Keys();
 	call	_Play_Keys
-;./tetris.c:878: if ((g_State != ST_PLAY) || g_Paused)
+;./tetris.c:945: if ((g_State != ST_PLAY) || g_Paused)
 	ld	a, (_g_State)
 	sub	a, #0x02
 	ret	nz
 	ld	a, (_g_Paused+0)
 	or	a, a
-;./tetris.c:879: return;
+;./tetris.c:946: return;
 	ret	nz
-;./tetris.c:880: if (g_EdgeRot)
+;./tetris.c:947: if (g_EdgeRot)
 	ld	a, (_g_EdgeRot+0)
 	or	a, a
 	jr	z, 00107$
-;./tetris.c:881: Rotate(1);
+;./tetris.c:948: Rotate(1);
 	ld	a, #0x01
 	call	_Rotate
 	jp	00108$
 00107$:
-;./tetris.c:882: else if (g_EdgeRotL)
+;./tetris.c:949: else if (g_EdgeRotL)
 	ld	a, (_g_EdgeRotL+0)
 	or	a, a
 	jr	z, 00108$
-;./tetris.c:883: Rotate(3);
+;./tetris.c:950: Rotate(3);
 	ld	a, #0x03
 	call	_Rotate
 00108$:
-;./tetris.c:884: Shift();
+;./tetris.c:951: Shift();
 	call	_Shift
-;./tetris.c:885: Fall();
-;./tetris.c:886: }
+;./tetris.c:952: Fall();
+;./tetris.c:953: }
 	jp	_Fall
-;./tetris.c:888: static void Clear_Frame(void)
+;./tetris.c:955: static void Clear_Frame(void)
 ;	---------------------------------
 ; Function Clear_Frame
 ; ---------------------------------
 _Clear_Frame:
-;./tetris.c:890: Play_Keys();
+;./tetris.c:957: Play_Keys();
 	call	_Play_Keys
-;./tetris.c:891: if ((g_State != ST_CLEAR) || g_Paused)
+;./tetris.c:958: if ((g_State != ST_CLEAR) || g_Paused)
 	ld	a, (_g_State)
 	sub	a, #0x03
 	ret	nz
 	ld	a, (_g_Paused+0)
 	or	a, a
-;./tetris.c:892: return;
+;./tetris.c:959: return;
 	ret	nz
-;./tetris.c:893: if (g_ClearT)
+;./tetris.c:960: if (g_ClearT)
 	ld	a, (_g_ClearT+0)
 	or	a, a
 	jr	z, 00105$
-;./tetris.c:895: g_ClearT--;
+;./tetris.c:962: g_ClearT--;
 	ld	hl, #_g_ClearT
 	dec	(hl)
-;./tetris.c:896: return;
+;./tetris.c:963: return;
 	ret
 00105$:
-;./tetris.c:898: Collapse();
+;./tetris.c:965: Collapse();
 	call	_Collapse
-;./tetris.c:899: AddScore();
+;./tetris.c:966: AddScore();
 	call	_AddScore
-;./tetris.c:900: Field_Paint();
+;./tetris.c:967: Field_Paint();
 	call	_Field_Paint
-;./tetris.c:901: Spawn();
-;./tetris.c:902: }
+;./tetris.c:968: Spawn();
+;./tetris.c:969: }
 	jp	_Spawn
-;./tetris.c:904: static void Over_Frame(void)
+;./tetris.c:971: static void Over_Frame(void)
 ;	---------------------------------
 ; Function Over_Frame
 ; ---------------------------------
 _Over_Frame:
-;./tetris.c:906: if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet || g_EdgeEsc)
+;./tetris.c:973: if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet || g_EdgeEsc)
 	ld	a, (_g_EdgeSpace+0)
 	or	a, a
 	jp	nz, _GoTitle
@@ -5057,86 +5461,86 @@ _Over_Frame:
 	jp	nz, _GoTitle
 	ld	a, (_g_EdgeEsc+0)
 	or	a, a
-;./tetris.c:907: GoTitle();
+;./tetris.c:974: GoTitle();
 	jp	nz, _GoTitle
-;./tetris.c:908: }
+;./tetris.c:975: }
 	ret
-;./tetris.c:910: static void Palette(void)
+;./tetris.c:977: static void Palette(void)
 ;	---------------------------------
 ; Function Palette
 ; ---------------------------------
 _Palette:
-;./tetris.c:912: VDP_SetPaletteEntry(0, RGB16(0, 0, 0));
+;./tetris.c:979: VDP_SetPaletteEntry(0, RGB16(0, 0, 0));
 	ld	de, #0x0000
 	xor	a, a
 	call	_VDP_SetPaletteEntry
-;./tetris.c:913: VDP_SetPaletteEntry(1, RGB16(0, 0, 2));
+;./tetris.c:980: VDP_SetPaletteEntry(1, RGB16(0, 0, 2));
 	ld	de, #0x0002
 	ld	a, #0x01
 	call	_VDP_SetPaletteEntry
-;./tetris.c:914: VDP_SetPaletteEntry(2, RGB16(0, 0, 1));
+;./tetris.c:981: VDP_SetPaletteEntry(2, RGB16(0, 0, 1));
 	ld	de, #0x0001
 	ld	a, #0x02
 	call	_VDP_SetPaletteEntry
-;./tetris.c:915: VDP_SetPaletteEntry(3, RGB16(5, 5, 6));
+;./tetris.c:982: VDP_SetPaletteEntry(3, RGB16(5, 5, 6));
 	ld	de, #0x0556
 	ld	a, #0x03
 	call	_VDP_SetPaletteEntry
-;./tetris.c:916: VDP_SetPaletteEntry(4, RGB16(1, 6, 7));
+;./tetris.c:983: VDP_SetPaletteEntry(4, RGB16(1, 6, 7));
 	ld	de, #0x0617
 	ld	a, #0x04
 	call	_VDP_SetPaletteEntry
-;./tetris.c:917: VDP_SetPaletteEntry(5, RGB16(7, 7, 0));
+;./tetris.c:984: VDP_SetPaletteEntry(5, RGB16(7, 7, 0));
 	ld	de, #0x0770
 	ld	a, #0x05
 	call	_VDP_SetPaletteEntry
-;./tetris.c:918: VDP_SetPaletteEntry(6, RGB16(5, 0, 6));
+;./tetris.c:985: VDP_SetPaletteEntry(6, RGB16(5, 0, 6));
 	ld	de, #0x0056
 	ld	a, #0x06
 	call	_VDP_SetPaletteEntry
-;./tetris.c:919: VDP_SetPaletteEntry(7, RGB16(0, 6, 1));
+;./tetris.c:986: VDP_SetPaletteEntry(7, RGB16(0, 6, 1));
 	ld	de, #0x0601
 	ld	a, #0x07
 	call	_VDP_SetPaletteEntry
-;./tetris.c:920: VDP_SetPaletteEntry(8, RGB16(7, 0, 0));
+;./tetris.c:987: VDP_SetPaletteEntry(8, RGB16(7, 0, 0));
 	ld	de, #0x0070
 	ld	a, #0x08
 	call	_VDP_SetPaletteEntry
-;./tetris.c:921: VDP_SetPaletteEntry(9, RGB16(1, 2, 7));
+;./tetris.c:988: VDP_SetPaletteEntry(9, RGB16(1, 2, 7));
 	ld	de, #0x0217
 	ld	a, #0x09
 	call	_VDP_SetPaletteEntry
-;./tetris.c:922: VDP_SetPaletteEntry(10, RGB16(7, 3, 0));
+;./tetris.c:989: VDP_SetPaletteEntry(10, RGB16(7, 3, 0));
 	ld	de, #0x0370
 	ld	a, #0x0a
 	call	_VDP_SetPaletteEntry
-;./tetris.c:923: VDP_SetPaletteEntry(11, RGB16(7, 7, 7));
+;./tetris.c:990: VDP_SetPaletteEntry(11, RGB16(7, 7, 7));
 	ld	de, #0x0777
 	ld	a, #0x0b
 	call	_VDP_SetPaletteEntry
-;./tetris.c:924: VDP_SetPaletteEntry(12, RGB16(1, 1, 3));
+;./tetris.c:991: VDP_SetPaletteEntry(12, RGB16(1, 1, 3));
 	ld	de, #0x0113
 	ld	a, #0x0c
 	call	_VDP_SetPaletteEntry
-;./tetris.c:925: VDP_SetPaletteEntry(13, RGB16(6, 6, 2));
+;./tetris.c:992: VDP_SetPaletteEntry(13, RGB16(6, 6, 2));
 	ld	de, #0x0662
 	ld	a, #0x0d
 	call	_VDP_SetPaletteEntry
-;./tetris.c:926: VDP_SetPaletteEntry(14, RGB16(3, 3, 5));
+;./tetris.c:993: VDP_SetPaletteEntry(14, RGB16(3, 3, 5));
 	ld	de, #0x0335
 	ld	a, #0x0e
 	call	_VDP_SetPaletteEntry
-;./tetris.c:927: VDP_SetPaletteEntry(15, RGB16(7, 7, 7));
+;./tetris.c:994: VDP_SetPaletteEntry(15, RGB16(7, 7, 7));
 	ld	de, #0x0777
 	ld	a, #0x0f
-;./tetris.c:928: }
+;./tetris.c:995: }
 	jp	_VDP_SetPaletteEntry
-;./tetris.c:930: void main(void)
+;./tetris.c:997: void main(void)
 ;	---------------------------------
 ; Function main
 ; ---------------------------------
 _main::
-;./tetris.c:932: VDP_SetMode(VDP_MODE_SCREEN5);
+;./tetris.c:999: VDP_SetMode(VDP_MODE_SCREEN5);
 	ld	a, #0x06
 	call	_VDP_SetMode
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:750: inline void VDP_EnableSprite(u8 enable) { VDP_RegWriteBakMask(8, (u8)~R08_SPD, !enable ? R08_SPD : 0); }
@@ -5150,9 +5554,9 @@ _main::
 	ld	l, #0x00
 	ld	a, #0x07
 	call	_VDP_RegWrite
-;./tetris.c:935: VDP_ClearVRAM();
+;./tetris.c:1002: VDP_ClearVRAM();
 	call	_VDP_ClearVRAM
-;./tetris.c:936: Palette();
+;./tetris.c:1003: Palette();
 	call	_Palette
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:710: inline void VDP_EnableDisplay(bool enable) { VDP_RegWriteBakMask(1, (u8)~R01_BL, enable ? R01_BL : 0); }
 	ld	a, #0x40
@@ -5161,13 +5565,13 @@ _main::
 	ld	l, #0xbf
 	ld	a, #0x01
 	call	_VDP_RegWriteBakMask
-;./tetris.c:938: Print_SetBitmapFont(g_Font_Carwar);
+;./tetris.c:1005: Print_SetBitmapFont(g_Font_Carwar);
 	ld	hl, #_g_Font_Carwar
 	call	_Print_SetBitmapFont
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.h:69: inline void BIOS_SetKeyClick(bool enable) { g_CLIKSW = enable; }
 	xor	a, a
 	ld	(#_g_CLIKSW), a
-;./tetris.c:940: Psg_Silence();
+;./tetris.c:1007: Psg_Silence();
 	call	_Psg_Silence
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.h:190: inline u8 Sys_GetBIOSInfo() { return g_BASRVN[0]; }
 	ld	a, (#_g_BASRVN + 0)
@@ -5180,7 +5584,7 @@ _main::
 	xor	a, a
 00182$:
 	ld	(#_g_Hz50), a
-;./tetris.c:942: g_DasDelay = g_Hz50 ? 10 : 12;
+;./tetris.c:1009: g_DasDelay = g_Hz50 ? 10 : 12;
 	ld	a, (_g_Hz50+0)
 	or	a, a
 	ld	a, #0x0a
@@ -5188,7 +5592,7 @@ _main::
 	ld	a, #0x0c
 00128$:
 	ld	(#_g_DasDelay), a
-;./tetris.c:943: g_DasRate = g_Hz50 ? 2 : 3;
+;./tetris.c:1010: g_DasRate = g_Hz50 ? 2 : 3;
 	ld	a, (_g_Hz50+0)
 	or	a, a
 	ld	a, #0x02
@@ -5196,76 +5600,76 @@ _main::
 	ld	a, #0x03
 00130$:
 	ld	(#_g_DasRate), a
-;./tetris.c:946: g_Hi = 0;
+;./tetris.c:1013: g_Hi = 0;
 	xor	a, a
 	ld	(_g_Hi+0), a
 	ld	(_g_Hi+1), a
 	ld	(_g_Hi+2), a
 	ld	(_g_Hi+3), a
-;./tetris.c:947: g_Score = 0;
+;./tetris.c:1014: g_Score = 0;
 	xor	a, a
 	ld	(_g_Score+0), a
 	ld	(_g_Score+1), a
 	ld	(_g_Score+2), a
 	ld	(_g_Score+3), a
-;./tetris.c:948: g_Level = 0;
+;./tetris.c:1015: g_Level = 0;
 	xor	a, a
 	ld	(#_g_Level), a
-;./tetris.c:949: g_Lines = 0;
+;./tetris.c:1016: g_Lines = 0;
 	ld	hl, #0x0000
 	ld	(_g_Lines), hl
-;./tetris.c:950: g_Paused = 0;
-;./tetris.c:951: g_WaveHold = 0;
+;./tetris.c:1017: g_Paused = 0;
+;./tetris.c:1018: g_WaveHold = 0;
 	xor	a, a
 	ld	(#_g_Paused), a
 	ld	(#_g_WaveHold), a
-;./tetris.c:952: g_Last = 7;
+;./tetris.c:1019: g_Last = 7;
 	ld	hl, #_g_Last
 	ld	(hl), #0x07
-;./tetris.c:953: g_Song = 0;
-;./tetris.c:954: g_StartLevel = 0;
+;./tetris.c:1020: g_Song = 0;
+;./tetris.c:1021: g_StartLevel = 0;
 	xor	a, a
 	ld	(#_g_Song), a
 	ld	(#_g_StartLevel), a
-;./tetris.c:955: Input_Read();
+;./tetris.c:1022: Input_Read();
 	call	_Input_Read
-;./tetris.c:956: GoTitle();
+;./tetris.c:1023: GoTitle();
 	call	_GoTitle
-;./tetris.c:958: while (1)
+;./tetris.c:1025: while (1)
 00111$:
 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.h:145: inline void Halt() { __asm__("halt"); }
 	halt
-;./tetris.c:961: Input_Read();
+;./tetris.c:1028: Input_Read();
 	call	_Input_Read
-;./tetris.c:962: Sfx_Tick();
+;./tetris.c:1029: Sfx_Tick();
 	call	_Sfx_Tick
-;./tetris.c:963: if (g_State == ST_TITLE)
+;./tetris.c:1030: if (g_State == ST_TITLE)
 	ld	a, (_g_State+0)
 	or	a, a
 	jr	nz, 00108$
-;./tetris.c:964: Title_Frame();
+;./tetris.c:1031: Title_Frame();
 	call	_Title_Frame
 	jp	00111$
 00108$:
-;./tetris.c:965: else if (g_State == ST_PLAY)
+;./tetris.c:1032: else if (g_State == ST_PLAY)
 	ld	a, (_g_State)
 	sub	a, #0x02
 	jr	nz, 00105$
-;./tetris.c:966: Play_Frame();
+;./tetris.c:1033: Play_Frame();
 	call	_Play_Frame
 	jp	00111$
 00105$:
-;./tetris.c:967: else if (g_State == ST_CLEAR)
+;./tetris.c:1034: else if (g_State == ST_CLEAR)
 	ld	a, (_g_State)
 	sub	a, #0x03
 	jr	nz, 00102$
-;./tetris.c:968: Clear_Frame();
+;./tetris.c:1035: Clear_Frame();
 	call	_Clear_Frame
 	jp	00111$
 00102$:
-;./tetris.c:970: Over_Frame();
+;./tetris.c:1037: Over_Frame();
 	call	_Over_Frame
-;./tetris.c:972: }
+;./tetris.c:1039: }
 	jp	00111$
 	.area _CODE
 ___str_25:
